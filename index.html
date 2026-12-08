@@ -2234,7 +2234,7 @@
     <header id="topHud">
       <div class="hud-group">
         <div class="stat-pill gold" id="goldDisplay" aria-label="보유 골드">🪙 0</div>
-        <div class="stat-pill fever-pill" id="feverBtn" title="피버 게이지" aria-label="피버 게이지">
+        <div class="stat-pill fever-pill" id="feverBtn" title="피버 게이지" aria-label="피버 게이지" style="display:none">
           <div class="fever-fill" id="feverFill"></div>
           <span class="fever-text" id="feverText">🔥 0%</span>
         </div>
@@ -2289,7 +2289,7 @@
 
 
     <!-- BOTTOM DOCK -->
-    <footer id="bottomDock">
+    <footer id="bottomDock" style="display:none">
       <div id="stripTabs" role="tablist" aria-label="재료 분류"></div>
       <button class="dock-action-btn board-btn" id="btnBoardSwitch" title="도마 재료 바꾸기" aria-label="도마 재료 바꾸기" style="display:none">
         <span id="boardSwitchIcon">🥩</span>
@@ -2323,7 +2323,7 @@
             <button class="modal-close recipe-filter-btn active-filter" data-rfilter="all" style="font-size:11px;padding:4px 8px;">ALL</button>
             <button class="modal-close recipe-filter-btn" data-rfilter="found" style="font-size:11px;padding:4px 8px;">✅</button>
             <button class="modal-close recipe-filter-btn" data-rfilter="locked" style="font-size:11px;padding:4px 8px;">🔒</button>
-            <button class="modal-close recipe-filter-btn" data-rfilter="missed" style="font-size:11px;padding:4px 8px;" title="놓친 주문">📝</button>
+
             <button class="modal-close recipe-filter-btn" data-rfilter="sets" style="font-size:11px;padding:4px 8px;" title="도감 세트">🏅</button>
             <button class="modal-close" data-close="modalRecipes" aria-label="닫기">✕</button>
           </div>
@@ -2348,7 +2348,7 @@
         <div class="modal-header">
           <h2 class="modal-title">⚒️ <span id="modalGoldSnap" style="font-size:13px;color:#7c4707;">🪙 0</span></h2>
           <div style="display:flex;gap:8px;align-items:center;">
-            <button class="modal-close" id="btnNoteFromUpg" style="background:#fbe3dc;" title="손님 수첩" aria-label="손님 수첩">📝<span class="lbl-hide-sm"> 수첩</span></button>
+            <button class="modal-close" id="btnNoteFromUpg" style="display:none" title="손님 수첩" aria-label="손님 수첩">📝<span class="lbl-hide-sm"> 수첩</span></button>
             <button class="modal-close" id="btnMapFromUpg" style="background:#e3ecd8;" title="동네 지도" aria-label="동네 지도">🗺️<span class="lbl-hide-sm"> 동네</span></button>
             <button class="modal-close" id="btnDecorFromUpg" style="background:#fff1cc;" title="포차 꾸미기" aria-label="포차 꾸미기">🎨<span class="lbl-hide-sm"> 꾸미기</span></button>
             <button class="modal-close" data-close="modalUpgrades" aria-label="닫기">✕</button>
@@ -2361,7 +2361,7 @@
           </div>
           <div class="upgrade-section-bar">⚒️</div>
           <div class="upgrade-grid" id="upgradeGrid"></div>
-          <div class="upgrade-section-bar">🔓 재료 도감 — 박자 맞춰 썰면 하나씩 열려요</div>
+          <div class="upgrade-section-bar">🔓 재료 도감 — 잘 칠수록 하나씩 열려요</div>
           <div class="unlock-grid" id="unlockGrid"></div>
         </div>
       </div>
@@ -3421,8 +3421,8 @@
           name: "넉넉한 판정",
           emoji: "🎯",
           statIcon: "±",
-          statText: lv => `${125 + lv * 10}ms`,
-          desc: lv => `'좋아' 판정 범위 +10ms, '완벽' +5ms (현재 ±${125 + lv * 10}ms)`,
+          statText: lv => `${150 + lv * 10}ms`,
+          desc: lv => `'좋아' 판정 범위 +10ms, '완벽' +5ms (현재 ±${150 + lv * 10}ms)`,
           baseCost: 120,
           costMult: 2.1,
           maxLv: 5
@@ -3439,23 +3439,12 @@
           maxLv: 15
         },
         {
-          id: "stove",
-          name: "특제 쌍화구 버너",
-          emoji: "🔥",
-          statIcon: "🪙",
-          statText: lv => `+${lv * 18}%`,
-          desc: lv => `요리 판매 골드 +18% & 피버 게이지 충전 가속 (현재 +${lv * 18}%)`,
-          baseCost: 110,
-          costMult: 1.75,
-          maxLv: 20
-        },
-        {
           id: "auto",
           name: "느긋한 메트로놈",
           emoji: "⏱️",
           statIcon: "👀",
-          statText: lv => `${(1.1 + lv * 0.15).toFixed(2)}s`,
-          desc: lv => `노트가 더 일찍 보여요 — 읽기 쉬워져요 (현재 ${(1.1 + lv * 0.15).toFixed(2)}초 전)`,
+          statText: lv => `${(2.5 + lv * 0.3).toFixed(1)}s`,
+          desc: lv => `노트가 더 천천히 흘러와요 — 읽기 쉬워져요 (현재 ${(2.5 + lv * 0.3).toFixed(1)}초 전부터 보여요)`,
           baseCost: 100,
           costMult: 2.0,
           maxLv: 4
@@ -3999,7 +3988,7 @@
         // Keep toasts just under the HUD (it grows when the order rail is shown)
         const tb = document.getElementById("toastBox");
         if (tb) tb.style.top = `${Math.round(topRect.bottom + 6)}px`;
-        zone.bottom = botRect.top - 4;
+        zone.bottom = (bottomDock.style.display === "none" ? viewH - 14 : botRect.top) - 4;
         zone.height = Math.max(110, zone.bottom - zone.top);
 
         const isPortrait = viewH > viewW * 1.1;
@@ -4246,7 +4235,7 @@
       let BEAT_MS = 500;            // 한 박 (곡마다 바뀌어요)
       let SLOT_MS = BEAT_MS / 2;    // 8분음표 칸
       const BEAT_WINDOW = 95;       // (구) 정박 판정
-      const PERFECT_BASE = 60, GOOD_BASE = 125;
+      const PERFECT_BASE = 70, GOOD_BASE = 150;
       let PERFECT_MS = 60, GOOD_MS = 125;
       function refreshWindows() {
         const lv = state.upgrades.knife || 0;           // 넉넉한 판정
@@ -4261,7 +4250,7 @@
         schedSlot = -1;
         missCheckedSlot = -1;
       }
-      function laneLeadMs() { return 1100 + (state.upgrades.auto || 0) * 150; }   // 노트가 보이는 시간
+      function laneLeadMs() { return 2000 + (state.upgrades.auto || 0) * 250; }   // 노트가 보이는 시간
       let beatOrigin = performance.now();
 
       /* ---------- 🎵 리듬 노트 ---------- */
@@ -4298,15 +4287,15 @@
       const TRIAD = { 0: [0, 4, 7], 2: [2, 5, 9], 4: [4, 7, 11], 5: [5, 9, 12], 7: [7, 11, 14], 9: [9, 12, 16] };
       const PENTA = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21];
       const KEYS = [0, 2, -3, 5, -5, 3];
-      const BPMS = [100, 108, 116, 124, 132];
+      const BPMS = [80, 86, 92, 98, 104];
       function semi(root, n) { return 261.63 * Math.pow(2, (root + n) / 12); }
       /* ---------- 🍳 주방 도구 = 드럼 세트 ---------- */
       const TOOLS = {
-        board: { emoji: "🔪", name: "도마", hint: "탭",   col: "#e9c48c", line: "#b8743a" },
-        pot:   { emoji: "🥘", name: "냄비", hint: "탭 · 🧂꾹", col: "#cdb8f0", line: "#6b55c9" },
-        pan:   { emoji: "🍳", name: "팬",   hint: "위로 ↑", col: "#f7c1a8", line: "#c4572f" },
-        egg:   { emoji: "🥚", name: "계란", hint: "아래로 ↓", col: "#fbe6a0", line: "#b88a10" },
-        bell:  { emoji: "🔔", name: "종",   hint: "마지막 탭", col: "#ffe08a", line: "#c9932a" }
+        board: { emoji: "🔪", name: "도마", hint: "도마", col: "#e9c48c", line: "#b8743a" },
+        pot:   { emoji: "🥘", name: "냄비", hint: "냄비", col: "#cdb8f0", line: "#6b55c9" },
+        pan:   { emoji: "🍳", name: "팬",   hint: "팬",   col: "#f7c1a8", line: "#c4572f" },
+        egg:   { emoji: "🥚", name: "계란", hint: "계란", col: "#fbe6a0", line: "#b88a10" },
+        bell:  { emoji: "🔔", name: "종",   hint: "종",   col: "#ffe08a", line: "#c9932a" }
       };
       const TOOL_UNLOCK = { board: 0, pot: 0, pan: 5, egg: 12, bell: 25 };   // 찾은 요리 수
       function toolOpen(id) { return Object.keys(state.discovered).length >= TOOL_UNLOCK[id]; }
@@ -4338,7 +4327,12 @@
         const order = [...ings].sort(() => rnd() - 0.5);
         const chopIng = order.find(x => toolFor(x) === "board" && !isProcessed(x)) || order.find(x => toolFor(x) === "board") || order[0];
         const list = [];
-        const add = (k, tool, type, ing, dur) => list.push({ k, tool, type, ing, dur: dur || 0, hit: null });
+        const taken = new Set();
+        const add = (k, tool, type, ing) => {
+          if (taken.has(k + tool)) return;                  // 같은 도구 같은 박만 겹치지 않게 (엇박·동시 치기는 그대로)
+          taken.add(k + tool);
+          list.push({ k, tool, type: "tap", ing, dur: 0, hit: null });
+        };
         let bar = 0;
         order.forEach(id => {
           const pat = patternOf(id);
@@ -4719,9 +4713,42 @@
           c.restore();
           f.flash *= 0.84;
         });
-        // ===== 게이지 줄: 노트가 오른쪽 → 왼쪽으로 흘러와요 =====
+        // ===== 두더지 잡기: 칠 도구가 차오르듯 빛나요 =====
+        if (song.active) {
+          const glowLead = Math.max(BEAT_MS, 650);
+          for (const n of song.list) {
+            const left = n.t - now;
+            if (left > glowLead) break;
+            if (n.hit || left < -GOOD_MS) continue;
+            const [x, y] = stationXY(n.tool);
+            const R = stationR(n.tool);
+            const T = TOOLS[n.tool];
+            const fill = Math.max(0, Math.min(1, 1 - left / glowLead));
+            const late = left < 0 ? Math.max(0, 1 + left / GOOD_MS) : 1;
+            c.save();
+            c.globalAlpha = late;
+            // 차오르는 빛
+            const g = c.createRadialGradient(x, y, 0, x, y, R * fill + 1);
+            g.addColorStop(0, "rgba(255, 246, 200, 0.85)");
+            g.addColorStop(0.7, "rgba(255, 214, 107, 0.55)");
+            g.addColorStop(1, "rgba(255, 214, 107, 0.12)");
+            c.fillStyle = g;
+            c.beginPath(); c.arc(x, y, R * fill, 0, Math.PI * 2); c.fill();
+            // 테두리는 처음부터 밝게: 어디를 칠지 바로 보이게
+            c.strokeStyle = T.col; c.lineWidth = 5 + fill * 4;
+            c.shadowColor = "#ffd66b"; c.shadowBlur = 10 + fill * 22;
+            c.beginPath(); c.arc(x, y, R + 3, 0, Math.PI * 2); c.stroke();
+            c.shadowBlur = 0;
+            if (fill > 0.82) {
+              c.font = "900 20px sans-serif"; c.lineWidth = 5; c.strokeStyle = "#2b1d17";
+              c.strokeText("지금!", x, y - R - 16); c.fillStyle = "#ffd66b"; c.fillText("지금!", x, y - R - 16);
+            }
+            c.restore();
+          }
+        }
         const L = laneGeom();
-        const flowLead = lead * 1.5;
+        if (false) {
+        const flowLead = lead * 1.25;
         const pxPerMs = (L.x1 - L.x0) / flowLead;
         c.fillStyle = "rgba(30, 19, 15, 0.94)";
         c.strokeStyle = "rgba(255, 214, 107, 0.45)"; c.lineWidth = 2;
@@ -4771,8 +4798,9 @@
             c.globalAlpha = 1;
           }
         }
-        // the tool you need next glows in the kitchen
-        if (song.active) {
+        }
+        // (빛나는 도구 표시는 위에서 해요)
+        if (false) {
           const soon = new Set();
           for (const n of song.list) {
             if (n.t - now > BEAT_MS * 0.9) break;
@@ -4814,7 +4842,7 @@
         else if (song.active && ks >= song.countSlot && ks < song.startSlot) {
           const left = Math.ceil((song.startSlot - ks) / 2);
           big = left >= 1 ? String(left) : "";
-          small = "노트가 왼쪽 동그라미에 닿을 때 그 도구를! 🔪·🥘 탭 · 🧂 꾹 · 🍳 ↑ · 🥚 ↓";
+          small = "빛이 꽉 차는 도구를 탭! (두더지 잡기처럼)";
         }
         if (big) {
           const [bx, by] = stationXY("board");
@@ -4875,6 +4903,7 @@
           const newBest = !prev || acc > prev.a + 0.0001;
           if (newBest) state.songBest[r.id] = { g: gr.g, a: Math.round(acc * 1000) / 1000 };
           if (gr.g === "S" || gr.g === "S+") missionProgress("perfectSong");
+          missionProgress("song");
           playCookFanfare(true, gradeRank(gr.g) <= 1);
           endEl.innerHTML = `
             <div class="reveal-badge is-new">🎉 연주 성공!</div>
@@ -4947,6 +4976,7 @@
         song.lastJudgeLane = lane;
       }
       function feverBump(n) {
+        return;   // 피버는 리듬 주방에서 쓰지 않아요
         if (isSafeFeverActive() || state.fever >= 100) return;
         state.fever = Math.min(100, state.fever + n * (1 + (state.upgrades.stove || 0) * 0.06));
       }
@@ -5025,7 +5055,7 @@
             emoji: g.emoji,
             name: g.name,
             ings: [],
-            goldText: opened ? `📜 이 재료로 만드는 요리 ${opened}개가 앞으로 당겨졌어요` : "손질해서 냄비에 넣어 봐요"
+            goldText: opened ? `📜 이 재료로 만드는 요리 ${opened}개가 앞으로 당겨졌어요` : "이 재료가 들어간 요리 카드를 찾아봐요"
           });
           renderIngredientStrip();
           renderQueue(true);
@@ -6047,7 +6077,7 @@
         if (ing) {
           const unlocked = state.unlockedIngs.includes(ing.id);
           iconEl.textContent = ing.emoji;
-          textEl.innerHTML = `<b>${ing.name}</b> — ${unlocked ? (isProcessed(ing.id) ? "해금 완료! 손질 없이 무한으로 써요." : "해금 완료! 도마에서 손질해 신메뉴를 조합해 보세요.") : (townGate(ing.id) ? `${townGate(ing.id).emoji} ${townGate(ing.id).name}으로 이사하면 열려요` : "🔓 도마에서 썰다 보면 열려요")}`;
+          textEl.innerHTML = `<b>${ing.name}</b> — ${unlocked ? (isProcessed(ing.id) ? "해금 완료! 손질 없이 무한으로 써요." : "해금 완료! 도마에서 손질해 신메뉴를 조합해 보세요.") : (townGate(ing.id) ? `${townGate(ing.id).emoji} ${townGate(ing.id).name}으로 이사하면 열려요` : "🔓 연주하며 완벽·좋아를 모으면 열려요")}`;
           return;
         }
         iconEl.textContent = "💡";
@@ -6117,7 +6147,7 @@
           box.innerHTML = `
             <button type="button" class="tile-emoji-btn" aria-label="${ing.name} 설명 보기">${ing.emoji}</button>
             <div class="tile-title">${ing.name}</div>
-            <button type="button" class="mini-btn full sage" disabled>${unlocked ? "✅" : gate ? `🔒 ${gate.emoji}` : "🎁"}</button>
+            <button type="button" class="mini-btn full sage" disabled>${unlocked ? "✅" : gate ? `🔒 ${gate.emoji}` : "🔒"}</button>
           `;
 
           const showIngInfo = () => {
@@ -7550,7 +7580,7 @@
       }
       const TUT_STEPS = [
         { key: "queue", text: "📜 위 카드를 누르면 그 요리 연주가 바로 시작돼요", target: () => rectOfEl("orderRail") },
-        { key: "chop",  text: "🥁 위 줄의 노트가 왼쪽 동그라미에 닿을 때, 노트에 그려진 도구를 쳐요!", target: () => (stageEl.classList.contains("show") ? boardRectNow() : null) },
+        { key: "chop",  text: "🥁 빛나는 도구를 쳐요! 빛이 꽉 차는 순간이 딱 맞는 박자예요", target: () => (stageEl.classList.contains("show") ? boardRectNow() : null) },
         { key: "store", text: "🔓 잘 칠수록 새 재료가, 요리를 모을수록 새 도구(팬·계란·종)가 열려요", target: () => rectOfEl("orderRail"), manual: true }
       ];
       function tutAdvance(key) {
@@ -7646,7 +7676,7 @@
           i.unlockCost > 0 && !state.unlockedIngs.includes(i.id) && !townGate(i.id));
         let best = null;
         cands.forEach(i => {
-          const score = makeableWith(i.id).length;
+          const score = makeableWith(i.id).filter(r => !state.discovered[r.id]).length;   // 새로 칠 수 있는 요리 수
           if (score > 0 && (!best || score > best.score || (score === best.score && i.unlockCost < best.ing.unlockCost))) best = { ing: i, score };
         });
         return best ? best.ing : null;
@@ -7803,6 +7833,13 @@
         }
         queueSig = sig;
         const q = recipeQueue();
+        // 칠 수 있는 카드가 하나도 없으면 다음 재료를 바로 열어서 막히지 않게
+        if (q.length && !q[0].ok && hasLockedLeft() && !song.active && !renderQueue.opening) {
+          renderQueue.opening = true;
+          setTimeout(() => { renderQueue.opening = false; }, 1500);
+          state.unlockPts = 0;
+          unlockNextIngredient();
+        }
         const SHOW = 40;
         orderRail.innerHTML = "";
         const chip = document.createElement("div");
@@ -8069,7 +8106,7 @@
         { type: "combo",    target: 20, icon: "🎵", text: n => `리듬 ${n} 콤보 달성` },
         { type: "unlock",   target: 1,  icon: "🔓", text: n => `새 재료 ${n}개 열기` },
         { type: "perfectSong", target: 1, icon: "🌟", text: n => `S 등급 이상 연주 ${n}번` },
-        { type: "prep",     target: 15, icon: "🔪", text: n => `재료 손질 ${n}번 완료` }
+        { type: "song",     target: 5,  icon: "🎵", text: n => `요리 ${n}곡 연주 성공` }
       ];
       function todayKey() {
         const d = new Date();
@@ -8173,7 +8210,7 @@
           </div>
           <div class="rec-card${c.done ? " done" : ""}">
             <div class="t">🏆 이번 주 요리 대회 — ${cIng.emoji} ${cIng.name}</div>
-            <div class="d">${cIng.name}이(가) 들어간 <b>서로 다른 요리 ${CONTEST_TARGET}개</b>를 만들거나 팔아요 (${c.progress}/${CONTEST_TARGET})</div>
+            <div class="d">${cIng.name}이(가) 들어간 <b>서로 다른 요리 ${CONTEST_TARGET}개</b>를 연주해요 (${c.progress}/${CONTEST_TARGET})</div>
             <div class="lv-bar" style="margin:6px 0;"><div class="lv-bar-fill" style="width:${Math.round(c.progress / CONTEST_TARGET * 100)}%"></div></div>
             <div class="d">${c.done ? "✅ 이번 주 우승! 월요일에 새 대회가 열려요" : `우승 보상 🪙${contestReward().toLocaleString()} + 🏆 트로피`} · 지금까지 🏆 ${state.trophies || 0}개
               ${c.made.length ? `<br>만든 요리: ${c.made.map(id => (RECIPES.find(x => x.id === id) || {}).emoji || "").join(" ")}` : ""}</div>
@@ -8181,11 +8218,9 @@
           <div class="upgrade-section-bar">📊 내 기록</div>
           <div class="rec-grid">
             ${cell(`${discN}/${RECIPES.length}`, "📖 도감")}
-            ${cell((state.chops || 0).toLocaleString(), "🔪 칼질")}
-            ${cell((st.cooks || 0).toLocaleString(), "🍲 요리")}
-            ${cell((state.shop.served || 0).toLocaleString(), "😋 만족 손님")}
-            ${cell((st.angry || 0).toLocaleString(), "😡 화난 손님")}
-            ${cell((st.nights || 0).toLocaleString(), "🌙 영업한 밤")}
+            ${cell((st.cooks || 0).toLocaleString(), "🎵 연주한 곡")}
+            ${cell(Object.values(state.songBest || {}).filter(b => b.g === "S" || b.g === "S+").length, "🌟 S 이상")}
+            ${cell((state.bestCombo || 0).toLocaleString(), "🔥 최고 콤보")}
             ${cell(Object.keys(state.setsDone).length, "🏅 세트")}
             ${cell(`${currentTown().emoji}`, "📍 지금 동네")}
             ${cell(days, "📅 플레이한 날")}
@@ -8195,8 +8230,8 @@
             <div class="d">${top.length ? top.map((x, i) => `${["🥇", "🥈", "🥉"][i]} ${x.r.emoji} ${x.r.name} ×${x.n}`).join("<br>") : "아직 없어요"}</div>
           </div>
           <div class="rec-card">
-            <div class="t">💛 가장 친한 손님</div>
-            <div class="d">${bestReg && bestReg[1].served ? `${bestReg[0]} — 만족 ${bestReg[1].served}번 ${"💛".repeat(bestReg[1].lv || 0)}` : "아직 없어요. 가게를 열어 봐요!"}<br>💰 지금까지 번 돈 🪙${(state.totalGold || 0).toLocaleString()}</div>
+            <div class="t">💰 지금까지 번 돈</div>
+            <div class="d">🪙${(state.totalGold || 0).toLocaleString()}</div>
           </div>
         `;
       }
@@ -8498,17 +8533,17 @@
             cookPot();
           } else {
             potBounce = 0.5;
-            showToast(`아래 재료 버튼을 눌러 냄비에 ${getPotRangeText()} 넣어보세요!`);
+            showToast("📜 위 요리 카드를 누르면 연주가 시작돼요!");
           }
           return;
         }
         // 연주 중에만 도마를 탭해요
-        if (!song.active && state.pot.length >= 2) { cookPot(); return; }
+
         if (!song.active) {
           const nowT = performance.now();
           if (nowT - (window.__lastIdleHint || 0) > 1800) {
             window.__lastIdleHint = nowT;
-            showToast(state.pot.length >= 2 ? "🎵 연주 버튼을 눌러 곡을 시작해요!" : "👇 아래 재료를 골라 냄비에 담고 🎵 연주!");
+            showToast("📜 위 요리 카드를 누르면 연주가 시작돼요!");
           }
           return;
         }
@@ -10176,7 +10211,7 @@
         const potMsg = stir.active
           ? `🥄 ${Math.min(stir.progress, stir.need).toFixed(1)} / ${stir.need}바퀴`
           : (state.pot.length >= 2 ? `🔥 ${state.pot.length}/${maxS}` : `🍲 ${state.pot.length}/${maxS}`);
-        ctx.fillText(potMsg, px, py + r * 1.12);
+        if (false) ctx.fillText(potMsg, px, py + r * 1.12);   // 냄비 칸 표시는 이제 필요 없어요
       }
 
       /* =========================================================
@@ -10444,14 +10479,14 @@
       }
 
       // 리듬게임 개편: 예전 손질 업그레이드(칼·숫돌·자동조수)는 골드로 환급
-      if ((state.upgV || 0) < 2) {
-        const OLD = { knife: [50, 1.65], edge: [85, 1.72], auto: [160, 1.8] };
+      if ((state.upgV || 0) < 3) {
+        const OLD = (state.upgV || 0) < 2 ? { knife: [50, 1.65], edge: [85, 1.72], auto: [160, 1.8], stove: [110, 1.75] } : { stove: [110, 1.75] };
         let refund = 0;
         Object.entries(OLD).forEach(([id, [b, m]]) => {
           for (let i = 0; i < (state.upgrades[id] || 0); i++) refund += Math.round(b * Math.pow(m, i));
           state.upgrades[id] = 0;
         });
-        state.upgV = 2;
+        state.upgV = 3;
         if (refund > 0) {
           state.gold += refund;
           setTimeout(() => showToast(`🎵 리듬 주방으로 바뀌었어요! 예전 손질 업그레이드 🪙${refund.toLocaleString()} 환급`), 1200);
@@ -10479,7 +10514,7 @@
       state.stats.days[todayKey()] = 1;
       if (XMAS_ACTIVE && state.stats.xmasHello !== todayKey()) {
         state.stats.xmasHello = todayKey();
-        setTimeout(() => showToast("🎄 12월 크리스마스 이벤트 중! 한정 손님·메뉴·장식을 찾아봐요"), 1800);
+        setTimeout(() => showToast("🎄 12월 크리스마스 이벤트 중! 한정 메뉴·장식을 찾아봐요"), 1800);
       }
 
       // Storage protection: ask once at boot and again on the first tap (some browsers need a gesture)
