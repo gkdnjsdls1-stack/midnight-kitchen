@@ -432,6 +432,20 @@
       transform: translateX(-50%) translateY(0);
     }
 
+    /* ===== SONG STAGE (드럼 연주) ===== */
+    #songStage { position: absolute; inset: 0; z-index: 44; display: none; touch-action: none; user-select: none; -webkit-user-select: none; }
+    #songStage.show { display: block; }
+    body.playing #topHud, body.playing #bottomDock { opacity: 0.3; transition: opacity 0.25s; }
+    #songCanvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    #songPause { position: absolute; top: calc(10px + var(--sat)); right: calc(10px + var(--sar)); width: 44px; height: 44px; border-radius: 50%; border: 2.5px solid var(--ink); background: #fff6dc; font-size: 18px; box-shadow: var(--shadow-ink); cursor: pointer; z-index: 2; }
+    #songEnd { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(340px, 88vw); display: none; z-index: 3; background: #fffaf0; border: 3px solid var(--ink); border-radius: 20px; box-shadow: var(--shadow-ink); padding: 14px 14px 12px; text-align: center; color: var(--ink); }
+    #songEnd.show { display: block; animation: ticketIn 0.3s ease-out; }
+    #songEnd .se-grade { font-size: 64px; font-weight: 900; line-height: 1; margin: 6px 0 2px; -webkit-text-stroke: 2px #2b1d17; }
+    #songEnd .se-stars { font-size: 38px; letter-spacing: 6px; color: #e0a020; line-height: 1.1; }
+    #songEnd .se-pct { font-size: 26px; font-weight: 900; margin: 2px 0; }
+    #songEnd .se-sub { font-size: 12.5px; font-weight: 800; opacity: 0.8; line-height: 1.6; }
+    #songEnd .panel-actions { margin-top: 10px; }
+
     /* ===== MODALS ===== */
     .modal-backdrop {
       position: absolute;
@@ -1683,6 +1697,113 @@
     .reg-card-person .person-svg { width: 120px; height: 146px; margin: 6px auto 0; }
     .reg-card-story { font-size: 13.5px; font-weight: 800; line-height: 1.45; color: var(--ink-soft); margin: 4px 6px 10px; word-break: keep-all; }
 
+    /* ===== NIGHT SERVICE (하루 영업) ===== */
+    #orderRail {
+      order: 9;
+      flex-basis: 100%;
+      display: flex;
+      align-items: stretch;
+      gap: 6px;
+      min-height: 46px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    #orderRail::-webkit-scrollbar { display: none; }
+    #topHud { flex-wrap: wrap; row-gap: 6px; }
+    .night-start {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border: 2.5px solid var(--ink);
+      border-radius: 14px;
+      background: linear-gradient(180deg, #ffd27a, #e69d45);
+      box-shadow: var(--shadow-ink);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 900;
+      cursor: pointer;
+      font-family: inherit;
+      animation: pulseGlow 1.2s infinite alternate;
+    }
+    .night-start small { font-size: 11px; font-weight: 800; opacity: 0.8; }
+    .night-chip {
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 8px;
+      border-radius: 12px;
+      background: #2b2026;
+      border: 2px solid #f2c26a;
+      color: #ffe08a;
+      font-size: 11px;
+      font-weight: 900;
+      line-height: 1.15;
+    }
+    .ticket {
+      position: relative;
+      flex: 1 1 0;
+      min-width: 92px;
+      max-width: 220px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 7px 3px 3px;
+      background: #fff9ec;
+      border: 2px dashed #9d5b33;
+      border-radius: 12px;
+      box-shadow: var(--shadow-ink);
+      color: var(--ink);
+      cursor: pointer;
+      font-family: inherit;
+      text-align: left;
+    }
+    .ticket.arrive { animation: ticketIn 0.35s ease-out; }
+    @keyframes ticketIn { from { transform: translateY(-14px) scale(0.9); opacity: 0; } }
+    .ticket .t-face .person-svg { width: 34px; height: 41px; filter: none; display: block; }
+    .ticket .t-face { width: 34px; height: 34px; overflow: hidden; flex-shrink: 0; border-radius: 50%; background: #f3e6cf; border: 1.5px solid var(--ink); }
+    .ticket .t-face .person-svg { margin-top: -1px; }
+    .ticket .t-body { min-width: 0; display: flex; flex-direction: column; }
+    .ticket .t-dish { font-size: 11.5px; font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ticket .t-st { font-size: 10px; font-weight: 800; opacity: 0.8; white-space: nowrap; }
+    .ticket.ready { border-color: #4c7c44; background: #eef7e6; }
+    .ticket.vip { border-style: solid; border-color: #c9932a; background: #fff3c4; }
+    .ticket-wait { flex: 1; display: flex; align-items: center; justify-content: center; color: rgba(251,244,230,0.7); font-size: 11.5px; font-weight: 800; }
+    .q-count { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2px 7px; border-radius: 12px; background: #2b2026; border: 2px solid #f2c26a; color: #ffe08a; font-size: 10.5px; font-weight: 900; line-height: 1.2; }
+    .q-count b { font-size: 14px; }
+    .q-card { position: relative; flex: 0 0 auto; width: 60px; overflow: hidden; display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 4px 3px 3px; background: #fff9ec; border: 2px solid var(--ink); border-radius: 12px; box-shadow: var(--shadow-ink); color: var(--ink); cursor: pointer; font-family: inherit; }
+    .q-card .q-sil { font-size: 27px; line-height: 1.15; filter: brightness(0); opacity: 0.55; transition: filter 0.2s, opacity 0.2s; }
+    .q-card .q-name { font-size: 9.5px; font-weight: 800; line-height: 1.15; width: 100%; height: 22px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; text-align: center; word-break: keep-all; }
+    .q-card .q-lock { position: absolute; top: 1px; right: 2px; font-size: 10px; }
+    .q-card.front { width: 70px; background: #fff1cc; border-color: #c96818; animation: qFront 1.4s ease-in-out infinite alternate; }
+    .q-card.front .q-sil { opacity: 0.85; font-size: 31px; }
+    .q-card.locked { background: #efe6d6; }
+    .q-card.locked .q-sil { opacity: 0.3; }
+    .q-card.solved { animation: qSolved 0.65s ease-in forwards; background: #eef7e6; border-color: #4c7c44; }
+    .q-card.solved .q-sil { filter: none; opacity: 1; }
+    @keyframes qFront { from { box-shadow: var(--shadow-ink); } to { box-shadow: 0 0 0 3px rgba(255, 214, 107, 0.55), var(--shadow-ink); } }
+    @keyframes qSolved { 0% { transform: scale(1); } 35% { transform: scale(1.18); opacity: 1; width: 70px; } 100% { transform: scale(0.4); opacity: 0; width: 0; padding: 0; border-width: 0; margin-right: -6px; } }
+    .calib-pad { display: block; width: 100%; height: 130px; margin: 10px 0; border: 3px solid var(--ink); border-radius: 18px; background: linear-gradient(180deg, #ffe7a8, #f2b84b); font: 900 22px inherit; font-family: inherit; color: var(--ink); box-shadow: var(--shadow-ink); cursor: pointer; touch-action: manipulation; transition: transform 0.06s; }
+    .calib-pad.beat { transform: scale(0.96); background: #fff3c4; }
+    .q-big { font-size: 64px; filter: brightness(0); opacity: 0.6; line-height: 1.1; margin-top: 4px; }
+    .stars-big { font-size: 34px; letter-spacing: 4px; margin: 4px 0 8px; }
+    .night-rows { text-align: left; font-size: 13px; font-weight: 800; line-height: 1.8; background: #fffaf0; border: 2px solid var(--ink); border-radius: 12px; padding: 8px 12px; margin: 6px 0 10px; }
+    @media (max-height: 500px) and (orientation: landscape) {
+      #orderRail { min-height: 38px; }
+      .q-card { width: 52px; padding: 2px 2px; }
+      .q-card.front { width: 60px; }
+      .q-card .q-sil { font-size: 21px; }
+      .q-card.front .q-sil { font-size: 24px; }
+      .q-card .q-name { height: 11px; -webkit-line-clamp: 1; font-size: 9px; }
+      .ticket .t-face { width: 28px; height: 28px; }
+      .ticket .t-face .person-svg { width: 28px; height: 34px; }
+      .night-start { font-size: 12.5px; padding: 3px 10px; }
+    }
+
     /* ===== CAPTURE MODE (촬영 모드) ===== */
     #captureExit {
       display: none;
@@ -2124,8 +2245,10 @@
         <span id="orderText">...</span>
       </div>
 
+      <div id="orderRail" aria-label="오늘 밤 주문"></div>
+
       <div class="hud-group">
-        <button class="hud-btn" id="btnShop" title="가게 열기" aria-label="가게 열기" style="background:#ffe7b0;">🏪 <span class="lbl-hide-sm">가게</span></button>
+        <button class="hud-btn" id="btnShop" hidden aria-hidden="true" style="display:none">🏪</button>
         <button class="hud-btn" id="btnRecipes" title="요리 도감" aria-label="요리 도감">📖 <span id="recipeCount">0/559</span></button>
         <button class="hud-btn" id="btnUpgrades" title="주방 업그레이드" aria-label="주방 업그레이드">⚒️</button>
         <button class="hud-btn" id="btnSettings" title="설정" aria-label="설정">⚙️</button>
@@ -2148,6 +2271,13 @@
 
     <!-- TOAST -->
     <div id="toastBox"></div>
+
+    <!-- 🥁 연주 무대 (곡 연주 중에만) -->
+    <div id="songStage" aria-label="연주 무대">
+      <canvas id="songCanvas"></canvas>
+      <button type="button" id="songPause" aria-label="일시정지">⏸️</button>
+      <div id="songEnd"></div>
+    </div>
     <!-- DISH REVEAL CARD -->
     <div id="dishReveal" role="status" aria-live="polite">
       <div class="reveal-badge" id="revealBadge">🔥 요리 완성!</div>
@@ -2161,7 +2291,7 @@
     <!-- BOTTOM DOCK -->
     <footer id="bottomDock">
       <div id="stripTabs" role="tablist" aria-label="재료 분류"></div>
-      <button class="dock-action-btn board-btn" id="btnBoardSwitch" title="창고 (재료 구하기·도마 변경)" aria-label="창고">
+      <button class="dock-action-btn board-btn" id="btnBoardSwitch" title="도마 재료 바꾸기" aria-label="도마 재료 바꾸기" style="display:none">
         <span id="boardSwitchIcon">🥩</span>
         <span class="board-switch-badge" aria-hidden="true">🔄</span>
       </button>
@@ -2218,6 +2348,7 @@
         <div class="modal-header">
           <h2 class="modal-title">⚒️ <span id="modalGoldSnap" style="font-size:13px;color:#7c4707;">🪙 0</span></h2>
           <div style="display:flex;gap:8px;align-items:center;">
+            <button class="modal-close" id="btnNoteFromUpg" style="background:#fbe3dc;" title="손님 수첩" aria-label="손님 수첩">📝<span class="lbl-hide-sm"> 수첩</span></button>
             <button class="modal-close" id="btnMapFromUpg" style="background:#e3ecd8;" title="동네 지도" aria-label="동네 지도">🗺️<span class="lbl-hide-sm"> 동네</span></button>
             <button class="modal-close" id="btnDecorFromUpg" style="background:#fff1cc;" title="포차 꾸미기" aria-label="포차 꾸미기">🎨<span class="lbl-hide-sm"> 꾸미기</span></button>
             <button class="modal-close" data-close="modalUpgrades" aria-label="닫기">✕</button>
@@ -2230,7 +2361,7 @@
           </div>
           <div class="upgrade-section-bar">⚒️</div>
           <div class="upgrade-grid" id="upgradeGrid"></div>
-          <div class="upgrade-section-bar">🔓</div>
+          <div class="upgrade-section-bar">🔓 재료 도감 — 박자 맞춰 썰면 하나씩 열려요</div>
           <div class="unlock-grid" id="unlockGrid"></div>
         </div>
       </div>
@@ -2240,7 +2371,7 @@
     <div class="modal-backdrop" id="modalBoard">
       <div class="modal-card">
         <div class="modal-header">
-          <h2 class="modal-title">🧺 창고 <span id="boardGoldSnap" style="font-size:13px;color:#7c4707;">🪙 0</span></h2>
+          <h2 class="modal-title">🔪 도마 재료 고르기 <span id="boardGoldSnap" style="font-size:13px;color:#7c4707;">🪙 0</span></h2>
           <button class="modal-close" data-close="modalBoard" aria-label="닫기">✕</button>
         </div>
         <div class="modal-body">
@@ -2297,6 +2428,41 @@
       </div>
     </div>
 
+    <!-- MODAL: ORDER TICKET -->
+    <div class="modal-backdrop" id="modalTicket">
+      <div class="modal-card" style="width:min(400px, 100%);">
+        <div class="modal-body" style="text-align:center;" id="ticketBody"></div>
+      </div>
+    </div>
+
+    <!-- MODAL: RECIPE QUEUE CARD -->
+    <div class="modal-backdrop" id="modalQueue">
+      <div class="modal-card" style="width:min(380px, 100%);">
+        <div class="modal-body" style="text-align:center;" id="queueBody"></div>
+      </div>
+    </div>
+
+    <!-- MODAL: CALIBRATION -->
+    <div class="modal-backdrop" id="modalCalib">
+      <div class="modal-card" style="width:min(380px, 100%);">
+        <div class="modal-body" style="text-align:center;" id="calibBody"></div>
+      </div>
+    </div>
+
+    <!-- MODAL: SONG RESULT -->
+    <div class="modal-backdrop" id="modalSong">
+      <div class="modal-card" style="width:min(380px, 100%);">
+        <div class="modal-body" style="text-align:center;" id="songBody"></div>
+      </div>
+    </div>
+
+    <!-- MODAL: NIGHT END -->
+    <div class="modal-backdrop" id="modalNightEnd">
+      <div class="modal-card" style="width:min(400px, 100%);">
+        <div class="modal-body" style="text-align:center;" id="nightEndBody"></div>
+      </div>
+    </div>
+
     <!-- MODAL: SETTINGS -->
     <div class="modal-backdrop" id="modalSettings">
       <div class="modal-card" style="width:min(520px, 100%);">
@@ -2308,7 +2474,7 @@
           <div class="upgrade-section-bar">🎮 플레이</div>
           <div class="set-btns">
             <button class="act-btn plain" id="btnBgm" type="button">🔇 배경음악 꺼짐</button>
-            <button class="act-btn plain" id="btnRhythm" type="button">🥁 리듬 가이드 켜짐</button>
+            <button class="act-btn plain" id="btnRhythm" type="button">🎯 박자 맞추기</button>
             <button class="act-btn plain" id="btnFullscreen" type="button">⛶ 전체화면</button>
             <button class="act-btn plain" id="btnTutorial" type="button">🧭 처음 안내 다시 보기</button>
             <button class="act-btn plain" id="btnCapture" type="button">🎬 촬영 모드</button>
@@ -3252,24 +3418,24 @@
       const UPGRADES = [
         {
           id: "knife",
-          name: "장인의 중식도",
-          emoji: "🔪",
-          statIcon: "✋",
-          statText: lv => `+${1 + lv}`,
-          desc: lv => `손질 완료(3회) 시 얻는 재료 수량 +1 (현재 ${1 + lv}개)`,
-          baseCost: 50,
-          costMult: 1.65,
-          maxLv: 25
+          name: "넉넉한 판정",
+          emoji: "🎯",
+          statIcon: "±",
+          statText: lv => `${125 + lv * 10}ms`,
+          desc: lv => `'좋아' 판정 범위 +10ms, '완벽' +5ms (현재 ±${125 + lv * 10}ms)`,
+          baseCost: 120,
+          costMult: 2.1,
+          maxLv: 5
         },
         {
           id: "edge",
-          name: "숫돌 연마",
-          emoji: "✨",
-          statIcon: "⚡",
-          statText: lv => `${Math.min(65, 8 + lv * 4)}%`,
-          desc: lv => `치명타 확률 +4% & 3레벨마다 치명타 배율 증가 (현재 ${Math.min(65, 8 + lv * 4)}%, ×${2 + Math.floor(lv / 3)})`,
-          baseCost: 85,
-          costMult: 1.72,
+          name: "앙코르 박수",
+          emoji: "👏",
+          statIcon: "🪙",
+          statText: lv => `+${lv * 12}%`,
+          desc: lv => `연주 성공 골드 +12% (현재 +${lv * 12}%)`,
+          baseCost: 90,
+          costMult: 1.7,
           maxLv: 15
         },
         {
@@ -3285,36 +3451,14 @@
         },
         {
           id: "auto",
-          name: "자동 채썰기 조수",
-          emoji: "🤖",
-          statIcon: "⏱️",
-          statText: lv => `${lv}/s`,
-          desc: lv => `초당 자동으로 도마 칼질 +1회 진행 (현재 초당 ${lv}회)`,
-          baseCost: 160,
-          costMult: 1.8,
-          maxLv: 18
-        },
-        {
-          id: "farm",
-          name: "밭 알바생",
-          emoji: "🧑‍🌾",
-          statIcon: "🌱",
-          statText: lv => `${(lv * 0.5).toFixed(1)}/s`,
-          desc: lv => `도마 위 재료가 밭 채소면 자동 수확 (초당 ${(lv * 0.5).toFixed(1)}개) · 🧺 ${autoCap(lv)}개까지만 쌓아요`,
-          baseCost: 140,
-          costMult: 1.7,
-          maxLv: 12
-        },
-        {
-          id: "fisher",
-          name: "어부 알바생",
-          emoji: "🎣",
-          statIcon: "🌊",
-          statText: lv => `${(lv * 0.4).toFixed(1)}/s`,
-          desc: lv => `도마 위 재료가 해물이면 바다에서 자동으로 잡아 와요 (초당 ${(lv * 0.4).toFixed(1)}개, 🐟수산시장 ×2) · 🧺 ${autoCap(lv)}개까지만 쌓아요`,
-          baseCost: 220,
-          costMult: 1.72,
-          maxLv: 12
+          name: "느긋한 메트로놈",
+          emoji: "⏱️",
+          statIcon: "👀",
+          statText: lv => `${(1.1 + lv * 0.15).toFixed(2)}s`,
+          desc: lv => `노트가 더 일찍 보여요 — 읽기 쉬워져요 (현재 ${(1.1 + lv * 0.15).toFixed(2)}초 전)`,
+          baseCost: 100,
+          costMult: 2.0,
+          maxLv: 4
         },
         {
           id: "pot",
@@ -3371,6 +3515,7 @@
           rhythmOn: true,
           tut: 0,                        // 첫 실행 안내 단계 (99 = 끝)
           contest: null,                 // 주간 요리 대회
+          night: { num: 1, active: false }, // 하루 영업
           trophies: 0,
           stats: { cooks: 0, harvest: 0, angry: 0, days: {} },
           savedAt: 0
@@ -3417,6 +3562,7 @@
             regulars: { ...(parsed.regulars || {}) },
             hints: { ...(parsed.hints || {}) },
             stats: { cooks: 0, harvest: 0, angry: 0, days: {}, ...(parsed.stats || {}) },
+            night: { num: 1, active: false, ...(parsed.night || {}) },
             // Existing players skip the first-run guide
             tut: typeof parsed.tut === "number" ? parsed.tut : (Object.keys(parsed.discovered || {}).length ? 99 : 0)
           };
@@ -3651,71 +3797,132 @@
         });
       }
 
-      function startBgm() {
-        stopBgm();
-        const ctx = ensureAudio();
-        if (!ctx) return;
-        const chords = [
-          [261.63, 329.63, 392.00], // C
-          [220.00, 261.63, 329.63], // Am
-          [174.61, 220.00, 261.63], // F
-          [196.00, 246.94, 293.66]  // G
-        ];
-        const melody = [523.25, 0, 659.25, 587.33, 523.25, 0, 440.00, 392.00];
-
-        beatOrigin = performance.now(); // keep the rhythm guide on the music's beat
-        bgmTimer = setInterval(() => {
-          if (!state.bgmOn || document.hidden || !audioCtx || audioCtx.state !== "running") return;
-          const now = audioCtx.currentTime;
-          if (bgmStep % 4 === 0) {
-            const chord = chords[Math.floor(bgmStep / 4) % chords.length];
-            chord.forEach(freq => {
-              const osc = audioCtx.createOscillator();
-              const g = audioCtx.createGain();
-              const lpf = audioCtx.createBiquadFilter();
-              lpf.type = "lowpass";
-              lpf.frequency.value = 680;
-              osc.type = "triangle";
-              osc.frequency.setValueAtTime(freq * 0.5, now);
-              g.gain.setValueAtTime(0.001, now);
-              g.gain.linearRampToValueAtTime(0.022, now + 0.08);
-              g.gain.exponentialRampToValueAtTime(0.001, now + 1.55);
-              osc.connect(lpf);
-              lpf.connect(g);
-              g.connect(audioCtx.destination);
-              osc.start(now);
-              osc.stop(now + 1.6);
-            });
-          }
-          const mNote = melody[bgmStep % melody.length];
-          if (mNote > 0 && Math.random() > 0.25) {
-            const osc = audioCtx.createOscillator();
-            const g = audioCtx.createGain();
-            osc.type = "sine";
-            osc.frequency.setValueAtTime(mNote, now);
-            g.gain.setValueAtTime(0.001, now);
-            g.gain.linearRampToValueAtTime(0.024, now + 0.02);
-            g.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
-            osc.connect(g);
-            g.connect(audioCtx.destination);
-            osc.start(now);
-            osc.stop(now + 0.38);
-          }
-          bgmStep++;
-        }, 420);
+      /* ---------- 🥁 박자 스케줄러 (비트 + 배경음악을 같은 시계로) ---------- */
+      const BGM_CHORDS = [
+        [261.63, 329.63, 392.00], [220.00, 261.63, 329.63], [174.61, 220.00, 261.63], [196.00, 246.94, 293.66]
+      ];
+      const BGM_MELODY = [523.25, 0, 659.25, 587.33, 523.25, 0, 440.00, 392.00];
+      let schedSlot = -1;
+      function playKeySound(p, soft) {
+        if (!audioCtx || audioCtx.state !== "running" || p === undefined) return;
+        const t = audioCtx.currentTime;
+        const f = semi(song.key || 0, p + 12);
+        tone(t, f, "triangle", soft ? 0.05 : 0.09, 0.28);
+        tone(t, f * 2, "sine", soft ? 0.014 : 0.025, 0.18);
       }
-
-      function stopBgm() {
-        if (bgmTimer) {
-          clearInterval(bgmTimer);
-          bgmTimer = null;
+      function playToolSound(tool, kind) {
+        const ctx = ensureAudio();
+        if (!ctx || ctx.state !== "running") return;
+        const t = ctx.currentTime;
+        if (kind === "sprinkle") { noiseHit(t, 5200 + Math.random() * 1500, 0.05, 0.04, "bandpass"); return; }
+        if (tool === "board") {                         // 탁 (칼)
+          const o = tone(t, 170, "sine", 0.3, 0.14); o.frequency.exponentialRampToValueAtTime(70, t + 0.12);
+          noiseHit(t, 3200, 0.09, 0.03, "bandpass");
+        } else if (tool === "pot") {
+          if (kind === "hold") noiseHit(t, 5000, 0.08, 0.06, "bandpass");
+          else { noiseHit(t, 2200, 0.16, 0.11, "bandpass"); tone(t, 330, "triangle", 0.06, 0.07); }   // 짝 (뚜껑)
+        } else if (tool === "pan") {                    // 치익 (뒤집기)
+          noiseHit(t, 2600, 0.14, 0.18, "lowpass");
+          const o = tone(t, 220, "triangle", 0.08, 0.12); o.frequency.exponentialRampToValueAtTime(440, t + 0.1);
+        } else if (tool === "egg") {                    // 탁 깨지고 퐁
+          noiseHit(t, 4500, 0.12, 0.025, "highpass");
+          const o = tone(t + 0.03, 300, "sine", 0.12, 0.12); o.frequency.exponentialRampToValueAtTime(620, t + 0.13);
+        } else if (tool === "bell") {                   // 땡~
+          tone(t, 1318.5, "sine", 0.14, 1.1); tone(t, 2637, "sine", 0.05, 0.6); tone(t, 1975.5, "triangle", 0.03, 0.8);
         }
       }
+      // 왼쪽 = 쿵 (도마 북), 오른쪽 = 짝 (냄비 뚜껑)
+      function playDrumHit(lane) {
+        const ctx = ensureAudio();
+        if (!ctx || ctx.state !== "running") return;
+        const t = ctx.currentTime;
+        if (lane === 0) {
+          const o = tone(t, 150, "sine", 0.32, 0.2);
+          o.frequency.exponentialRampToValueAtTime(55, t + 0.16);
+          noiseHit(t, 900, 0.05, 0.03, "lowpass");
+        } else {
+          noiseHit(t, 2200, 0.16, 0.11, "bandpass");
+          tone(t, 330, "triangle", 0.06, 0.07);
+        }
+      }
+      function perfToAudio(ms) {
+        const lat = audioCtx.outputLatency || audioCtx.baseLatency || 0;
+        return Math.max(audioCtx.currentTime + 0.005, audioCtx.currentTime + (ms - performance.now()) / 1000 - lat);
+      }
+      function tone(t, freq, type, vol, len, dest) {
+        const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+        o.type = type; o.frequency.setValueAtTime(freq, t);
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.linearRampToValueAtTime(vol, t + 0.008);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+        o.connect(g); g.connect(dest || audioCtx.destination);
+        o.start(t); o.stop(t + len + 0.02);
+        return o;
+      }
+      let noiseBuf = null;
+      function noiseHit(t, freq, vol, len, type) {
+        if (!noiseBuf) {
+          noiseBuf = audioCtx.createBuffer(1, Math.floor(audioCtx.sampleRate * 0.2), audioCtx.sampleRate);
+          const d = noiseBuf.getChannelData(0);
+          for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+        }
+        const src = audioCtx.createBufferSource(); src.buffer = noiseBuf;
+        const f = audioCtx.createBiquadFilter(); f.type = type || "highpass"; f.frequency.value = freq;
+        const g = audioCtx.createGain();
+        g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+        src.connect(f); f.connect(g); g.connect(audioCtx.destination);
+        src.start(t); src.stop(t + len + 0.02);
+      }
+      function playSlot(k, ms) {
+        const t = perfToAudio(ms);
+        const pos = ((k % 8) + 8) % 8;
+        const jam = song.active && k >= song.startSlot && k < song.endSlot;
+        if (song.active && k >= song.countSlot && k < song.startSlot && pos % 2 === 0) {
+          tone(t, pos === 0 ? 1568 : 1046, "square", 0.04, 0.05);       // 카운트인 딱 딱 딱 딱
+        }
+        if (jam) {
+          // 드럼: 1·3박 쿵, 2·4박 짝, 8분 칭
+          noiseHit(t, 7000, pos % 2 === 0 ? 0.03 : 0.018, 0.035);
+          // 노트 자리엔 아주 작은 '똑' (귀로도 박자를 잡게)
+          { const arr = song.bySlot && song.bySlot.get(k); if (arr) tone(t, arr[0].tool === "board" ? 620 : 930, "triangle", 0.02, 0.05); }
+        }
+        if (jam) {
+          // 이 요리만의 반주: 코드 + 베이스
+          const bar = Math.floor((k - song.startSlot) / 8);
+          const deg = song.prog[((bar % 4) + 4) % 4];
+          if (pos === 0) TRIAD[deg].forEach(n => tone(t, semi(song.key, n - 12), "triangle", 0.03, BEAT_MS / 1000 * 3.8));
+          if (pos === 0 || pos === 3 || pos === 4 || pos === 6) tone(t, semi(song.key, deg - 24), "sine", pos === 0 ? 0.13 : 0.08, BEAT_MS / 1000 * 0.9);
+        } else if (state.bgmOn) {
+          if (pos === 0) {
+            const chord = BGM_CHORDS[Math.floor(k / 8) % BGM_CHORDS.length];
+            chord.forEach(f => tone(t, f * 0.5, "triangle", 0.022, 1.9));
+          }
+          if (pos % 2 === 0) {
+            const m = BGM_MELODY[(k / 2) % BGM_MELODY.length | 0];
+            if (m > 0 && ((k * 7919) % 4) !== 0) tone(t, m, "sine", 0.024, 0.36);
+          }
+        }
+      }
+      setInterval(() => {
+        const now = performance.now();
+        if (song.active && song.paused) { schedSlot = slotAt(song.pauseAt); return; }
+        checkMissedNotes(now);
+        if (!audioCtx || audioCtx.state !== "running" || document.hidden) { schedSlot = slotAt(now); return; }
+        if (schedSlot < slotAt(now) - 1) schedSlot = slotAt(now) - 1;
+        while (slotTime(schedSlot + 1) <= now + 130) {
+          schedSlot++;
+          playSlot(schedSlot, slotTime(schedSlot));
+        }
+      }, 25);
+
+      function startBgm() { ensureAudio(); }
+      function stopBgm() {}
 
       // Auto-suspend when hidden, auto-resume on return & next gesture
       document.addEventListener("visibilitychange", () => {
         if (!audioCtx) return;
         if (document.hidden) {
+          if (typeof pauseSong === "function") pauseSong();
           if (audioCtx.state === "running") audioCtx.suspend().catch(() => {});
         } else {
           if (audioCtx.state !== "running") audioCtx.resume().catch(() => {});
@@ -3789,6 +3996,9 @@
         const botRect = bottomDock.getBoundingClientRect();
 
         zone.top = topRect.bottom + 4;
+        // Keep toasts just under the HUD (it grows when the order rail is shown)
+        const tb = document.getElementById("toastBox");
+        if (tb) tb.style.top = `${Math.round(topRect.bottom + 6)}px`;
         zone.bottom = botRect.top - 4;
         zone.height = Math.max(110, zone.bottom - zone.top);
 
@@ -3962,12 +4172,12 @@
       }
 
       function getChopYield() {
-        return 1 + state.upgrades.knife;
+        return 1;
       }
 
       function getCritChance() {
         if (isSafeFeverActive()) return 1;
-        return Math.min(0.65, 0.08 + state.upgrades.edge * 0.04);
+        return 0;
       }
 
       function getCritMult() {
@@ -4008,10 +4218,821 @@
         }
       }
 
+      /* ---------- 재료별 손질 동작 ---------- */
+      const PREP_STYLES = {
+        chop:  { icon: "🔪", hint: "박자 맞춰 탭",        intro: "🎵 노트가 동그라미에 닿을 때 탭! 박자 맞춰 썰수록 새 재료가 빨리 열려요" },
+        slice: { icon: "🔪", hint: "옆으로 쓱 저미기",   intro: "🥩 고기·생선은 도마 위를 옆으로 쓱 밀어 저며요" },
+        peel:  { icon: "✋", hint: "아래로 쭉 벗기기",   intro: "🦐 껍질 있는 재료는 위에서 아래로 쭉 밀어 벗겨요" },
+        crack: { icon: "💥", hint: "초록 칸에서 탁!",    intro: "🥚 막대가 초록 칸에 올 때 탭해서 깨요" },
+        hold:  { icon: "👇", hint: "꾹 누르고 있기",     intro: "🍡 부드러운 재료는 손가락으로 꾹 누르고 있어요" },
+        grind: { icon: "🌀", hint: "빙글빙글 갈기",      intro: "🧄 양념 재료는 도마 위에 원을 그리며 갈아요" }
+      };
+      const PREP_OF = {};
+      [
+        ["slice", ["pork", "beef", "chicken", "salmon", "lamb", "duck", "bacon", "spam", "sausage", "tuna", "gopchang", "dakbal", "sundae", "roe"]],
+        ["peel",  ["shrimp", "crab", "lobster", "clam", "squid", "octopus", "golbaengi", "pufferfish", "potato", "sweetpotato", "onion", "apple", "banana", "mango", "peas"]],
+        ["crack", ["egg", "coconut", "chestnut", "peanut"]],
+        ["hold",  ["tofu", "ricecake", "dumpling", "fishcake", "cheese", "kimchi", "noodle", "tortilla"]]
+      ].forEach(([style, ids]) => ids.forEach(id => { PREP_OF[id] = style; }));
+      function prepStyle(id) { return "chop"; }   // 모든 재료: 박자 맞춰 탭해서 썰기
+
+      // Live gesture state on the cutting board
+      const prep = { active: false, x0: 0, y0: 0, lastA: null, acc: 0, holdStart: 0, trail: [], missAt: 0 };
+      const HOLD_MS = 420;
+      function crackMarker(now) { return (Math.sin(now / 1000 * 3.4) + 1) / 2; }   // 0..1 sweeping
+      const CRACK_ZONE = [0.4, 0.6];
+
       /* ---------- 리듬 썰기 ---------- */
-      const BEAT_MS = 420;          // BGM 한 박 (≈143 BPM)
-      const BEAT_WINDOW = 95;       // 정박 판정 허용 범위(ms)
+      let BEAT_MS = 500;            // 한 박 (곡마다 바뀌어요)
+      let SLOT_MS = BEAT_MS / 2;    // 8분음표 칸
+      const BEAT_WINDOW = 95;       // (구) 정박 판정
+      const PERFECT_BASE = 60, GOOD_BASE = 125;
+      let PERFECT_MS = 60, GOOD_MS = 125;
+      function refreshWindows() {
+        const lv = state.upgrades.knife || 0;           // 넉넉한 판정
+        PERFECT_MS = PERFECT_BASE + lv * 5;
+        GOOD_MS = GOOD_BASE + lv * 10;
+      }
+      function setTempo(bpm) {
+        const now = performance.now();
+        BEAT_MS = 60000 / bpm;
+        SLOT_MS = BEAT_MS / 2;
+        beatOrigin = now;
+        schedSlot = -1;
+        missCheckedSlot = -1;
+      }
+      function laneLeadMs() { return 1100 + (state.upgrades.auto || 0) * 150; }   // 노트가 보이는 시간
       let beatOrigin = performance.now();
+
+      /* ---------- 🎵 리듬 노트 ---------- */
+      const NOTE_PATTERNS = [
+        [1, 0, 1, 0, 1, 0, 1, 0],   // 쿵 쿵 쿵 쿵
+        [1, 0, 1, 0, 1, 0, 1, 1],   // 쿵 쿵 쿵 쿵따
+        [1, 0, 1, 1, 1, 0, 1, 0],   // 쿵 쿵따 쿵 쿵
+        [1, 1, 1, 0, 1, 1, 1, 0],   // 따쿵 쿵 따쿵 쿵
+        [1, 0, 1, 1, 1, 0, 1, 1]    // 쿵 쿵따 쿵 쿵따
+      ];
+      let PATTERN_TIER = null;
+      function patternOf(ingId) {
+        if (!PATTERN_TIER) {
+          PATTERN_TIER = {};
+          const paid = INGREDIENTS.filter(i => i.unlockCost > 0).sort((a, b) => a.unlockCost - b.unlockCost);
+          INGREDIENTS.forEach(i => { PATTERN_TIER[i.id] = 0; });
+          paid.forEach((i, k) => { PATTERN_TIER[i.id] = Math.min(NOTE_PATTERNS.length - 1, 1 + Math.floor(k * (NOTE_PATTERNS.length - 1) / paid.length)); });
+        }
+        return NOTE_PATTERNS[PATTERN_TIER[ingId] || 0];
+      }
+      function slotTime(k) { return beatOrigin + k * SLOT_MS; }
+      function slotAt(ms) { return Math.floor((ms - beatOrigin) / SLOT_MS); }
+      /* ---------- 🎼 한 곡 연주 ---------- */
+      const PASS_ACC = 0.6;          // 정확도 60% 이상이면 요리 성공
+      const song = { active: false, notes: new Map(), startSlot: 0, endSlot: 0, countSlot: 0, ings: [], recipe: null,
+                     score: 0, total: 0, p: 0, g: 0, m: 0, off: 0, best: 0 };
+      function seededRand(str) {
+        let h = 2166136261;
+        for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+        return () => { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return ((h >>> 0) % 10000) / 10000; };
+      }
+      // 재료마다 2마디씩 솔로 → 마지막 2마디는 다 같이
+      const PROGS = [[0, 9, 5, 7], [0, 7, 9, 5], [9, 5, 0, 7], [0, 5, 7, 5], [5, 7, 0, 9], [0, 4, 5, 7]];
+      const TRIAD = { 0: [0, 4, 7], 2: [2, 5, 9], 4: [4, 7, 11], 5: [5, 9, 12], 7: [7, 11, 14], 9: [9, 12, 16] };
+      const PENTA = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21];
+      const KEYS = [0, 2, -3, 5, -5, 3];
+      const BPMS = [100, 108, 116, 124, 132];
+      function semi(root, n) { return 261.63 * Math.pow(2, (root + n) / 12); }
+      /* ---------- 🍳 주방 도구 = 드럼 세트 ---------- */
+      const TOOLS = {
+        board: { emoji: "🔪", name: "도마", hint: "탭",   col: "#e9c48c", line: "#b8743a" },
+        pot:   { emoji: "🥘", name: "냄비", hint: "탭 · 🧂꾹", col: "#cdb8f0", line: "#6b55c9" },
+        pan:   { emoji: "🍳", name: "팬",   hint: "위로 ↑", col: "#f7c1a8", line: "#c4572f" },
+        egg:   { emoji: "🥚", name: "계란", hint: "아래로 ↓", col: "#fbe6a0", line: "#b88a10" },
+        bell:  { emoji: "🔔", name: "종",   hint: "마지막 탭", col: "#ffe08a", line: "#c9932a" }
+      };
+      const TOOL_UNLOCK = { board: 0, pot: 0, pan: 5, egg: 12, bell: 25 };   // 찾은 요리 수
+      function toolOpen(id) { return Object.keys(state.discovered).length >= TOOL_UNLOCK[id]; }
+      function toolFor(id) {
+        let t = "board";
+        if (id === "egg") t = "egg";
+        else if (ING_MAP[id].sauce || ingCat(id) === "sauce") t = "pot";
+        else if (ingCat(id) === "etc") t = "pan";
+        return toolOpen(t) ? t : "board";
+      }
+      function checkToolUnlocks() {
+        state.toolsSeen = state.toolsSeen || {};
+        Object.keys(TOOLS).forEach(id => {
+          if (toolOpen(id) && !state.toolsSeen[id]) {
+            state.toolsSeen[id] = 1;
+            if (TOOL_UNLOCK[id] > 0) setTimeout(() => {
+              playCookFanfare(true, true);
+              showDishReveal({ badge: "🥁 새 도구가 생겼어요!", badgeClass: "is-new", emoji: TOOLS[id].emoji, name: TOOLS[id].name,
+                ings: [], goldText: `동작: ${TOOLS[id].hint} — 이제 곡에 ${TOOLS[id].name} 박자가 나와요` });
+            }, 900);
+          }
+        });
+      }
+      function buildSong(ings) {
+        const rnd = seededRand(comboKey(ings));
+        song.key = KEYS[Math.floor(rnd() * KEYS.length)];
+        song.prog = PROGS[Math.floor(rnd() * PROGS.length)];
+        song.bpm = BPMS[Math.min(BPMS.length - 1, Math.floor(rnd() * 3) + Math.max(0, ings.length - 2))];
+        const order = [...ings].sort(() => rnd() - 0.5);
+        const chopIng = order.find(x => toolFor(x) === "board" && !isProcessed(x)) || order.find(x => toolFor(x) === "board") || order[0];
+        const list = [];
+        const add = (k, tool, type, ing, dur) => list.push({ k, tool, type, ing, dur: dur || 0, hit: null });
+        let bar = 0;
+        order.forEach(id => {
+          const pat = patternOf(id);
+          const main = toolFor(id);
+          for (let b = 0; b < 2; b++, bar++) {
+            for (let pos = 0; pos < 8; pos++) {
+              if (!pat[pos] && !(main === "pot" && (pos === 0 || pos === 4))) continue;
+              const k = bar * 8 + pos;
+              if (main === "board") {
+                if (pos === 2 || pos === 6) add(k, "pot", "tap", id); else add(k, "board", "tap", id);
+              } else if (main === "pot") {            // 양념: 냄비 위에서 꾹 (1박)
+                if (pos === 0 || pos === 4) add(k, "pot", "hold", id, 2);
+                else if (pos === 2 || pos === 6) add(k, "board", "tap", chopIng);
+              } else {                                // 팬 ↑ / 계란 ↓
+                if (pos === 0 || pos === 4) add(k, main, main === "pan" ? "up" : "down", id);
+                else if (pos === 2 || pos === 6) add(k, "pot", "tap", id);
+              }
+            }
+          }
+        });
+        // 피날레 2마디: 다 같이 → 마지막은 종
+        const fin = [0, 2, 3, 4, 6, 8, 10, 11, 12];
+        let j = 0;
+        fin.forEach(pos => {
+          const k = bar * 8 + pos;
+          const id = order[j % order.length];
+          const pp = pos % 8;
+          if (pp === 0 || pp === 4) {
+            const m = toolFor(id);
+            if (m === "pan" || m === "egg") add(k, m, m === "pan" ? "up" : "down", id);
+            else add(k, "board", "tap", m === "board" ? id : chopIng);
+            j++;
+          } else if (pp === 2 || pp === 6) add(k, "pot", "tap", id);
+          else add(k, "board", "tap", chopIng);
+        });
+        add(bar * 8, "pot", "tap", order[0]);          // 첫 박은 양손 쾅!
+        const lastK = bar * 8 + 14;
+        add(lastK, toolOpen("bell") ? "bell" : "pot", "tap", order[0]);
+        bar += 2;
+        list.sort((a, b) => a.k - b.k);
+        // 멜로디 음
+        let deg = 2 + Math.floor(rnd() * 3);
+        list.forEach(n => {
+          const step = [-2, -1, -1, 0, 1, 1, 2][Math.floor(rnd() * 7)];
+          deg = Math.max(0, Math.min(PENTA.length - 1, deg + step));
+          n.pitch = PENTA[deg];
+        });
+        return { list, bars: bar };
+      }
+      function startSong(recipe) {
+        const built = buildSong(state.pot);
+        refreshWindows();
+        setTempo(song.bpm);
+        const now = performance.now();
+        const countSlot = slotAt(now) + 1;                          // 바로 카운트
+        toastBox.classList.remove("show");
+        song.active = true;
+        song.recipe = recipe;
+        song.ings = [...state.pot];
+        song.countSlot = countSlot;
+        song.startSlot = countSlot + 8;                              // 1마디 카운트인
+        song.list = built.list.map(n => ({ ...n, k: n.k + song.startSlot }));
+        song.list.forEach(n => { n.t = slotTime(n.k); n.endT = slotTime(n.k + n.dur); });
+        song.bySlot = new Map();
+        song.list.forEach(n => { if (!song.bySlot.has(n.k)) song.bySlot.set(n.k, []); song.bySlot.get(n.k).push(n); });
+        song.notes = song.bySlot;
+        song.used = [...new Set(song.list.map(n => n.tool))];
+        song.endSlot = song.startSlot + built.bars * 8;
+        song.total = song.list.length;
+        song.missIdx = 0;
+        stationFx = {};
+        ptrs.clear();
+        song.score = 0; song.p = song.g = song.m = song.off = 0; song.best = 0;
+        song.paused = false; song.resumeUntil = 0;
+        rhythmCombo = 0;
+        hitSlots.clear();
+        missCheckedSlot = song.startSlot - 1;
+        jamUntil = slotTime(song.endSlot) + 400;
+        showStage();
+        tutAdvance("cook");
+        updateHud();
+      }
+      function pauseSong() {
+        if (!song.active || song.paused) return;
+        song.paused = true;
+        song.pauseAt = performance.now();
+        updateHud();
+      }
+      function retime() { if (song.list) song.list.forEach(n => { n.t = slotTime(n.k); n.endT = slotTime(n.k + n.dur); }); }
+      function resumeSong() {
+        if (!song.active || !song.paused) return;
+        ensureAudio();
+        const now = performance.now();
+        const rewind = BEAT_MS * 2;                      // 2박 되감고 다시 시작
+        beatOrigin += (now - song.pauseAt) + rewind;
+        song.resumeUntil = now + rewind;
+        song.paused = false;
+        retime();
+        schedSlot = slotAt(now) - 1;
+        updateHud();
+      }
+      const stageEl = document.getElementById("songStage");
+      const sCanvas = document.getElementById("songCanvas");
+      const sctx = sCanvas.getContext("2d");
+      let sW = 0, sH = 0;
+      function sizeStage() {
+        const dpr = Math.min(2, window.devicePixelRatio || 1);
+        sW = stageEl.clientWidth; sH = stageEl.clientHeight;
+        sCanvas.width = Math.round(sW * dpr); sCanvas.height = Math.round(sH * dpr);
+        sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      function showStage() {
+        document.getElementById("songEnd").classList.remove("show");
+        document.body.classList.add("playing");
+        stageEl.classList.add("show");
+        sizeStage();
+      }
+      function hideStage() {
+        document.body.classList.remove("playing");
+        stageEl.classList.remove("show");
+        document.getElementById("songEnd").classList.remove("show");
+        updateHud();
+      }
+      window.addEventListener("resize", () => { if (stageEl.classList.contains("show")) sizeStage(); });
+      /* ---------- 무대 배치 ---------- */
+      // 도구 위치 = 주방 화면의 진짜 도마·냄비, 나머지는 빈자리
+      function kitchenXY(id) {
+        const land = zone.potX - zone.boardX > Math.abs(zone.potY - zone.boardY);
+        const bR = zone.boardR, pR = zone.potR;
+        if (id === "board") return [zone.boardX, zone.boardY];
+        if (id === "pot") return [zone.potX, zone.potY];
+        if (land) {
+          if (id === "pan") return [Math.max(46, zone.boardX - bR * 1.95), zone.boardY + bR * 0.15];
+          if (id === "egg") return [Math.min(canvas.clientWidth - 46, zone.potX + pR * 1.75), zone.potY];
+          return [(zone.boardX + zone.potX) / 2, zone.boardY - bR * 0.35];      // 종
+        }
+        const sr = stationR("pan") + 10;
+        if (id === "pan") return [Math.max(sr, zone.potX - pR * 1.5), zone.potY - pR * 0.95];
+        if (id === "egg") return [Math.min(canvas.clientWidth - sr, zone.potX + pR * 1.5), zone.potY - pR * 0.95];
+        return [zone.boardX + bR * 1.0, (zone.boardY + zone.potY) / 2];          // 종
+      }
+      function stageOffset() {
+        const a = canvas.getBoundingClientRect(), b = stageEl.getBoundingClientRect();
+        return [a.left - b.left, a.top - b.top];
+      }
+      function stationXY(id) {
+        const [x, y] = kitchenXY(id), [ox, oy] = stageOffset();
+        return [x + ox, y + oy];
+      }
+      function laneGeom() {
+        const h = Math.max(36, Math.min(52, Math.min(sW, sH) * 0.11));
+        return { x0: sW * 0.08 + h * 0.6, x1: sW * 0.94, y: 62 + h / 2 + 4, h };
+      }
+      function stationR(id) {
+        if (id === "board") return zone.boardR * 0.72;
+        if (id === "pot") return zone.potR * 0.92;
+        return Math.max(30, Math.min(46, Math.min(zone.boardR, zone.potR) * 0.5));
+      }
+      let stationFx = {};          // id -> {flash, judge:{text,color,at}}
+      const ptrs = new Map();       // pointerId -> {tool, x0, y0, pend, hold, sprinkle}
+      function fx(id) { return stationFx[id] || (stationFx[id] = { flash: 0, judge: null }); }
+      function stationAt(x, y) {
+        let best = null;
+        (song.used || []).forEach(id => {
+          const [sx, sy] = stationXY(id);
+          const d = Math.hypot(x - sx, y - sy) / stationR(id);
+          if (d < 1.6 && (!best || d < best.d)) best = { id, d };
+        });
+        return best ? best.id : null;
+      }
+      function candidate(tool, nowAdj) {
+        let best = null;
+        for (const n of song.list) {
+          if (n.hit || n.tool !== tool) continue;
+          if (n.t - nowAdj > GOOD_MS) break;
+          const dt = Math.abs(nowAdj - n.t);
+          if (dt <= GOOD_MS && (!best || dt < best.dt)) best = { n, dt, signed: nowAdj - n.t };
+        }
+        return best;
+      }
+      function anyOtherNear(tool, nowAdj) {
+        return song.list.some(n => !n.hit && n.tool !== tool && Math.abs(nowAdj - n.t) <= GOOD_MS);
+      }
+      function stJudge(tool, text, color) { fx(tool).judge = { text, color, at: performance.now() }; setJudge(text, color); }
+      function scoreNote(c) {
+        const g = c.dt <= PERFECT_MS ? "p" : "g";
+        c.n.hit = g;
+        bumpRhythmCombo();
+        songRecord(g);
+        addUnlockPts(g === "p" ? 2 : 1);
+        feverBump(g === "p" ? 2.2 : 1.2);
+        playKeySound(c.n.pitch, true);
+        stJudge(c.n.tool, g === "p" ? "완벽!" : (c.signed < 0 ? "좋아! 빠름" : "좋아! 느림"), g === "p" ? "#ffd66b" : "#9fe0ff");
+        tutAdvance("chop");
+        if (navigator.vibrate) { try { navigator.vibrate(g === "p" ? 12 : 8); } catch {} }
+      }
+      function offTap(tool, why) {
+        rhythmCombo = 0;
+        songRecord("off");
+        stJudge(tool, why, "#d8cfc4");
+      }
+      function canPlayNow() {
+        const now = performance.now();
+        return song.active && !song.paused && now >= (song.resumeUntil || 0) && slotAt(now) >= song.startSlot - 1;
+      }
+      // 진짜 주방이 반응해요: 칼질, 냄비 출렁, 양념 가루, 팬 불꽃, 계란
+      function kitchenHit(tool, kind) {
+        const [kx, ky] = kitchenXY(tool);
+        if (tool === "board") {
+          const ing = ING_MAP[state.boardIng];
+          lastCutIndex = chopStep; chopStep = (chopStep + 1) % CHOPS_PER_ITEM;
+          knifeAnim = 1; slashAnim = 1; sliceSplitAnim = 1;
+          boardScaleX = 1.12; boardScaleY = 0.88; hitFlash = 0.45;
+          spawnChopParticles(kx + (lastCutIndex - 1) * zone.boardR * 0.3, ky, ing.color, ing.accent, 6, false);
+          if (chopStep === 0) { spawnFinishedSliceBursts(kx, ky, zone.boardR, ing); boardDropAnim = 1; }
+        } else if (tool === "pot") {
+          potBounce = kind === "hold" ? 0.25 : 0.55;
+          potGlow = Math.max(potGlow, 0.5);
+          spawnChopParticles(kx, ky - zone.potR * 0.2, kind === "hold" ? "#ffffff" : "#f2b84b", "#fff3cf", kind === "hold" ? 4 : 6, false);
+        } else if (tool === "pan") {
+          spawnChopParticles(kx, ky - 10, "#ffb347", "#ff7a2f", 9, true);
+        } else if (tool === "egg") {
+          spawnChopParticles(kx, ky, "#fff6dc", "#ffd66b", 8, false);
+        } else {
+          spawnChopParticles(kx, ky, "#ffe08a", "#ffffff", 14, true);
+        }
+        addTrauma(tool === "bell" ? 0.35 : 0.1);
+      }
+      function toolDown(tool, pid, x, y) {
+        if (!canPlayNow()) return;
+        kitchenHit(tool, "tap");
+        const nowAdj = performance.now() - (state.latencyMs || 0);
+        fx(tool).flash = 1;
+        const c = candidate(tool, nowAdj);
+        const p = { tool, x0: x, y0: y, pend: null, hold: null };
+        ptrs.set(pid, p);
+        if (!c) {
+          playToolSound(tool, "tap");
+          offTap(tool, anyOtherNear(tool, nowAdj) ? "다른 도구!" : "삐끗");
+          return;
+        }
+        if (c.n.type === "tap") { playToolSound(tool, "tap"); scoreNote(c); }
+        else if (c.n.type === "hold") {
+          scoreNote(c);
+          c.n.holding = true;
+          p.hold = c.n;
+          playToolSound(tool, "hold");
+          p.sprinkle = setInterval(() => { playToolSound(tool, "sprinkle"); kitchenHit(tool, "hold"); }, 85);
+        } else {
+          p.pend = c;                                // 방향을 기다려요 (타이밍은 누른 순간 기준)
+        }
+      }
+      function toolMove(pid, x, y) {
+        const p = ptrs.get(pid);
+        if (!p || !p.pend) return;
+        const R = stationR(p.tool);
+        const dy = y - p.y0;
+        if (Math.abs(dy) < R * 0.35) return;
+        const want = p.pend.n.type;
+        const c = p.pend;
+        p.pend = null;
+        if ((want === "up" && dy < 0) || (want === "down" && dy > 0)) {
+          if (c.n.hit) return;
+          playToolSound(p.tool, want);
+          scoreNote(c);
+        } else {
+          playToolSound(p.tool, "tap");
+          offTap(p.tool, want === "up" ? "위로 ↑!" : "아래로 ↓!");
+        }
+      }
+      function toolUp(pid) {
+        const p = ptrs.get(pid);
+        if (!p) return;
+        ptrs.delete(pid);
+        if (p.sprinkle) clearInterval(p.sprinkle);
+        if (p.pend && !p.pend.n.hit) { playToolSound(p.tool, "tap"); offTap(p.tool, p.pend.n.type === "up" ? "위로 쓸어요 ↑" : "아래로 쓸어요 ↓"); }
+        if (p.hold && p.hold.holding) {
+          const nowAdj = performance.now() - (state.latencyMs || 0);
+          p.hold.holding = false;
+          if (nowAdj < p.hold.endT - GOOD_MS) {
+            p.hold.broken = true;
+            song.score = Math.max(0, song.score - 40);
+            rhythmCombo = 0;
+            stJudge(p.tool, "꾹 더!", "#ffb4a0");
+          } else {
+            p.hold.done = true;
+          }
+        }
+      }
+      sCanvas.addEventListener("pointerdown", e => {
+        e.preventDefault();
+        ensureAudio();
+        const r = sCanvas.getBoundingClientRect();
+        const x = e.clientX - r.left, y = e.clientY - r.top;
+        const tool = stationAt(x, y);
+        if (!tool) return;
+        try { sCanvas.setPointerCapture(e.pointerId); } catch {}
+        toolDown(tool, e.pointerId, x, y);
+      });
+      sCanvas.addEventListener("pointermove", e => {
+        const r = sCanvas.getBoundingClientRect();
+        toolMove(e.pointerId, e.clientX - r.left, e.clientY - r.top);
+      });
+      sCanvas.addEventListener("pointerup", e => toolUp(e.pointerId));
+      sCanvas.addEventListener("pointercancel", e => toolUp(e.pointerId));
+      document.getElementById("songPause").addEventListener("click", () => { song.paused ? resumeSong() : pauseSong(); });
+      // 키보드: F 도마 · J 냄비(누르고 있기) · E 팬 · I 계란 · G 종 · 스페이스 일시정지
+      const KEY_TOOL = { f: "board", j: "pot", e: "pan", i: "egg", g: "bell" };
+      window.addEventListener("keydown", e => {
+        if (!song.active || e.repeat) return;
+        const k = e.key.toLowerCase();
+        if (k === " " || k === "escape") { e.preventDefault(); song.paused ? resumeSong() : pauseSong(); return; }
+        const tool = KEY_TOOL[k];
+        if (!tool || !(song.used || []).includes(tool)) return;
+        e.preventDefault();
+        const pid = "key-" + k;
+        toolDown(tool, pid, 0, 0);
+        const p = ptrs.get(pid);
+        if (p && p.pend) toolMove(pid, 0, p.pend.n.type === "up" ? -999 : 999);   // 키보드는 방향 자동
+      });
+      window.addEventListener("keyup", e => { const k = e.key.toLowerCase(); if (KEY_TOOL[k]) toolUp("key-" + k); });
+
+      function drawStage() {
+        if (!stageEl.classList.contains("show")) return;
+        const c = sctx, W = sW, H = sH;
+        const now = songNow();
+        const nowAdj = now - (state.latencyMs || 0);
+        const lead = laneLeadMs();
+        c.clearRect(0, 0, W, H);
+        c.textAlign = "center"; c.textBaseline = "middle";
+        // top strip: title · progress · grade
+        c.fillStyle = "rgba(30, 20, 16, 0.78)";
+        c.beginPath(); c.roundRect(W / 2 - 150, 6, 300, 50, 14); c.fill();
+        const r = song.recipe;
+        c.fillStyle = "#fff6dc"; c.font = "900 14px sans-serif";
+        const title = r ? (state.discovered[r.id] ? `${r.emoji} ${r.name}` : "❔ 처음 만드는 요리") : "";
+        c.fillText(`${title} · ${song.bpm || 120} BPM`, W / 2, 21);
+        const p0 = slotTime(song.startSlot), p1 = slotTime(song.endSlot);
+        const prog = song.active ? Math.max(0, Math.min(1, (now - p0) / (p1 - p0))) : 1;
+        c.fillStyle = "rgba(255,255,255,0.15)"; c.fillRect(W / 2 - 130, 32, 260, 4);
+        c.fillStyle = "#ffd66b"; c.fillRect(W / 2 - 130, 32, 260 * prog, 4);
+        if (song.active) {
+          const acc = songLiveAcc();
+          const gr = gradeOf(acc);
+          c.font = "900 12.5px sans-serif"; c.fillStyle = gr.col;
+          c.fillText(`${gr.g} · ${Math.floor(acc * 100)}%${rhythmCombo >= 2 ? ` · 🔥 ${rhythmCombo} 콤보` : ""}${isSafeFeverActive() ? " · ×1.5" : ""}`, W / 2, 46);
+        }
+        const ph = (((now - beatOrigin) % BEAT_MS) + BEAT_MS) % BEAT_MS / BEAT_MS;
+        const pulse = Math.max(0, 1 - ph * 3);
+        // board ingredient follows the next board note
+        if (song.active) {
+          const nb = song.list.find(n => !n.hit && n.tool === "board" && n.t > now - GOOD_MS);
+          if (nb && nb.ing !== state.boardIng && nb.t - now < lead) { state.boardIng = nb.ing; chopStep = 0; boardDropAnim = 1; }
+        }
+        // stations: real board/pot get a soft target ring, extra tools get a little pad
+        (song.used || []).forEach(id => {
+          const T = TOOLS[id];
+          const [x, y] = stationXY(id);
+          const R = stationR(id);
+          const f = fx(id);
+          c.save();
+          if (id !== "board" && id !== "pot") {
+            c.fillStyle = "rgba(40, 26, 20, 0.72)";
+            c.beginPath(); c.arc(x, y, R * (1 + f.flash * 0.08), 0, Math.PI * 2); c.fill();
+            c.font = `${Math.round(R * 1.05)}px sans-serif`;
+            c.fillText(T.emoji, x, y + 2 + f.flash * 3);
+          }
+          c.strokeStyle = T.col; c.globalAlpha = 0.55 + pulse * 0.35 + f.flash * 0.3;
+          c.lineWidth = 3 + pulse * 1.5;
+          c.setLineDash(id === "board" || id === "pot" ? [7, 6] : []);
+          c.beginPath(); c.arc(x, y, R, 0, Math.PI * 2); c.stroke();
+          c.setLineDash([]);
+          c.globalAlpha = 1;
+          c.font = "800 11px sans-serif";
+          c.lineWidth = 3; c.strokeStyle = "rgba(30,20,16,0.85)";
+          const lb = `${T.emoji} ${T.hint}`;
+          c.strokeText(lb, x, y + R + 12); c.fillStyle = "#fff6dc"; c.fillText(lb, x, y + R + 12);
+          c.restore();
+          f.flash *= 0.84;
+        });
+        // ===== 게이지 줄: 노트가 오른쪽 → 왼쪽으로 흘러와요 =====
+        const L = laneGeom();
+        const flowLead = lead * 1.5;
+        const pxPerMs = (L.x1 - L.x0) / flowLead;
+        c.fillStyle = "rgba(30, 19, 15, 0.94)";
+        c.strokeStyle = "rgba(255, 214, 107, 0.45)"; c.lineWidth = 2;
+        c.beginPath(); c.roundRect(L.x0 - L.h * 0.8, L.y - L.h / 2, L.x1 - L.x0 + L.h * 1.2, L.h, L.h / 2); c.fill(); c.stroke();
+        // beat lines
+        for (let k = slotAt(now); k <= slotAt(now + flowLead) + 1; k += 1) {
+          if (k % 2) continue;
+          const x = L.x0 + (slotTime(k) - now) * pxPerMs;
+          if (x < L.x0 || x > L.x1) continue;
+          c.strokeStyle = k % 8 === 0 ? "rgba(255,230,180,0.32)" : "rgba(255,230,180,0.12)";
+          c.lineWidth = k % 8 === 0 ? 2 : 1;
+          c.beginPath(); c.moveTo(x, L.y - L.h * 0.38); c.lineTo(x, L.y + L.h * 0.38); c.stroke();
+        }
+        // hit circle
+        c.strokeStyle = `rgba(255, 214, 107, ${0.7 + pulse * 0.3})`; c.lineWidth = 3 + pulse * 2;
+        c.beginPath(); c.arc(L.x0, L.y, L.h * 0.46 + pulse * 3, 0, Math.PI * 2); c.stroke();
+        if (song.active) {
+          const nr = L.h * 0.4;
+          const seen = new Map();
+          for (const n of song.list) {
+            if (n.t - now > flowLead) break;
+            if (n.hit && !n.holding) continue;
+            const left = n.t - now;
+            if (left < -GOOD_MS && !n.holding) continue;
+            const T = TOOLS[n.tool];
+            const stack = seen.get(n.k) || 0; seen.set(n.k, stack + 1);
+            const y = L.y + (stack ? (stack % 2 ? -1 : 1) * nr * 0.9 : 0);
+            const x = Math.max(L.x0, L.x0 + left * pxPerMs);
+            // hold tail
+            if (n.type === "hold") {
+              const xe = L.x0 + (n.endT - now) * pxPerMs;
+              c.fillStyle = n.holding ? "rgba(255,214,107,0.75)" : "rgba(255,214,107,0.4)";
+              c.beginPath(); c.roundRect(x, y - nr * 0.45, Math.max(0, xe - x), nr * 0.9, nr * 0.45); c.fill();
+              if (n.holding) continue;
+            }
+            c.globalAlpha = left < 0 ? Math.max(0, 1 + left / GOOD_MS) : 1;
+            c.fillStyle = "#fff8e8";
+            c.strokeStyle = n.type === "hold" ? "#ffd66b" : T.line; c.lineWidth = 3.5;
+            c.beginPath(); c.arc(x, y, nr, 0, Math.PI * 2); c.fill(); c.stroke();
+            c.font = `${Math.round(nr * 1.15)}px sans-serif`;
+            c.fillText(n.type === "hold" ? "🧂" : T.emoji, x, y + 1);
+            if (n.type === "up" || n.type === "down") {
+              c.font = "900 13px sans-serif"; c.lineWidth = 3.5; c.strokeStyle = "#2b1d17";
+              const m = n.type === "up" ? "↑" : "↓", my = y - nr - 8;
+              c.strokeText(m, x, my); c.fillStyle = "#fff6dc"; c.fillText(m, x, my);
+            }
+            c.globalAlpha = 1;
+          }
+        }
+        // the tool you need next glows in the kitchen
+        if (song.active) {
+          const soon = new Set();
+          for (const n of song.list) {
+            if (n.t - now > BEAT_MS * 0.9) break;
+            if (!n.hit && n.t - now > -GOOD_MS) soon.add(n.tool);
+          }
+          soon.forEach(id => {
+            const [x, y] = stationXY(id);
+            const R = stationR(id);
+            c.strokeStyle = TOOLS[id].col; c.globalAlpha = 0.5 + pulse * 0.5; c.lineWidth = 6;
+            c.beginPath(); c.arc(x, y, R + 4, 0, Math.PI * 2); c.stroke();
+            c.globalAlpha = 1;
+          });
+          // hold progress on the pot
+          song.list.forEach(n => {
+            if (!n.holding) return;
+            const [x, y] = stationXY(n.tool), R = stationR(n.tool);
+            const pr = Math.max(0, Math.min(1, (nowAdj - n.t) / (n.endT - n.t)));
+            c.strokeStyle = "#ffd66b"; c.lineWidth = 7;
+            c.beginPath(); c.arc(x, y, R + 6, -Math.PI / 2, -Math.PI / 2 + pr * Math.PI * 2); c.stroke();
+          });
+        }
+        // judgements
+        (song.used || []).forEach(id => {
+          const j = fx(id).judge;
+          if (!j || performance.now() - j.at > 550) return;
+          const [x, y] = stationXY(id);
+          const a = 1 - (performance.now() - j.at) / 550;
+          c.globalAlpha = a;
+          c.font = "900 21px sans-serif"; c.lineWidth = 5; c.strokeStyle = "#2b1d17";
+          const jy = y - stationR(id) - 22 - (1 - a) * 10;
+          c.strokeText(j.text, x, jy); c.fillStyle = j.color; c.fillText(j.text, x, jy);
+          c.globalAlpha = 1;
+        });
+        // count-in / pause
+        const ks = slotAt(now);
+        let big = "", small = "";
+        if (song.active && song.paused) { big = "⏸"; small = "⏸ 버튼을 다시 누르면 2박 전부터 이어서"; }
+        else if (song.active && now < (song.resumeUntil || 0)) big = "준비~";
+        else if (song.active && ks >= song.countSlot && ks < song.startSlot) {
+          const left = Math.ceil((song.startSlot - ks) / 2);
+          big = left >= 1 ? String(left) : "";
+          small = "노트가 왼쪽 동그라미에 닿을 때 그 도구를! 🔪·🥘 탭 · 🧂 꾹 · 🍳 ↑ · 🥚 ↓";
+        }
+        if (big) {
+          const [bx, by] = stationXY("board");
+          const cx = sW > sH ? W / 2 : bx, cy = sW > sH ? H * 0.42 : by - zone.boardR * 1.15;
+          c.font = "900 54px sans-serif"; c.lineWidth = 7; c.strokeStyle = "#2b1d17";
+          c.strokeText(big, cx, cy); c.fillStyle = "#ffd66b"; c.fillText(big, cx, cy);
+          if (small) { c.font = "800 12.5px sans-serif"; c.lineWidth = 4; c.strokeText(small, W / 2, cy + 40); c.fillStyle = "#fff6dc"; c.fillText(small, W / 2, cy + 40); }
+        }
+        if (song.active) song.list.forEach(n => { if (n.holding && nowAdj >= n.endT) { n.holding = false; n.done = true; ptrs.forEach(p => { if (p.hold === n && p.sprinkle) { clearInterval(p.sprinkle); p.sprinkle = null; } }); } });
+        document.getElementById("songPause").textContent = song.paused ? "▶️" : "⏸️";
+        document.getElementById("songPause").style.display = song.active ? "block" : "none";
+      }
+      function songNow() { return song.active && song.paused ? song.pauseAt : performance.now(); }
+      function songRecord(kind) {
+        if (!song.active) return;
+        const fv = isSafeFeverActive() ? 1.5 : 1;
+        if (kind === "p") { song.p++; song.score += 100 * fv; }
+        else if (kind === "g") { song.g++; song.score += 60 * fv; }
+        else if (kind === "m") { song.m++; }
+        else if (kind === "off") { song.off++; song.score = Math.max(0, song.score - 25); }
+        song.best = Math.max(song.best, rhythmCombo);
+      }
+      function songAcc() { return song.total ? Math.min(1, song.score / (song.total * 100)) : 0; }
+      // 지금까지 나온 노트 기준 실시간 정확도
+      function songLiveAcc() {
+        if (!song.list) return 0;
+        const judged = song.list.filter(n => n.hit).length;
+        return judged ? Math.min(1, song.score / (judged * 100)) : 1;
+      }
+      const GRADES = [
+        { g: "S+", min: 0.98, col: "#ff9fd0", mult: 1.5 },
+        { g: "S",  min: 0.95, col: "#ffd66b", mult: 1.35 },
+        { g: "A",  min: 0.90, col: "#9fe0ff", mult: 1.2 },
+        { g: "B",  min: 0.80, col: "#b8f5a8", mult: 1.05 },
+        { g: "C",  min: 0.70, col: "#e6dccb", mult: 0.95 },
+        { g: "D",  min: 0.60, col: "#d8cfc4", mult: 0.85 },
+        { g: "F",  min: 0,    col: "#b9a99a", mult: 0 }
+      ];
+      function gradeOf(acc) { return GRADES.find(x => acc >= x.min - 1e-9); }
+      function gradeRank(g) { return GRADES.findIndex(x => x.g === g); }
+      function songStars(acc) { return acc >= 0.95 ? 3 : acc >= 0.8 ? 2 : acc >= PASS_ACC ? 1 : 0; }
+      function finishSong() {
+        if (!song.active) return;
+        // anything still unjudged counts as a miss
+        song.m = song.total - song.p - song.g;
+        song.active = false;
+        if (heldToast) { const ht = heldToast; heldToast = null; setTimeout(() => showToast(ht), 2600); }
+        const acc = songAcc();
+        const gr = gradeOf(acc);
+        const pct = Math.floor(acc * 100);
+        const r = song.recipe;
+        const endEl = document.getElementById("songEnd");
+        ptrs.forEach(p => { if (p.sprinkle) clearInterval(p.sprinkle); }); ptrs.clear();
+        const statLine = `✨ 완벽 ${song.p} · 👍 좋아 ${song.g} · 💨 놓침 ${song.m}${song.off ? ` · 삐끗 ${song.off}` : ""}<br>🔥 최고 콤보 ${song.best}/${song.total} · 🎼 ${song.bpm} BPM`;
+        if (gr.g !== "F") {
+          state.songBest = state.songBest || {};
+          const prev = state.songBest[r.id];
+          const newBest = !prev || acc > prev.a + 0.0001;
+          if (newBest) state.songBest[r.id] = { g: gr.g, a: Math.round(acc * 1000) / 1000 };
+          if (gr.g === "S" || gr.g === "S+") missionProgress("perfectSong");
+          playCookFanfare(true, gradeRank(gr.g) <= 1);
+          endEl.innerHTML = `
+            <div class="reveal-badge is-new">🎉 연주 성공!</div>
+            <div class="se-grade" style="color:${gr.col}">${gr.g}</div>
+            <div class="se-pct">${pct}%${newBest ? ` <span style="font-size:14px;color:#c96818">NEW BEST!</span>` : ` <span style="font-size:12px;opacity:.7">최고 ${prev.g || ""} ${Math.floor(prev.a * 100)}%</span>`}</div>
+            <div class="se-sub">${statLine}</div>`;
+          endEl.classList.add("show");
+          const mult = gr.mult * (1 + (state.upgrades.edge || 0) * 0.12);
+          setTimeout(() => { hideStage(); finishCook(mult, `🎵 ${gr.g} ${pct}%`); checkToolUnlocks(); }, 1800);
+        } else {
+          playPlopSfx();
+          endEl.innerHTML = `
+            <div class="reveal-badge">😵 아쉬워요!</div>
+            <div class="se-grade" style="color:#b9a99a">F</div>
+            <div class="se-pct">${pct}% <span style="font-size:13px;opacity:.7">/ D 등급(60%)부터 성공</span></div>
+            <div class="se-sub">${statLine}</div>
+            <div class="panel-actions">
+              <button type="button" class="act-btn plain" id="btnSongChange">그만</button>
+              <button type="button" class="act-btn sage" id="btnSongRetry">🔁 다시</button>
+            </div>`;
+          endEl.classList.add("show");
+          document.getElementById("btnSongRetry").addEventListener("click", () => { ensureAudio(); endEl.classList.remove("show"); state.pot = [...song.ings]; startSong(r); });
+          document.getElementById("btnSongChange").addEventListener("click", () => { state.pot = []; hideStage(); });
+        }
+        updateHud();
+        saveState();
+      }
+      function isNote(k) { return song.active && song.notes.has(k); }
+      window.__mkDebug = { song, slotTime, stationXY: id => stationXY(id), playId: id => playRecipe(RECIPES.find(r => r.id === id)), find: f => RECIPES.filter(r => f(r.ings)).map(r => r.id) };
+      const hitSlots = new Set();
+      let rhythmCombo = 0;
+      let lastJudge = null;          // {text,color,at}
+      let laneFlash = 0;
+      let jamUntil = 0;              // 썰고 있는 동안 비트가 깔려요
+      let lastManualChop = 0;
+      let missCheckedSlot = -1;
+
+      let lastSigned = 0;
+      const padFlash = [0, 0];
+      function judgeLane(now, lane) {
+        now -= (state.latencyMs || 0);
+        const k0 = Math.round((now - beatOrigin) / SLOT_MS);
+        let best = null, other = null;
+        for (let k = k0 - 1; k <= k0 + 1; k++) {
+          const nn = song.notes.get(k);
+          if (!nn || nn.hit) continue;
+          const dt = Math.abs(now - slotTime(k));
+          if (dt > GOOD_MS) continue;
+          if (nn.lane === lane) { if (!best || dt < best.dt) best = { k, dt, nn }; }
+          else if (!other || dt < other.dt) other = { k, dt };
+        }
+        if (!best) return other ? "wrong" : "off";
+        lastSigned = now - slotTime(best.k);
+        best.nn.hit = best.dt <= PERFECT_MS ? "p" : "g";
+        hitSlots.add(best.k);
+        playKeySound(best.nn.pitch, true);
+        return best.dt <= PERFECT_MS ? "perfect" : "good";
+      }
+      function songTap(lane) {
+        if (!song.active || song.paused) return;
+        const now = performance.now();
+        if (now < (song.resumeUntil || 0) || slotAt(now) < song.startSlot - 1) return;
+        padFlash[lane] = 1;
+        playDrumHit(lane);
+        const j = judgeLane(now, lane);
+        if (j === "perfect") { bumpRhythmCombo(); setJudge("완벽!", "#ffd66b"); laneFlash = 1; addUnlockPts(2); songRecord("p"); feverBump(2.2); }
+        else if (j === "good") { bumpRhythmCombo(); setJudge(lastSigned < 0 ? "좋아! 빠름" : "좋아! 느림", "#9fe0ff"); laneFlash = 0.7; addUnlockPts(1); songRecord("g"); feverBump(1.2); }
+        else { rhythmCombo = 0; setJudge(j === "wrong" ? "반대쪽!" : "삐끗", "#d8cfc4"); songRecord("off"); }
+        if (j === "perfect" || j === "good") { tutAdvance("chop"); if (navigator.vibrate) { try { navigator.vibrate(10); } catch {} } }
+        song.lastJudgeLane = lane;
+      }
+      function feverBump(n) {
+        if (isSafeFeverActive() || state.fever >= 100) return;
+        state.fever = Math.min(100, state.fever + n * (1 + (state.upgrades.stove || 0) * 0.06));
+      }
+      function judgeTap(now) {
+        now -= (state.latencyMs || 0);                    // 박자 맞추기 보정
+        const k0 = Math.round((now - beatOrigin) / SLOT_MS);
+        let best = null;
+        for (let k = k0 - 1; k <= k0 + 1; k++) {
+          if (!isNote(k) || hitSlots.has(k)) continue;
+          const dt = Math.abs(now - slotTime(k));
+          if (!best || dt < best.dt) best = { k, dt };
+        }
+        if (best && best.dt <= GOOD_MS) {
+          lastSigned = now - slotTime(best.k);
+          hitSlots.add(best.k);
+          { const nn = song.notes.get(best.k); if (nn) { nn.hit = best.dt <= PERFECT_MS ? "p" : "g"; playKeySound(nn.pitch); if (nn.ing !== state.boardIng) { state.boardIng = nn.ing; chopStep = 0; } } }
+          if (hitSlots.size > 64) { const min = best.k - 32; hitSlots.forEach(x => { if (x < min) hitSlots.delete(x); }); }
+          return best.dt <= PERFECT_MS ? "perfect" : "good";
+        }
+        return "off";
+      }
+
+      function setJudge(text, color) { lastJudge = { text, color, at: performance.now() }; }
+
+      function bumpRhythmCombo() {
+        rhythmCombo++;
+        if (rhythmCombo > (state.bestCombo || 0)) state.bestCombo = rhythmCombo;
+        const m = ensureMission();
+        if (!m.done && m.type === "combo" && rhythmCombo > m.progress) missionProgress("combo", rhythmCombo - m.progress);
+      }
+
+      // Notes that slid past while the player was chopping count as misses
+      function checkMissedNotes(now) {
+        if (!song.active || !song.list) return;
+        const nowAdj = now - (state.latencyMs || 0);
+        for (const n of song.list) {
+          if (n.t > nowAdj) break;
+          if (!n.hit && nowAdj > n.t + GOOD_MS) {
+            n.hit = "m";
+            rhythmCombo = 0;
+            stJudge(n.tool, "놓침", "#ffb4a0");
+          }
+        }
+        if (now > slotTime(song.endSlot) + 250) finishSong();
+      }
+
+      /* ---------- 🔓 썰면서 재료 해금 ---------- */
+      function unlockNeed() {
+        const k = state.unlockedIngs.filter(id => ING_MAP[id] && ING_MAP[id].unlockCost > 0).length;
+        return 30 + k * 8;
+      }
+      function hasLockedLeft() {
+        return INGREDIENTS.some(i => i.unlockCost > 0 && !state.unlockedIngs.includes(i.id) && !townGate(i.id));
+      }
+      function addUnlockPts(pts) {
+        if (!hasLockedLeft()) return;
+        state.unlockPts = (state.unlockPts || 0) + pts;
+        if (state.unlockPts >= unlockNeed()) {
+          state.unlockPts = 0;
+          unlockNextIngredient();
+        }
+      }
+      function unlockNextIngredient() {
+        let g = pickGiftIngredient();
+        if (!g) g = INGREDIENTS.filter(i => i.unlockCost > 0 && !state.unlockedIngs.includes(i.id) && !townGate(i.id)).sort((a, b) => a.unlockCost - b.unlockCost)[0];
+        if (!g) return;
+        state.unlockedIngs.push(g.id);
+        state.inv[g.id] = (state.inv[g.id] || 0) + 3;
+        const opened = makeableWith(g.id).filter(r => !state.discovered[r.id]).length;
+        missionProgress("unlock");
+        setTimeout(() => {
+          playCookFanfare(true, true);
+          showDishReveal({
+            badge: "🔓 새 재료가 열렸어요!",
+            badgeClass: "is-new",
+            emoji: g.emoji,
+            name: g.name,
+            ings: [],
+            goldText: opened ? `📜 이 재료로 만드는 요리 ${opened}개가 앞으로 당겨졌어요` : "손질해서 냄비에 넣어 봐요"
+          });
+          renderIngredientStrip();
+          renderQueue(true);
+          updateHud();
+          saveState();
+        }, 250);
+      }
       let rhythmStreak = 0;
       let itemOnBeats = 0;
       function beatPhase(now) { return (((now - beatOrigin) % BEAT_MS) + BEAT_MS) % BEAT_MS / BEAT_MS; }
@@ -4020,19 +5041,7 @@
       function performChop(px, py, isAuto = false) {
         const now = performance.now();
 
-        // Starting a fresh item takes 1 raw ingredient from the storeroom
-        if (chopStep === 0) {
-          const boardId = state.boardIng;
-          if ((state.raw[boardId] || 0) <= 0) {
-            if (!isAuto) {
-              potBounce = 0;
-              showToast(`🧺 ${ING_MAP[boardId].emoji} ${ING_MAP[boardId].name}이(가) 다 떨어졌어요!`);
-              openSourceModal(boardId);
-            }
-            return;
-          }
-          state.raw[boardId]--;
-        }
+        // (원재료 공수 없음: 해금한 재료는 도마에 무한히 올라와요)
 
         if (!isAuto) {
           if (now - lastChopAt < 1400) combo++;
@@ -4043,9 +5052,16 @@
         // Rhythm judgement (manual chops only)
         if (chopStep === 0) itemOnBeats = 0;
         let onBeat = false;
-        if (!isAuto && state.rhythmOn !== false) {
-          onBeat = beatOffsetMs(now) <= BEAT_WINDOW;
-          if (onBeat) { rhythmStreak++; itemOnBeats++; } else { rhythmStreak = 0; }
+        if (!isAuto) {
+          lastManualChop = now;
+          jamUntil = now + 2600;
+          {
+            const j = judgeTap(now);
+            if (j === "perfect") { onBeat = true; itemOnBeats++; bumpRhythmCombo(); setJudge("완벽!", "#ffd66b"); laneFlash = 1; addUnlockPts(2); songRecord("p"); }
+            else if (j === "good") { onBeat = true; itemOnBeats++; bumpRhythmCombo(); setJudge(lastSigned < 0 ? "좋아! 빠름" : "좋아! 느림", "#9fe0ff"); laneFlash = 0.7; addUnlockPts(1); songRecord("g"); }
+            else { rhythmCombo = 0; setJudge("삐끗", "#d8cfc4"); songRecord("off"); }
+            rhythmStreak = rhythmCombo;
+          }
         }
 
         const safeFever = isSafeFeverActive();
@@ -4081,11 +5097,11 @@
             if (navigator.vibrate) {
               try { navigator.vibrate(8); } catch {}
             }
-            playChopSfx(chopStep * 2 + (combo % 3), false);
+            if (!song.active) playChopSfx(chopStep * 2 + (combo % 3), false);
             spawnChopParticles(cutX, cy, ing.color, ing.accent, 7, false);
             addTrauma(0.14);
-            const cutWord = (onBeat ? "🎵 " : "") + (chopStep === 1 ? "탁! (1/3)" : "탁탁! (2/3)");
-            spawnFloatText(cutX, cy - zone.boardR * 0.62, cutWord, onBeat ? "#9fe0ff" : "#fff6dc", onBeat ? 15 : 14);
+            const cutWord = chopStep === 1 ? "탁!" : "탁탁!";
+            spawnFloatText(cutX, cy - zone.boardR * 0.25, cutWord, onBeat ? "#9fe0ff" : "#fff6dc", onBeat ? 15 : 14);
             if (onBeat) spawnChopParticles(cutX, cy - 6, "#9fe0ff", "#ffffff", 4, false);
           } else {
             spawnChopParticles(cutX, cy, ing.color, ing.accent, 3, false);
@@ -4099,12 +5115,12 @@
           let amount = getChopYield();
           if (safeFever) amount *= 2;
           if (isCrit) amount *= getCritMult();
-          // 3 cuts all on the beat -> rhythm bonus
+          // 3 cuts all on the beat -> rhythm bonus (+ combo bonus)
           const rhythmBonus = !isAuto && itemOnBeats >= CHOPS_PER_ITEM;
           if (rhythmBonus) {
-            amount += safeFever ? 2 : 1;
+            amount += (safeFever ? 2 : 1) + (rhythmCombo >= 30 ? 2 : rhythmCombo >= 10 ? 1 : 0);
             if (!safeFever) state.fever = Math.min(100, state.fever + 2);
-            spawnFloatText(cx, cy - zone.boardR * 1.05, `🎵 리듬 보너스 +${safeFever ? 2 : 1}!`, "#9fe0ff", 17);
+            spawnFloatText(cx, cy + zone.boardR * 0.2, `🎵 리듬 보너스!`, "#9fe0ff", 17);
           }
           itemOnBeats = 0;
 
@@ -4125,16 +5141,15 @@
             if (navigator.vibrate) {
               try { navigator.vibrate(isCrit ? 28 : 16); } catch {}
             }
-            playChopSfx(combo + 4, isCrit);
-            playPrepCompleteSfx(isCrit);
+            if (!song.active) { playChopSfx(combo + 4, isCrit); playPrepCompleteSfx(isCrit); }
             spawnChopParticles(cx, cy, ing.color, ing.accent, isCrit ? 18 : 11, isCrit);
             spawnDockCollect(cx, cy, ing.id);
             addTrauma(isCrit ? 0.5 : 0.26);
             if (isCrit) {
               hitstopUntil = now + 42;
-              spawnFloatText(cx, cy - zone.boardR * 0.78, `⚡ 완벽 손질! +${amount} ${ing.name}`, "#ffd66b", 20);
+              spawnFloatText(cx, cy - zone.boardR * 0.1, `⚡ 완벽 손질! +${amount} ${ing.name}`, "#ffd66b", 20);
             } else {
-              spawnFloatText(cx, cy - zone.boardR * 0.72, `✨ 손질 완료! +${amount} ${ing.emoji}`, "#b8f5a8", 18);
+              spawnFloatText(cx, cy - zone.boardR * 0.1, `✨ 손질 완료! +${amount} ${ing.emoji}`, "#b8f5a8", 18);
             }
           } else {
             spawnChopParticles(cx, cy, ing.color, ing.accent, 5, false);
@@ -4147,6 +5162,7 @@
       }
 
       function addIngredientToPot(ingId, sourceEl) {
+        if (song.active) { showToast("🎵 연주 중이에요! 끝나고 바꿔요"); return; }
         if (stir.active) {
           showToast("🥄 젓는 중이에요! 다 저은 뒤에 넣어요.");
           return;
@@ -4188,7 +5204,7 @@
       }
 
       function clearPot() {
-        if (state.pot.length === 0) return;
+        if (state.pot.length === 0 || song.active) return;
         cancelStir();
         state.pot.forEach(id => {
           state.inv[id] = (state.inv[id] || 0) + 1;
@@ -4216,6 +5232,7 @@
       let potSmell = null;
 
       function computeSmell() {
+        if (song.active) { potSmell = null; return; }
         const pot = state.pot;
         if (!pot.length) { potSmell = null; return; }
         const P = new Set(pot);
@@ -4229,6 +5246,35 @@
           return;
         }
 
+        // The first few queue cards come first
+        {
+          let bestQ = null;
+          queueShown.slice(0, 5).forEach(id => {
+            const r = RECIPES.find(x => x.id === id);
+            if (!r || r.ings.length < P.size || r.ings.length > getPotMaxSlots()) return;
+            const hit = [...P].filter(x => r.ings.includes(x)).length;
+            if (hit === P.size && (!bestQ || r.ings.length - hit < bestQ.left)) bestQ = { r, left: r.ings.length - hit };
+          });
+          if (bestQ && bestQ.left > 0) {
+            potSmell = { text: `📜 ${bestQ.r.name}까지 재료 ${bestQ.left}개 더`, color: "#ffe694" };
+            return;
+          }
+        }
+        if (state.night && state.night.active && state.night.tickets.length) {
+          let bestT = null;
+          state.night.tickets.forEach(c => {
+            const r = RECIPES.find(x => x.id === c.recipeId);
+            if (!r || r.ings.length < P.size) return;
+            const hit = [...P].filter(id => r.ings.includes(id)).length;
+            if (hit === P.size && (!bestT || r.ings.length - hit < bestT.left)) bestT = { r, left: r.ings.length - hit };
+          });
+          if (bestT) {
+            potSmell = bestT.left === 0
+              ? { text: `🎫 주문 요리 완성 냄새! ${bestT.r.emoji}`, color: "#b8f5a8" }
+              : { text: `🎫 ${bestT.r.emoji} 주문까지 재료 ${bestT.left}개 더`, color: "#ffe694" };
+            return;
+          }
+        }
         const maxSlots = getPotMaxSlots();
         let need1U = false, swap1U = false, need1D = false, swap1D = false, need2U = false;
         for (const { r, set } of RECIPE_SETS_CACHE) {
@@ -4368,8 +5414,21 @@
           addStir(0.25);
           return;
         }
+        if (song.active) { song.paused ? resumeSong() : pauseSong(); return; }
         if (state.pot.length < 2) {
-          showToast(`재료를 ${getPotRangeText()} 넣어야 요리할 수 있어요!`);
+          showToast(`재료를 ${getPotRangeText()} 담아야 연주할 수 있어요!`);
+          return;
+        }
+        {
+          const rec = RECIPE_BY_KEY.get(comboKey(state.pot));
+          if (!rec) {
+            potBounce = 0.5;
+            playPlopSfx();
+            showToast("🤔 이 조합으론 요리가 안 돼요 — 냄비 위 냄새 힌트를 봐요");
+            return;
+          }
+          ensureAudio();
+          startSong(rec);
           return;
         }
         if ((state.water || 0) <= 0) {
@@ -4377,12 +5436,7 @@
           potBounce = 0.5;
           return;
         }
-        const known = RECIPE_BY_KEY.get(comboKey(state.pot));
-        if (known && (state.discovered[known.id] || 0) >= AUTO_STIR_MASTERY) {
-          finishCook(1, "🤖 숙련 자동 젓기");
-          return;
-        }
-        startStir();
+        finishCook(1, "");   // 젓기 없이 바로 완성
       }
 
       function finishCook(speedMult = 1, stirLabel = "") {
@@ -4415,9 +5469,13 @@
           const isOrder = false; // 심야 주문서 → 오늘의 미션으로 대체
           const orderMult = isOrder ? 2.5 : 1;
 
-          const earned = Math.round(recipe.price * getSellMult() * masteryBonus * orderMult * speedMult);
-          state.gold += earned;
-          state.totalGold += earned;
+          if (isNew && state.night.active) state.night.finds++;
+          const served = serveTicketFor(recipe, speedMult);
+          const earned = served >= 0 ? served : Math.round(recipe.price * getSellMult() * masteryBonus * orderMult * speedMult);
+          if (served < 0) {
+            state.gold += earned;
+            state.totalGold += earned;
+          }
 
           playCookFanfare(isNew, isOrder);
           spawnChopParticles(zone.potX, zone.potY - 12, "#f2b84b", "#fff3cf", 16, true);
@@ -4447,6 +5505,15 @@
               goldText: `+${earned.toLocaleString()}원 (숙련 Lv.${state.discovered[recipe.id]})`
             });
             pickNextOrder();
+          } else if (served >= 0) {
+            showDishReveal({
+              badge: isNew ? "✨ NEW! 손님 주문 요리 발견 & 서빙!" : "🎉 주문 완료! 손님께 서빙",
+              badgeClass: isNew ? "is-new" : "is-order",
+              emoji: recipe.emoji,
+              name: recipe.name,
+              ings: usedIngs,
+              goldText: `+${earned.toLocaleString()}원 (${state.night.served + state.night.sent}/${state.night.total})`
+            });
           } else if (isNew) {
             showDishReveal({
               badge: "✨ NEW 신메뉴 도감 등록!",
@@ -4492,7 +5559,7 @@
         state.safeFeverUntil = Date.now() + 12000;
         closeAllModals();
         playCookFanfare(true, false);
-        showToast("🌿 안정 손질 발동! 12초간 수확 2배 & 100% 치명타!");
+        showToast("🎵 피버 타임! 12초간 점수 ×1.5");
         updateHud();
       }
 
@@ -4543,7 +5610,10 @@
       const toastBox = document.getElementById("toastBox");
 
       let toastTimer = null;
+      let heldToast = null;
       function showToast(msg) {
+        // 연주 중엔 노트 줄을 가리지 않게 미뤘다가 곡이 끝나면 보여줘요
+        if (typeof song !== "undefined" && song.active && !String(msg).startsWith("🎵")) { heldToast = msg; return; }
         toastBox.textContent = msg;
         toastBox.classList.add("show");
         clearTimeout(toastTimer);
@@ -4608,7 +5678,15 @@
         return true;
       }
 
+      // 가공품(식용유·간장·밥…)은 해금하면 무한. 물은 더 이상 쓰지 않아요.
+      const INFINITE_STOCK = 99;
+      function refillUnlimited() {
+        state.water = INFINITE_STOCK;
+        state.unlockedIngs.forEach(id => { if (!SAUCE_RECIPE[id]) state.inv[id] = INFINITE_STOCK; });
+      }
+
       function updateHud() {
+        refillUnlimited();
         goldDisplay.textContent = `🪙 ${state.gold.toLocaleString()}`;
         const safeLeft = Math.max(0, (state.safeFeverUntil - Date.now()) / 1000);
         if (safeLeft > 0) {
@@ -4623,19 +5701,39 @@
         }
 
         orderText.textContent = missionLabel();
+        renderQueue(false);
+        if (orderRail && state.night.active) {
+          // refresh ticket status labels (재료 있음/손질 필요) without re-animating
+          const tks = orderRail.querySelectorAll(".ticket");
+          state.night.tickets.forEach((c, i) => {
+            const el = tks[i];
+            if (!el) return;
+            const st = ticketStatus(c);
+            const stEl = el.querySelector(".t-st");
+            if (stEl && stEl.textContent !== st.text) { stEl.textContent = st.text; el.classList.toggle("ready", st.cls === "ready"); }
+          });
+        }
         document.getElementById("missionBadge").textContent = state.mission && state.mission.done ? "✅" : "오늘";
 
         const discNum = Object.keys(state.discovered).length;
         recipeCount.textContent = `${discNum}/${RECIPES.length}`;
 
         potSlotText.textContent = `${state.pot.length}/${getPotMaxSlots()}`;
-        btnCook.disabled = state.pot.length < 2;
+        btnCook.disabled = !song.active && state.pot.length < 2;
         computeSmell();
-        btnCook.firstElementChild.textContent = stir.active ? "🥄" : "🔥";
+        btnCook.firstElementChild.textContent = song.active ? (song.paused ? "▶️" : "⏸️") : "🎵";
         if (stir.active) potSlotText.textContent = `${Math.min(stir.progress, stir.need).toFixed(1)}/${stir.need}`;
 
         const curBoard = ING_MAP[state.boardIng];
         boardSwitchIcon.textContent = curBoard.emoji;
+        {
+          const st = prepStyle(state.boardIng);
+          state.seenPrep = state.seenPrep || {};
+          if (false) {
+            state.seenPrep[st] = 1;
+            setTimeout(() => showToast(PREP_STYLES[st].intro), 400);
+          }
+        }
       }
 
       const stripTabs = document.getElementById("stripTabs");
@@ -4675,21 +5773,7 @@
         ingredientStrip.innerHTML = "";
         const tab = state.stripTab;
 
-        // Water lives in the sauce tab (and in "have" for quick top-ups)
-        if (tab === "sauce" || tab === "have") {
-          const w = document.createElement("button");
-          w.className = "ing-chip water" + ((state.water || 0) <= 0 ? " empty" : "");
-          w.dataset.ingId = "water";
-          w.title = `물 (요리 1번에 1개) · 탭하면 ${WATER_PACK.qty}개 구매 🪙${WATER_PACK.price}`;
-          w.setAttribute("aria-label", "물 구매");
-          w.innerHTML = `
-            <span class="ing-count">${state.water || 0}</span>
-            <span class="ing-emoji">💧</span>
-            <span class="ing-buy">🛒${WATER_PACK.price}</span>
-          `;
-          w.addEventListener("click", buyWater);
-          ingredientStrip.appendChild(w);
-        }
+        refillUnlimited();
 
         const ids = stripIdsForTab(tab);
         ids.forEach(id => {
@@ -4705,7 +5789,7 @@
           chip.title = ing.name;
           chip.setAttribute("aria-label", ing.name);
           chip.innerHTML = `
-            <span class="ing-count">${cnt}</span>
+            <span class="ing-count">${!SAUCE_RECIPE[id] ? "∞" : cnt}</span>
             <span class="ing-emoji">${ing.emoji}</span>
           `;
           chip.addEventListener("click", () => addIngredientToPot(id, chip));
@@ -4724,7 +5808,7 @@
 
       function updateIngredientCounts() {
         const tab = state.stripTab;
-        const expected = ((tab === "sauce" || tab === "have") ? ["water"] : []).concat(stripIdsForTab(tab));
+        const expected = stripIdsForTab(tab);
         const chips = [...ingredientStrip.querySelectorAll(".ing-chip")];
         if (chips.map(c => c.dataset.ingId).join(",") !== expected.join(",")) {
           renderIngredientStrip();
@@ -4733,7 +5817,7 @@
         chips.forEach(chip => {
           const id = chip.dataset.ingId;
           const cnt = id === "water" ? (state.water || 0) : (state.inv[id] || 0);
-          chip.querySelector(".ing-count").textContent = cnt;
+          chip.querySelector(".ing-count").textContent = !SAUCE_RECIPE[id] ? "∞" : cnt;
           chip.classList.toggle("empty", cnt <= 0);
           if (id !== "water") chip.classList.toggle("is-board", state.boardIng === id);
         });
@@ -4749,13 +5833,16 @@
         if (id === "modalMap") renderMapModal();
         if (id === "modalSettings") renderSettings();
         if (id === "modalRecord") renderRecordModal();
+        if (id === "modalTicket") renderTicketModal();
         if (id === "modalSource") renderSourceModal();
         if (id === "modalField") renderFieldModal();
         document.getElementById(id).classList.add("open");
       }
 
+      let pendingCook = null;
       function closeAllModals() {
         document.querySelectorAll(".modal-backdrop").forEach(m => m.classList.remove("open"));
+        if (pendingCook) { const pc = pendingCook; pendingCook = null; finishCook(pc.mult, pc.label); }
         if (typeof shopOpen !== "undefined" && shopOpen) renderShop();
       }
 
@@ -4801,12 +5888,13 @@
                 <div class="rd-combo">${comboHtml}</div>
               </div>
             </div>
-            <button type="button" class="mini-btn sage${canLoad ? "" : " is-disabled"}" id="btnDetailLoadPot" title="냄비에 담기" aria-label="냄비에 담기">🍲+</button>
+            <button type="button" class="mini-btn sage" id="btnDetailLoadPot" title="이 요리 연주하기" aria-label="이 요리 연주하기">🎵 ${state.songBest && state.songBest[r.id] && state.songBest[r.id].g ? state.songBest[r.id].g : "연주"}</button>
           `;
 
           const loadBtn = document.getElementById("btnDetailLoadPot");
           if (loadBtn) {
             loadBtn.addEventListener("click", () => {
+              playRecipe(r); return;
               if (r.ings.length > getPotMaxSlots()) {
                 showToast(`🍲 냄비를 ${r.ings.length}칸으로 업그레이드해야 담을 수 있어요!`);
                 return;
@@ -4959,7 +6047,7 @@
         if (ing) {
           const unlocked = state.unlockedIngs.includes(ing.id);
           iconEl.textContent = ing.emoji;
-          textEl.innerHTML = `<b>${ing.name}</b> — ${unlocked ? (isProcessed(ing.id) ? "해금 완료! 마트에서 사서 손질 없이 바로 써요." : "해금 완료! 도마에서 손질해 신메뉴를 조합해 보세요.") : (townGate(ing.id) ? `${townGate(ing.id).emoji} ${townGate(ing.id).name}으로 이사하면 해금할 수 있어요` : `해금 시 ${ing.name} 3개 즉시 지급 & 신규 레시피 조합 가능`)}`;
+          textEl.innerHTML = `<b>${ing.name}</b> — ${unlocked ? (isProcessed(ing.id) ? "해금 완료! 손질 없이 무한으로 써요." : "해금 완료! 도마에서 손질해 신메뉴를 조합해 보세요.") : (townGate(ing.id) ? `${townGate(ing.id).emoji} ${townGate(ing.id).name}으로 이사하면 열려요` : "🔓 도마에서 썰다 보면 열려요")}`;
           return;
         }
         iconEl.textContent = "💡";
@@ -5029,7 +6117,7 @@
           box.innerHTML = `
             <button type="button" class="tile-emoji-btn" aria-label="${ing.name} 설명 보기">${ing.emoji}</button>
             <div class="tile-title">${ing.name}</div>
-            <button type="button" class="mini-btn full sage" ${unlocked || gate || state.gold < ing.unlockCost ? "disabled" : ""}>${unlocked ? "✅" : gate ? `🔒 ${gate.emoji}` : `🪙 ${ing.unlockCost.toLocaleString()}`}</button>
+            <button type="button" class="mini-btn full sage" disabled>${unlocked ? "✅" : gate ? `🔒 ${gate.emoji}` : "🎁"}</button>
           `;
 
           const showIngInfo = () => {
@@ -5048,7 +6136,7 @@
 
           box.querySelector(".mini-btn").addEventListener("click", e => {
             e.stopPropagation();
-            if (unlocked || gate || state.gold < ing.unlockCost) return;
+            return; // 재료는 밤 영업 중 손님이 가져와요
             state.gold -= ing.unlockCost;
             state.unlockedIngs.push(ing.id);
             state.inv[ing.id] = (state.inv[ing.id] || 0) + 3;
@@ -5071,18 +6159,17 @@
       }
 
       const STORE_TABS = [
-        { id: "have", label: "⭐ 보유" },
+        { id: "have", label: "⭐ 해금" },
         { id: "veg",  label: "🥬 채소·과일" },
         { id: "meat", label: "🥩 고기·해물" },
-        { id: "etc",  label: "🍱 면·가공" },
-        { id: "mart", label: "🛒 마트" }
+        { id: "etc",  label: "🍱 면·가공" }
       ];
       let storeTab = null; // null -> follow the board ingredient's category on first open
 
       function storeItemsForTab(tab) {
         const choppable = INGREDIENTS.filter(i => !i.secret && !isProcessed(i.id));
         if (tab === "have") {
-          return choppable.filter(i => state.unlockedIngs.includes(i.id) && ((state.raw[i.id] || 0) > 0 || (state.inv[i.id] || 0) > 0));
+          return choppable.filter(i => state.unlockedIngs.includes(i.id));
         }
         return choppable.filter(i => ingCat(i.id) === tab);
       }
@@ -5097,13 +6184,7 @@
           b.setAttribute("role", "tab");
           b.setAttribute("aria-selected", storeTab === t.id ? "true" : "false");
           // Small badge: how many raw items are waiting in this tab
-          let badge = "";
-          if (t.id !== "mart") {
-            const rawSum = storeItemsForTab(t.id)
-              .filter(i => state.unlockedIngs.includes(i.id))
-              .reduce((n, i) => n + (state.raw[i.id] || 0), 0);
-            badge = `<span class="tab-dot">🧺${rawSum}</span>`;
-          }
+          const badge = "";
           b.innerHTML = `${t.label}${badge}`;
           b.addEventListener("click", () => {
             if (storeTab === t.id) return;
@@ -5121,13 +6202,13 @@
         const emptyEl = document.getElementById("storeEmpty");
         const snap = document.getElementById("boardGoldSnap");
         if (snap) snap.textContent = `🪙 ${state.gold.toLocaleString()}`;
-        if (!storeTab) storeTab = ingCat(state.boardIng) === "sauce" ? "have" : ingCat(state.boardIng);
+        if (!storeTab || storeTab === "mart") storeTab = ingCat(state.boardIng) === "sauce" ? "have" : ingCat(state.boardIng);
         renderStoreTabs();
         grid.innerHTML = "";
         martGrid.innerHTML = "";
         emptyEl.textContent = "";
 
-        if (storeTab === "mart") {
+        if (false) {
           grid.style.display = "none";
           martGrid.style.display = "";
           renderMartGrid();
@@ -5138,12 +6219,12 @@
 
         const items = storeItemsForTab(storeTab);
         if (items.length === 0) {
-          emptyEl.textContent = storeTab === "have" ? "🧺 비어 있어요! 채소 탭에서 밭으로 가 볼까요?" : "아직 재료가 없어요";
+          emptyEl.textContent = "아직 재료가 없어요";
         }
         items.forEach(ing => {
           const unlocked = state.unlockedIngs.includes(ing.id);
           const gate = unlocked ? null : townGate(ing.id);
-          const canBuy = !unlocked && !gate && state.gold >= ing.unlockCost;
+          const canBuy = false; // 재료는 손님이 선물로 가져와요
           const isCur = state.boardIng === ing.id;
           const box = document.createElement("button");
           box.type = "button";
@@ -5154,19 +6235,23 @@
           box.innerHTML = `
             <div class="tile-emoji">${ing.emoji}</div>
             <div class="tile-title">${ing.name}</div>
-            <div class="stat-chip">${unlocked ? `🧺${state.raw[ing.id] || 0} → 🔪${state.inv[ing.id] || 0}` : gate ? `🔒 ${gate.emoji} ${gate.name}` : (canBuy ? `🔓 🪙${ing.unlockCost.toLocaleString()}` : `🔒 🪙${ing.unlockCost.toLocaleString()}`)}</div>
+            <div class="stat-chip">${unlocked ? `🔪 ${state.inv[ing.id] || 0}${isCur ? " · 도마 위" : ""}` : gate ? `🔒 ${gate.emoji} ${gate.name}` : "🔓 썰면 열려요"}</div>
           `;
           box.addEventListener("click", () => {
             if (unlocked) {
+              if (state.boardIng !== ing.id) {
+                state.boardIng = ing.id;
+                chopStep = 0;
+                boardDropAnim = 1;
+              }
               playPlopSfx();
-              openSourceModal(ing.id);
+              closeAllModals();
+              updateHud();
+              updateIngredientCounts();
+              saveState();
             } else if (gate) {
-              showToast(`🔒 ${ing.emoji} ${ing.name}은(는) ${gate.emoji} ${gate.name}으로 이사하면 해금돼요!`);
-            } else if (state.gold >= ing.unlockCost) {
-              state.gold -= ing.unlockCost;
-              state.unlockedIngs.push(ing.id);
-              state.inv[ing.id] = (state.inv[ing.id] || 0) + 3;
-              state.raw[ing.id] = (state.raw[ing.id] || 0) + 3;
+              showToast(`🔒 ${ing.emoji} ${ing.name}은(는) ${gate.emoji} ${gate.name}으로 이사하면 열려요!`);
+            } else if (false) {
               state.boardIng = ing.id;
               chopStep = 0;
               boardDropAnim = 1;
@@ -5880,7 +6965,7 @@
         document.getElementById("decorGold").textContent = `🪙 ${state.gold.toLocaleString()}`;
         const owned = decorOwnedCount();
         document.getElementById("decorInfo").innerHTML =
-          `<b>가게 분위기 ${owned}/${DECOR.length}</b> — 소품 하나마다 가게 팁 +${Math.round(DECOR_TIP * 100)}% (지금 +${Math.round(owned * DECOR_TIP * 100)}%)`;
+          `<b>가게 분위기 ${owned}/${DECOR.length}</b> — 소품 하나마다 손님 팁 +${Math.round(DECOR_TIP * 100)}% (지금 +${Math.round(owned * DECOR_TIP * 100)}%)`;
         const grid = document.getElementById("decorGrid");
         grid.innerHTML = "";
         DECOR.forEach(d => {
@@ -5907,7 +6992,7 @@
               state.gold -= d.price;
               state.decor[d.id] = "on";
               playCookFanfare(true, false);
-              showToast(`🎨 ${d.emoji} ${d.name} 설치! 가게 팁 +${Math.round(DECOR_TIP * 100)}%`);
+              showToast(`🎨 ${d.emoji} ${d.name} 설치! 손님 팁 +${Math.round(DECOR_TIP * 100)}%`);
             } else {
               showToast(`🪙 ${(d.price - state.gold).toLocaleString()}원 더 필요해요!`);
               return;
@@ -5958,7 +7043,7 @@
           emoji: t.emoji,
           name: t.name,
           ings: [],
-          goldText: `가게 수입 ×${t.pay}${newIngs ? ` · 새 재료 ${newIngs} 해금 가능` : ""}`
+          goldText: `주문 수입 ×${t.pay}${newIngs ? ` · 새 재료 ${newIngs} 해금 가능` : ""}`
         });
         closeAllModals();
         if (shopOpen) { fillEmptySeats(); renderShop(); }
@@ -6170,8 +7255,9 @@
         return `<span class="rd-meta-pill">${rg.lv ? "💛".repeat(rg.lv) + " 단골" : "🤝 손님"} ${next ? `${rg.served}/${next}` : "MAX"}</span>`;
       }
 
-      function recipePillsHtml(r, known) {
+      function recipePillsHtml(r, known, clue) {
         return r.ings.map(id => {
+          if (!known && clue && id === clue) return `<span class="rd-ing-pill" style="background:#fff1cc;border-color:#c96818;">${ING_MAP[id].emoji} ${ING_MAP[id].name}</span>`;
           if (!known) return `<span class="rd-ing-pill">❔</span>`;
           const has = (state.inv[id] || 0) > 0;
           return `<span class="rd-ing-pill${has ? "" : " missing"}">${ING_MAP[id].emoji} ${ING_MAP[id].name} ×${state.inv[id] || 0}</span>`;
@@ -6463,12 +7549,9 @@
         return { x: zone.potX - r * 1.15, y: zone.potY - r * 1.05, w: r * 2.3, h: r * 2.1 };
       }
       const TUT_STEPS = [
-        { key: "chop",  text: "🔪 도마를 3번 탭해서 재료를 손질해요", target: () => shopOpen ? null : boardRectNow() },
-        { key: "pot",   text: "👇 손질한 재료를 눌러 냄비에 2개 넣어요 (냄비 위 냄새가 힌트!)", target: () => shopOpen ? null : rectOfEl("ingredientStrip") },
-        { key: "cook",  text: stir => stir ? "🥄 냄비 위를 손가락으로 빙글빙글 저어요! 빠를수록 보너스" : "🔥 끓이기를 눌러요", target: () => shopOpen ? null : (stir.active ? potRectNow() : rectOfEl("btnCook")) },
-        { key: "shop",  text: "🏪 가게를 열어 손님에게 팔아 봐요", target: () => rectOfEl("btnShop") },
-        { key: "serve", text: "🙋 손님을 누르고 → 🍳 재료를 골라 → 🍽️ 내놓기!", target: () => shopOpen ? (shopPicking ? rectOfEl("shopPanel") : rectOfEl("shopSeats")) : rectOfEl("btnShop") },
-        { key: "store", text: "🧺 재료가 떨어지면 창고(🔄 버튼)에서 밭·바다·마트로 구해 와요. 이제 자유롭게 요리해요!", target: () => shopOpen ? rectOfEl("btnShopClose") : rectOfEl("btnBoardSwitch"), manual: true }
+        { key: "queue", text: "📜 위 카드를 누르면 그 요리 연주가 바로 시작돼요", target: () => rectOfEl("orderRail") },
+        { key: "chop",  text: "🥁 위 줄의 노트가 왼쪽 동그라미에 닿을 때, 노트에 그려진 도구를 쳐요!", target: () => (stageEl.classList.contains("show") ? boardRectNow() : null) },
+        { key: "store", text: "🔓 잘 칠수록 새 재료가, 요리를 모을수록 새 도구(팬·계란·종)가 열려요", target: () => rectOfEl("orderRail"), manual: true }
       ];
       function tutAdvance(key) {
         if (state.tut >= TUT_STEPS.length) return;
@@ -6532,13 +7615,461 @@
         if (step) tutAdvance(step.key);
       });
 
+      /* ---------- 🌙 하루 영업 ---------- */
+      const orderRail = document.getElementById("orderRail");
+      const MAX_TICKETS = 3;
+
+      function nightPlan(num) {
+        return { total: Math.min(12, 6 + Math.floor((num - 1) / 2)), vip: num % 5 === 0 };
+      }
+
+      function nightPending(n) {
+        return n.total - n.served - n.sent - n.tickets.length;
+      }
+
+      /* ---------- 🎁 새 재료는 손님이 가져와요 ---------- */
+      const GIFTS_PER_NIGHT = 2;
+      const GIFT_SLOTS = [1, 3];          // n번째로 오는 손님이 선물 손님
+
+      function makeableWith(extraId) {
+        const have = new Set(state.unlockedIngs);
+        if (extraId) have.add(extraId);
+        const maxSlots = getPotMaxSlots();
+        return RECIPES.filter(r => recipeOpen(r) && !r.craftItem && r.ings.length <= maxSlots &&
+          (!extraId || r.ings.includes(extraId)) &&
+          r.ings.every(id => have.has(id) || (ING_MAP[id].sauce && isIngVisible(id)) || (id === "char" && (state.inv.char || 0) > 0)));
+      }
+
+      // Pick the locked ingredient that opens the most new dishes right now
+      function pickGiftIngredient() {
+        const cands = INGREDIENTS.filter(i =>
+          i.unlockCost > 0 && !state.unlockedIngs.includes(i.id) && !townGate(i.id));
+        let best = null;
+        cands.forEach(i => {
+          const score = makeableWith(i.id).length;
+          if (score > 0 && (!best || score > best.score || (score === best.score && i.unlockCost < best.ing.unlockCost))) best = { ing: i, score };
+        });
+        return best ? best.ing : null;
+      }
+
+      function giftTicket() {
+        const g = pickGiftIngredient();
+        if (!g) return null;
+        const dishes = makeableWith(g.id);
+        const fresh = dishes.filter(r => !state.discovered[r.id]);
+        const pool = (fresh.length ? fresh : dishes).sort((a, b) => a.ings.length - b.ings.length);
+        const r = pool[Math.floor(Math.random() * Math.min(3, pool.length))];
+        const town = currentTown();
+        const seated = new Set(state.night.tickets.map(x => x.name));
+        const locals = CUSTOMERS.filter(c => (c.town || 0) === town.id && !seated.has(c.name));
+        const who = pickRandom(locals.length ? locals : CUSTOMERS.filter(c => typeof c.town === "number"));
+        // Unlock + hand over 3 prepped pieces
+        state.unlockedIngs.push(g.id);
+        state.inv[g.id] = (state.inv[g.id] || 0) + 3;
+        if (!isProcessed(g.id) && chopStep === 0) { state.boardIng = g.id; boardDropAnim = 1; }
+        state.night.giftsGiven = (state.night.giftsGiven || 0) + 1;
+        state.night.gifted = (state.night.gifted || []).concat(g.id);
+        setTimeout(() => {
+          playCookFanfare(true, true);
+          showDishReveal({
+            badge: "🎁 새 재료를 받았어요!",
+            badgeClass: "is-new",
+            emoji: g.emoji,
+            name: g.name,
+            ings: [],
+            goldText: `${who.name}: “써 보세요! ${r.emoji} ${r.name} 부탁해요”`
+          });
+          renderIngredientStrip();
+          updateHud();
+        }, 300);
+        return { name: who.name, recipeId: r.id, line: "{d} 부탁해요!", gift: g.id, clue: g.id };
+      }
+
+      // One revealed ingredient for dishes the player hasn't made yet
+      function clueFor(r) {
+        if (state.discovered[r.id]) return null;
+        const ids = r.ings.filter(id => state.unlockedIngs.includes(id) || isIngVisible(id));
+        return ids.length ? ids[Math.floor(Math.random() * ids.length)] : r.ings[0];
+      }
+
+      // Undiscovered dishes the player can make right now (for "내일 해 볼 요리")
+      function suggestDishes(k) {
+        const gifted = new Set(state.night.gifted || []);
+        return makeableWith(null)
+          .filter(r => !state.discovered[r.id])
+          .sort((a, b) => (b.ings.some(id => gifted.has(id)) - a.ings.some(id => gifted.has(id))) || (a.ings.length - b.ings.length))
+          .slice(0, k);
+      }
+
+      function addTicket() {
+        const n = state.night;
+        if (!n.active || n.tickets.length >= MAX_TICKETS || nightPending(n) <= 0) return;
+        n.created = (n.created || 0) + 1;
+        // Gift customers bring a brand-new ingredient and order a dish that uses it
+        if (GIFT_SLOTS.includes(n.created) && (n.giftsGiven || 0) < GIFTS_PER_NIGHT) {
+          const gc = giftTicket();
+          if (gc) {
+            gc.fresh = true;
+            n.tickets.push(gc);
+            playPlopSfx();
+            renderOrderRail();
+            saveState();
+            return;
+          }
+        }
+        // reuse the customer generator (it reads the "seated" list to avoid duplicates)
+        state.shop.customers = n.tickets;
+        let c = makeCustomer();
+        if (n.vip) {
+          for (let k = 0; k < 6 && c; k++) {
+            const r = RECIPES.find(x => x.id === c.recipeId);
+            if (r.ings.length >= 3 || k === 5) break;
+            c = makeCustomer();
+          }
+        }
+        if (!c) return;
+        c.fresh = true;
+        { const rr = RECIPES.find(x => x.id === c.recipeId); const cl = rr && clueFor(rr); if (cl) c.clue = cl; }
+        n.tickets.push(c);
+        playPlopSfx();
+        renderOrderRail();
+        saveState();
+      }
+
+      function scheduleTickets() {
+        const n = state.night;
+        const need = Math.min(MAX_TICKETS - n.tickets.length, nightPending(n));
+        for (let k = 0; k < need; k++) setTimeout(addTicket, 700 + k * 900 + Math.random() * 400);
+      }
+
+      function startNight() {
+        const n = state.night;
+        const plan = nightPlan(n.num);
+        Object.assign(n, {
+          active: true, total: plan.total, vip: plan.vip, tickets: [], created: 0, giftsGiven: 0, gifted: [],
+          served: 0, sent: 0, earned: 0, finds: 0, best: null, regUps: 0, fastStirs: 0
+        });
+        playCookFanfare(true, plan.vip);
+        showToast(plan.vip ? `🌟 VIP의 밤! 손님 ${plan.total}명 · 보상 1.5배` : `🌙 ${n.num}번째 밤 영업 시작! 손님 ${plan.total}명`);
+        tutAdvance("night");
+        scheduleTickets();
+        renderOrderRail();
+        saveState();
+      }
+
+      function ticketStatus(c) {
+        const r = RECIPES.find(x => x.id === c.recipeId);
+        if (state.discovered[r.id]) return missingPrepped(r).length ? { cls: "", text: "🔪 손질 필요" } : { cls: "ready", text: "✅ 재료 있음" };
+        if (state.hints[r.id]) return { cls: "", text: "💡 힌트 있음" };
+        if (c.clue && ING_MAP[c.clue]) return { cls: "", text: `${c.gift ? "🎁" : "❓"} ${ING_MAP[c.clue].emoji}${"+❔".repeat(r.ings.length - 1)}` };
+        return { cls: "", text: `❓ 재료 ${r.ings.length}개` };
+      }
+
+      /* ---------- 📜 찾을 요리 줄 (실루엣 카드) ---------- */
+      let queueSig = "";
+      let queueShown = [];
+      function canMakeNow(r) {
+        const maxSlots = getPotMaxSlots();
+        return r.ings.length <= maxSlots && r.ings.every(id => state.unlockedIngs.includes(id) || (ING_MAP[id].sauce && isIngVisible(id)) || (id === "char" && (state.inv.char || 0) > 0));
+      }
+      function recipeQueue() {
+        const idx = new Map(RECIPES.map((r, i) => [r.id, i]));
+        return RECIPES.filter(r => recipeOpen(r) && !state.discovered[r.id])
+          .map(r => {
+            const ok = canMakeNow(r);
+            const lockedN = r.ings.filter(id => !state.unlockedIngs.includes(id) && !(ING_MAP[id].sauce && isIngVisible(id))).length;
+            return { r, ok, key: [ok ? 0 : 1, ok ? 0 : lockedN, r.ings.length, idx.get(r.id)] };
+          })
+          .sort((a, b) => a.key[0] - b.key[0] || a.key[1] - b.key[1] || a.key[2] - b.key[2] || a.key[3] - b.key[3]);
+      }
+      function queueClue(r) {
+        const known = r.ings.filter(id => state.unlockedIngs.includes(id) || isIngVisible(id));
+        return known[0] || r.ings[0];
+      }
+      function renderQueue(force) {
+        if (!orderRail) return;
+        const sig = `${Object.keys(state.discovered).length}|${state.unlockedIngs.length}|${getPotMaxSlots()}|${state.townsOpen.length}`;
+        if (!force && sig === queueSig) return;
+        // Cards solved since the last render pop out first, then the line pulls forward
+        const solved = queueShown.filter(id => state.discovered[id]);
+        if (solved.length && !force) {
+          solved.forEach(id => {
+            const el = orderRail.querySelector(`[data-rid="${id}"]`);
+            if (el) { const r = RECIPES.find(x => x.id === id); el.classList.add("solved"); const sil = el.querySelector(".q-sil"); if (sil) sil.textContent = r.emoji; }
+          });
+          queueShown = queueShown.filter(id => !state.discovered[id]);
+          setTimeout(() => renderQueue(true), 650);
+          return;
+        }
+        queueSig = sig;
+        const q = recipeQueue();
+        const SHOW = 40;
+        orderRail.innerHTML = "";
+        const chip = document.createElement("div");
+        chip.className = "q-count";
+        chip.innerHTML = `<span>📜</span><b>${q.length}</b><span>남음</span>`;
+        orderRail.appendChild(chip);
+        queueShown = [];
+        q.slice(0, SHOW).forEach(({ r, ok }, i) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "q-card" + (i === 0 ? " front" : "") + (ok ? "" : " locked");
+          b.dataset.rid = r.id;
+          b.innerHTML = `<span class="q-sil">${r.emoji}</span><span class="q-name">${r.name}</span>${ok ? "" : `<span class="q-lock">🔒</span>`}`;
+          b.addEventListener("click", () => { playPlopSfx(); playRecipe(r); });
+          orderRail.appendChild(b);
+          queueShown.push(r.id);
+        });
+        if (q.length > SHOW) {
+          const more = document.createElement("div");
+          more.className = "q-count";
+          more.innerHTML = `<span>…</span><b>+${q.length - SHOW}</b>`;
+          orderRail.appendChild(more);
+        }
+        if (!q.length) {
+          const w = document.createElement("div");
+          w.className = "ticket-wait";
+          w.textContent = "🎉 지금 열린 요리를 모두 찾았어요!";
+          orderRail.appendChild(w);
+        }
+        orderRail.scrollLeft = 0;
+      }
+      function playRecipe(r) {
+        if (song.active) return;
+        if (r.ings.length > getPotMaxSlots()) { showToast(`🍲 냄비를 ${r.ings.length}칸으로 키워야 연주할 수 있어요 (⚒️)`); return; }
+        const missing = r.ings.filter(id => !state.unlockedIngs.includes(id) && !(ING_MAP[id].sauce && isIngVisible(id)) && !(id === "char" && (state.inv.char || 0) > 0));
+        if (missing.length) { showToast(`🔒 아직 없는 재료가 ${missing.length}개 있어요 — 잘 칠수록 새 재료가 열려요`); return; }
+        closeAllModals();
+        ensureAudio();
+        state.pot = [...r.ings];
+        tutAdvance("queue");
+        startSong(r);
+      }
+      function openQueueCard(rid) {
+        const r = RECIPES.find(x => x.id === rid);
+        const ok = canMakeNow(r);
+        const clue = queueClue(r);
+        const hinted = !!state.hints[r.id];
+        const missingIng = r.ings.some(id => !state.unlockedIngs.includes(id) && !(ING_MAP[id].sauce && isIngVisible(id)));
+        document.getElementById("queueBody").innerHTML = `
+          <div class="q-big">${r.emoji}</div>
+          <div class="modal-title" style="margin:2px 0 4px;">${r.name}</div>
+          <div class="reg-card-story" style="margin:0 0 8px;">${r.tier} · 재료 ${r.ings.length}개</div>
+          <div class="panel-ings" style="justify-content:center;margin-bottom:10px;">${recipePillsHtml(r, hinted, clue)}</div>
+          <div class="reg-card-story">${ok ? "👃 냄비에 넣어 보면 냄새가 알려줘요" : missingIng ? "🔒 아직 없는 재료가 있어요 — 박자 맞춰 썰면 열려요" : "🍲 냄비를 키워야 만들 수 있어요 (⚒️)"}</div>
+          <div class="panel-actions"><button type="button" class="act-btn sage" data-close>확인</button></div>`;
+        openModal("modalQueue");
+        document.querySelector("#modalQueue [data-close]").addEventListener("click", closeAllModals);
+      }
+
+      function renderOrderRail() { renderQueue(true); }
+      function renderOrderRailOld() {
+        if (!orderRail) return;
+        const n = state.night;
+        orderRail.innerHTML = "";
+        if (!n.active) {
+          const plan = nightPlan(n.num);
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "night-start";
+          b.id = "btnNightStart";
+          const giftLeft = INGREDIENTS.some(i => i.unlockCost > 0 && !state.unlockedIngs.includes(i.id) && !townGate(i.id));
+          b.innerHTML = `${plan.vip ? "🌟" : "🌙"} ${n.num}번째 밤 영업 시작 <small>손님 ${plan.total}명${giftLeft ? " · 🎁 새 재료 2개" : ""}${plan.vip ? " · VIP ×1.5" : ""}</small>`;
+          b.addEventListener("click", () => { ensureAudio(); startNight(); });
+          orderRail.appendChild(b);
+          return;
+        }
+        const chip = document.createElement("div");
+        chip.className = "night-chip";
+        chip.innerHTML = `<span>${n.vip ? "🌟" : "🌙"} ${n.num}밤</span><span>${n.served + n.sent}/${n.total}</span>`;
+        orderRail.appendChild(chip);
+        n.tickets.forEach((c, i) => {
+          const r = RECIPES.find(x => x.id === c.recipeId);
+          const st = ticketStatus(c);
+          const known = state.discovered[r.id] || state.hints[r.id];
+          const tk = document.createElement("button");
+          tk.type = "button";
+          tk.className = "ticket " + st.cls + (n.vip ? " vip" : "") + (c.fresh ? " arrive" : "");
+          c.fresh = false;
+          tk.innerHTML = `
+            <span class="t-face">${personSvg(c.name, "normal")}</span>
+            <span class="t-body">
+              <span class="t-dish">${r.emoji} ${known ? r.name : r.name}</span>
+              <span class="t-st">${st.text}</span>
+            </span>`;
+          tk.addEventListener("click", () => { playPlopSfx(); openTicket(i); });
+          orderRail.appendChild(tk);
+        });
+        if (!n.tickets.length) {
+          const w = document.createElement("div");
+          w.className = "ticket-wait";
+          w.textContent = "손님이 오는 중…";
+          orderRail.appendChild(w);
+        }
+      }
+
+      let ticketIdx = -1;
+      function openTicket(i) {
+        ticketIdx = i;
+        openModal("modalTicket");
+      }
+
+      function renderTicketModal() {
+        const n = state.night;
+        const c = n.tickets[ticketIdx];
+        const body = document.getElementById("ticketBody");
+        if (!c) { body.innerHTML = ""; return; }
+        const r = RECIPES.find(x => x.id === c.recipeId);
+        const known = !!state.discovered[r.id];
+        const hinted = !!state.hints[r.id];
+        const missing = known ? missingPrepped(r) : [];
+        body.innerHTML = `
+          <div class="reg-card-person">${personSvg(c.name, "normal")}</div>
+          <div class="reveal-name">${c.name}</div>
+          <div class="reg-card-story">“${c.line.replace("{d}", `${r.emoji} ${r.name}`)}”</div>
+          <div style="margin-bottom:6px;">${regBadge(c.name)} ${known ? `<span class="rd-meta-pill">★ 만들어 본 요리</span>` : hinted ? `<span class="rd-meta-pill">💡 단골 힌트</span>` : `<span class="rd-meta-pill">❓ 처음 보는 요리 — 냄새 힌트로 찾아요</span>`}</div>
+          ${!known && !hinted && c.clue ? `<div class="reg-card-story" style="margin:0 0 6px;">🗨️ “${ING_MAP[c.clue].name} 들어간 거예요!”</div>` : ""}
+          <div class="panel-ings" style="justify-content:center;">${recipePillsHtml(r, known || hinted, c.clue)}</div>
+          <div class="panel-actions" id="ticketActions"></div>
+          <div class="panel-hint" style="padding:8px 0 0;">🍲 이 요리를 냄비에서 끓이면 자동으로 이 손님께 나가요</div>
+        `;
+        const acts = document.getElementById("ticketActions");
+        const add = (cls, label, fn) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "act-btn " + cls;
+          b.textContent = label;
+          b.addEventListener("click", fn);
+          acts.appendChild(b);
+        };
+        if (known && missing.length) add("", `🔪 손질하러 가기 (${missing.map(id => ING_MAP[id].emoji).join("")})`, () => { closeAllModals(); prepFor(missing); });
+        add("plain", "🙇 돌려보내기", () => sendAwayTicket(ticketIdx));
+        add("sage", "확인", () => closeAllModals());
+      }
+
+      function prepFor(missing) {
+        const id = missing[0];
+        const ing = ING_MAP[id];
+        if (isProcessed(id)) { storeTab = "mart"; openModal("modalBoard"); showToast(`🛒 ${ing.emoji} ${ing.name}은(는) 마트에서 사 와요!`); return; }
+        if (ing.sauce) { const sr = SAUCE_RECIPE[id]; showToast(`🧪 ${ing.emoji} ${ing.name}: ${sr ? sr.ings.map(x => ING_MAP[x].emoji + ING_MAP[x].name).join(" + ") : ""} 로 만들어요`); return; }
+        if (ing.secret) { showToast(`🔥 ${ing.emoji} ${ing.name}은(는) 강불 도박에서 나와요!`); return; }
+        state.boardIng = id;
+        chopStep = 0;
+        boardDropAnim = 1;
+        updateHud();
+        updateIngredientCounts();
+        showToast(`${PREP_STYLES[prepStyle(id)].icon} ${ing.emoji} ${ing.name} 손질해요!`);
+      }
+
+      function sendAwayTicket(i) {
+        const n = state.night;
+        const c = n.tickets[i];
+        if (!c) return;
+        const r = RECIPES.find(x => x.id === c.recipeId);
+        logMissed(r, [], 0);
+        n.tickets.splice(i, 1);
+        n.sent++;
+        closeAllModals();
+        showToast(`🙇 ${c.name}님을 보냈어요 — 📝 수첩에 ${r.emoji} ${r.name} 기록`);
+        afterTicketChange();
+      }
+
+      // Called from finishCook: serves a matching ticket. Returns earned gold or -1 if no match.
+      function serveTicketFor(recipe, speedMult) {
+        const n = state.night;
+        if (!n.active || !recipe || recipe.craftItem) return -1;
+        const i = n.tickets.findIndex(c => c.recipeId === recipe.id);
+        if (i < 0) return -1;
+        const c = n.tickets[i];
+        const lvBefore = regLv(c.name);
+        const earned = Math.round(payFor(recipe, c) * speedMult * (n.vip ? 1.5 : 1));
+        const extra = earned - Math.round(earned / (speedMult * (n.vip ? 1.5 : 1)));
+        state.gold += extra; state.totalGold += extra;   // payFor already added the base part
+        n.tickets.splice(i, 1);
+        n.served++;
+        n.earned += earned;
+        if (speedMult >= 1.15) n.fastStirs++;
+        if (!n.best || earned > n.best.earned) n.best = { id: recipe.id, earned };
+        bumpRegular(c.name, recipe);
+        if (regLv(c.name) > lvBefore) n.regUps++;
+        tutAdvance("serve");
+        spawnFloatText(zone.potX, zone.potY - zone.potR * 1.3, `🎉 ${c.name}님께 서빙!`, "#ffe694", 16);
+        afterTicketChange();
+        return earned;
+      }
+
+      function afterTicketChange() {
+        const n = state.night;
+        renderOrderRail();
+        if (n.served + n.sent >= n.total) {
+          setTimeout(endNight, 1600);
+        } else {
+          scheduleTickets();
+        }
+        saveState();
+      }
+
+      function endNight() {
+        const n = state.night;
+        if (!n.active) return;
+        const ratio = n.total ? n.served / n.total : 0;
+        const stars = ratio >= 0.95 ? 3 : ratio >= 0.7 ? 2 : ratio > 0 ? 1 : 0;
+        if (stars >= 2) missionProgress("night");
+        const bonus = Math.round(stars * 120 * currentTown().pay * (n.vip ? 2 : 1) * (1 + n.num * 0.05));
+        state.gold += bonus;
+        state.totalGold += bonus;
+        state.stats.nights = (state.stats.nights || 0) + 1;
+        state.stats.stars = (state.stats.stars || 0) + stars;
+        const best = n.best ? RECIPES.find(x => x.id === n.best.id) : null;
+        document.getElementById("nightEndBody").innerHTML = `
+          <div class="reveal-badge is-order">${n.vip ? "🌟 VIP의 밤" : "🌙"} ${n.num}번째 밤 영업 끝!</div>
+          <div class="stars-big">${"⭐".repeat(stars)}${"☆".repeat(3 - stars)}</div>
+          <div class="night-rows">
+            😋 만족한 손님 <b>${n.served}/${n.total}</b>명${n.sent ? ` · 🙇 돌려보냄 ${n.sent}명` : ""}<br>
+            💰 오늘 매출 <b>🪙${n.earned.toLocaleString()}</b><br>
+            ⭐ 별점 보너스 <b>🪙${bonus.toLocaleString()}</b><br>
+            ${best ? `🏅 오늘의 요리 <b>${best.emoji} ${best.name}</b><br>` : ""}
+            ${n.finds ? `✨ 새로 찾은 요리 <b>${n.finds}개</b><br>` : ""}
+            ${n.fastStirs ? `🌀 쌩쌩 젓기 <b>${n.fastStirs}번</b><br>` : ""}
+            ${n.regUps ? `💛 단골 레벨업 <b>${n.regUps}명</b><br>` : ""}
+          </div>
+          ${(() => {
+            const sug = suggestDishes(3);
+            if (!sug.length) return "";
+            return `<div class="night-rows" style="text-align:left;"><b>☀️ 낮에 해 볼 요리</b><br>${sug.map(r => {
+              const cl = r.ings[0];
+              return `${r.emoji} ${r.name} <span style="opacity:.75">— ${ING_MAP[cl].emoji}${"+❔".repeat(r.ings.length - 1)}</span>`;
+            }).join("<br>")}</div>`;
+          })()}
+          ${(() => {
+            const dn = Object.keys(state.discovered).length;
+            const nt = TOWNS.find(t => !state.townsOpen.includes(t.id));
+            if (!nt || dn < nt.need) return "";
+            return `<div class="night-rows" style="text-align:left;">🗺️ 손님: “${nt.emoji} ${nt.name} 가 봤어요? 거기 손님들이 이 집 맛을 궁금해해요!”<br><small>⚒️ → 🗺️ 동네에서 이사할 수 있어요 (🪙${nt.cost.toLocaleString()})</small></div>`;
+          })()}
+          <button type="button" class="act-btn sage" id="btnNextNight">☀️ 다음 밤 준비하기</button>
+        `;
+        n.active = false;
+        n.tickets = [];
+        n.num++;
+        playCookFanfare(true, true);
+        addTrauma(0.3);
+        renderOrderRail();
+        saveState();
+        openModal("modalNightEnd");
+        document.getElementById("btnNextNight").addEventListener("click", () => {
+          closeAllModals();
+          showToast(nightPlan(state.night.num).vip ? "🌟 다음은 VIP의 밤! 재료를 넉넉히 손질해 둬요" : "☀️ 낮 동안 재료를 손질하고 새 요리를 찾아 봐요");
+        });
+      }
+
       /* ---------- 오늘의 미션 ---------- */
       const MISSION_TYPES = [
         { type: "discover", target: 3,  icon: "✨", text: n => `새 요리 ${n}개 발견` },
-        { type: "serve",    target: 5,  icon: "🏪", text: n => `가게 손님 ${n}명 만족시키기` },
-        { type: "stir",     target: 3,  icon: "🌀", text: n => `쌩쌩 젓기 ${n}번 (🌀 이상)` },
-        { type: "prep",     target: 15, icon: "🔪", text: n => `재료 손질 ${n}번 완료` },
-        { type: "harvest",  target: 12, icon: "🌱", text: n => `밭·바다에서 ${n}개 수확` }
+        { type: "combo",    target: 20, icon: "🎵", text: n => `리듬 ${n} 콤보 달성` },
+        { type: "unlock",   target: 1,  icon: "🔓", text: n => `새 재료 ${n}개 열기` },
+        { type: "perfectSong", target: 1, icon: "🌟", text: n => `S 등급 이상 연주 ${n}번` },
+        { type: "prep",     target: 15, icon: "🔪", text: n => `재료 손질 ${n}번 완료` }
       ];
       function todayKey() {
         const d = new Date();
@@ -6546,7 +8077,7 @@
       }
       function ensureMission() {
         const key = todayKey();
-        if (state.mission && state.mission.date === key) return state.mission;
+        if (state.mission && state.mission.date === key && MISSION_TYPES.some(x => x.type === state.mission.type)) return state.mission;
         let h = 0;
         for (const ch of key) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
         const def = MISSION_TYPES[h % MISSION_TYPES.length];
@@ -6654,7 +8185,7 @@
             ${cell((st.cooks || 0).toLocaleString(), "🍲 요리")}
             ${cell((state.shop.served || 0).toLocaleString(), "😋 만족 손님")}
             ${cell((st.angry || 0).toLocaleString(), "😡 화난 손님")}
-            ${cell((st.harvest || 0).toLocaleString(), "🌱 수확")}
+            ${cell((st.nights || 0).toLocaleString(), "🌙 영업한 밤")}
             ${cell(Object.keys(state.setsDone).length, "🏅 세트")}
             ${cell(`${currentTown().emoji}`, "📍 지금 동네")}
             ${cell(days, "📅 플레이한 날")}
@@ -6673,7 +8204,7 @@
       /* ---------- 설정 창 ---------- */
       function renderSettings() {
         btnBgm.textContent = state.bgmOn ? "🎵 배경음악 켜짐" : "🔇 배경음악 꺼짐";
-        document.getElementById("btnRhythm").textContent = state.rhythmOn !== false ? "🥁 리듬 가이드 켜짐" : "🥁 리듬 가이드 꺼짐";
+        document.getElementById("btnRhythm").textContent = `🎯 박자 맞추기 (${(state.latencyMs || 0) >= 0 ? "+" : ""}${state.latencyMs || 0}ms)`;
         const ps = {
           granted: "✅ 영구 저장 허용됨 — 저장 공간이 부족해도 브라우저가 자동으로 지우지 않아요",
           denied: "⏳ 브라우저가 아직 영구 저장을 허락하지 않았어요. 자주 플레이하거나 ‘홈 화면에 추가’하면 허락될 확률이 높아요",
@@ -6695,6 +8226,8 @@
         if (shopOpen) closeShop();
         updateHud();
         renderIngredientStrip();
+        renderOrderRail();
+        if (state.night.active) scheduleTickets();
         if (state.bgmOn) { ensureAudio(); startBgm(); } else stopBgm();
         showToast(`📥 저장을 불러왔어요! (도감 ${Object.keys(state.discovered).length} · 🪙${state.gold.toLocaleString()})`);
       }
@@ -6709,12 +8242,66 @@
        * ========================================================= */
       document.getElementById("btnRecipes").addEventListener("click", () => openModal("modalRecipes"));
       document.getElementById("btnSettings").addEventListener("click", () => { playPlopSfx(); openModal("modalSettings"); });
-      document.getElementById("btnRhythm").addEventListener("click", () => {
-        state.rhythmOn = state.rhythmOn === false;
-        playPlopSfx();
-        renderSettings();
+      document.getElementById("btnRhythm").addEventListener("click", () => { ensureAudio(); openCalib(); });
+      /* ---------- 🎯 박자 맞추기 (폰마다 다른 소리 지연 보정) ---------- */
+      const CALIB_N = 12, CALIB_GAP = 500;
+      const calib = { times: [], taps: [], running: false };
+      function renderCalib(msg) {
+        document.getElementById("calibBody").innerHTML = `
+          <div class="modal-title" style="margin-bottom:6px;">🎯 박자 맞추기</div>
+          <div class="reg-card-story">‘딱’ 소리가 날 때마다 아래 큰 버튼을 탭하세요.<br>소리에 맞추는 게 중요해요 (${CALIB_N}번)</div>
+          <button type="button" id="calibPad" class="calib-pad">${msg || "▶ 시작"}</button>
+          <div class="night-rows" style="text-align:center;">현재 보정: <b>${(state.latencyMs || 0) >= 0 ? "+" : ""}${state.latencyMs || 0}ms</b><br><small>+면 늦게 쳐도 맞게, −면 일찍 쳐도 맞게 판정해요</small></div>
+          <div class="panel-actions">
+            <button type="button" class="act-btn plain" id="calibReset">0으로</button>
+            <button type="button" class="act-btn sage" id="calibClose">닫기</button>
+          </div>`;
+        document.getElementById("calibPad").addEventListener("pointerdown", e => { e.preventDefault(); calibTap(); });
+        document.getElementById("calibReset").addEventListener("click", () => { state.latencyMs = 0; saveState(); renderCalib(); renderSettings(); });
+        document.getElementById("calibClose").addEventListener("click", () => { calib.running = false; closeAllModals(); openModal("modalSettings"); });
+      }
+      function openCalib() {
+        calib.running = false;
+        openModal("modalCalib");
+        renderCalib();
+      }
+      function calibTap() {
+        const now = performance.now();
+        if (!calib.running) {
+          ensureAudio();
+          if (!audioCtx) return;
+          calib.running = true;
+          calib.taps = [];
+          const t0 = now + 900;
+          calib.times = Array.from({ length: CALIB_N }, (_, i) => t0 + i * CALIB_GAP);
+          calib.times.forEach((t, i) => tone(perfToAudio(t), i % 4 === 0 ? 1568 : 1175, "square", 0.08, 0.06));
+          calib.times.forEach((t, i) => setTimeout(() => {
+            const pad = document.getElementById("calibPad");
+            if (pad && calib.running) { pad.textContent = `딱! ${i + 1}/${CALIB_N}`; pad.classList.add("beat"); setTimeout(() => pad.classList.remove("beat"), 90); }
+          }, t - now));
+          setTimeout(finishCalib, calib.times[CALIB_N - 1] - now + 450);
+          document.getElementById("calibPad").textContent = "준비…";
+          return;
+        }
+        calib.taps.push(now);
+      }
+      function finishCalib() {
+        if (!calib.running) return;
+        calib.running = false;
+        const diffs = [];
+        calib.taps.forEach(tp => {
+          let best = null;
+          calib.times.forEach((t, i) => { if (i >= 2) { const d = tp - t; if (Math.abs(d) < 260 && (!best || Math.abs(d) < Math.abs(best))) best = d; } });
+          if (best !== null) diffs.push(best);
+        });
+        if (diffs.length < 5) { renderCalib("😅 탭이 너무 적어요 — 다시 ▶"); return; }
+        diffs.sort((a, b) => a - b);
+        const med = diffs[Math.floor(diffs.length / 2)];
+        state.latencyMs = Math.max(-150, Math.min(350, Math.round(med)));
         saveState();
-      });
+        renderSettings();
+        renderCalib(`✅ ${state.latencyMs >= 0 ? "+" : ""}${state.latencyMs}ms 로 맞췄어요 — 다시 ▶`);
+      }
       document.getElementById("btnExportCopy").addEventListener("click", () => {
         const code = exportCode();
         const box = document.getElementById("importBox");
@@ -6779,7 +8366,7 @@
         closeAllModals();
         showToast("🧭 처음 안내를 다시 보여줄게요!");
       });
-      document.getElementById("btnShop").addEventListener("click", () => { playPlopSfx(); openShop(); });
+      document.getElementById("btnNoteFromUpg").addEventListener("click", () => { playPlopSfx(); openModal("modalMissed"); });
       document.getElementById("btnShopClose").addEventListener("click", () => { playPlopSfx(); closeShop(); });
       document.getElementById("btnMissed").addEventListener("click", () => { playPlopSfx(); openModal("modalMissed"); });
       document.getElementById("btnDecor").addEventListener("click", () => { playPlopSfx(); openModal("modalDecor"); });
@@ -6795,9 +8382,9 @@
 
       feverBtn.addEventListener("click", () => {
         if (state.fever >= 100 && !isSafeFeverActive()) {
-          openModal("modalFever");
+          triggerSafeFever();
         } else {
-          showToast("도마를 두드려 피버를 100%까지 채워보세요!");
+          showToast("🎵 연주하며 노트를 맞히면 피버가 차요! 100%면 눌러서 12초간 점수 ×1.5");
         }
       });
 
@@ -6887,8 +8474,8 @@
         const x = e.clientX - rect.left;
         const y = e.clientY - rect.top;
 
-        // Pet the kitchen cat
-        if (Math.hypot(x - kitchenCat.x, y - kitchenCat.y) < kitchenCat.r) {
+        // Pet the kitchen cat (연주 중엔 노트가 먼저)
+        if (!song.active && Math.hypot(x - kitchenCat.x, y - kitchenCat.y) < kitchenCat.r) {
           playMeow();
           kitchenCat.meowUntil = performance.now() + 1200;
           spawnFloatText(kitchenCat.x - 10, kitchenCat.y - 26, pickRandom(["냐옹~", "냥!", "💕"]), "#ffd0e0", 14);
@@ -6906,7 +8493,7 @@
           return;
         }
 
-        if (dPot < zone.potR * 1.15 && dPot < dBoard) {
+        if (!song.active && dPot < zone.potR * 1.15 && dPot < dBoard) {
           if (state.pot.length >= 2) {
             cookPot();
           } else {
@@ -6915,8 +8502,76 @@
           }
           return;
         }
-        // Chop anywhere on board or left kitchen side
-        performChop(x, y, false);
+        // 연주 중에만 도마를 탭해요
+        if (!song.active && state.pot.length >= 2) { cookPot(); return; }
+        if (!song.active) {
+          const nowT = performance.now();
+          if (nowT - (window.__lastIdleHint || 0) > 1800) {
+            window.__lastIdleHint = nowT;
+            showToast(state.pot.length >= 2 ? "🎵 연주 버튼을 눌러 곡을 시작해요!" : "👇 아래 재료를 골라 냄비에 담고 🎵 연주!");
+          }
+          return;
+        }
+        if (song.paused || performance.now() < (song.resumeUntil || 0)) return;
+        if (slotAt(performance.now()) < song.startSlot - 1) return;   // 카운트인 중
+        { performChop(x, y, false); return; }
+        const style = "chop";
+        if (style === "crack") {
+          const m = crackMarker(performance.now());
+          if (m >= CRACK_ZONE[0] && m <= CRACK_ZONE[1]) {
+            performChop(x, y, false);
+          } else {
+            prep.missAt = performance.now();
+            playPlopSfx();
+            spawnFloatText(zone.boardX, zone.boardY - zone.boardR * 0.6, "삐끗! 초록 칸에서!", "#ffd0a0", 13);
+          }
+          return;
+        }
+        prep.active = true;
+        prep.x0 = x; prep.y0 = y;
+        prep.acc = 0;
+        prep.lastA = Math.atan2(y - zone.boardY, x - zone.boardX);
+        prep.holdStart = performance.now();
+        prep.trail = [{ x, y, t: performance.now() }];
+        try { canvas.setPointerCapture(e.pointerId); } catch {}
+      });
+
+      canvas.addEventListener("pointermove", e => {
+        if (!prep.active) return;
+        const rect = canvas.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const style = prepStyle(state.boardIng);
+        const r = zone.boardR;
+        prep.trail.push({ x, y, t: performance.now() });
+        if (prep.trail.length > 18) prep.trail.shift();
+        if (style === "slice") {
+          const dx = x - prep.x0, dy = y - prep.y0;
+          if (Math.abs(dx) >= r * 0.65 && Math.abs(dx) > Math.abs(dy)) {
+            performChop(x, y, false);
+            prep.x0 = x; prep.y0 = y;         // keep sawing back and forth
+          }
+        } else if (style === "peel") {
+          const dy = y - prep.y0;
+          if (dy >= r * 0.5) {
+            performChop(x, y, false);
+            prep.x0 = x; prep.y0 = y;
+          } else if (dy < -r * 0.2) {
+            prep.y0 = y;                      // moving up re-arms the next pull
+          }
+        } else if (style === "grind") {
+          if (Math.hypot(x - zone.boardX, y - zone.boardY) < r * 0.1) return;
+          const a = Math.atan2(y - zone.boardY, x - zone.boardX);
+          let d = a - prep.lastA;
+          if (d > Math.PI) d -= Math.PI * 2;
+          if (d < -Math.PI) d += Math.PI * 2;
+          prep.acc += Math.min(Math.abs(d), Math.PI / 2);
+          prep.lastA = a;
+          if (prep.acc >= Math.PI * 2 * 0.55) {
+            performChop(x, y, false);
+            prep.acc = 0;
+          }
+        }
       });
 
       canvas.addEventListener("pointermove", e => {
@@ -6940,6 +8595,7 @@
       const endStirDrag = () => {
         stir.dragging = false;
         stir.lastAngle = null;
+        prep.active = false;
       };
       canvas.addEventListener("pointerup", endStirDrag);
       canvas.addEventListener("pointercancel", endStirDrag);
@@ -7127,6 +8783,68 @@
           ctx.fillText("심야 포차", nx, top + 24);
           ctx.restore();
         }
+        // Former shop decorations now live in the kitchen
+        const emo = (ch, x, y, size, rot = 0) => {
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.rotate(rot);
+          ctx.font = `${size}px sans-serif`;
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(ch, 0, 0);
+          ctx.restore();
+        };
+        const counterY = zone.bottom - 20;
+        if (decorOn("window")) {
+          const ww = Math.min(58, viewW * 0.13), wh = ww * 0.75, wx = 8, wy = top + 46;
+          ctx.save();
+          const sky = ctx.createLinearGradient(0, wy, 0, wy + wh);
+          sky.addColorStop(0, "#1d2547"); sky.addColorStop(1, "#3a3f73");
+          ctx.fillStyle = sky;
+          ctx.strokeStyle = "#7a5236"; ctx.lineWidth = 4;
+          ctx.beginPath(); ctx.roundRect(wx, wy, ww, wh, 5); ctx.fill(); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(wx + ww / 2, wy); ctx.lineTo(wx + ww / 2, wy + wh); ctx.moveTo(wx, wy + wh / 2); ctx.lineTo(wx + ww, wy + wh / 2); ctx.lineWidth = 2.5; ctx.stroke();
+          ctx.restore();
+          emo("🌙", wx + ww * 0.72, wy + wh * 0.28, ww * 0.28);
+          ctx.fillStyle = `rgba(255, 246, 200, ${0.5 + 0.5 * Math.sin(t * 3)})`;
+          ctx.fillRect(wx + ww * 0.2, wy + wh * 0.25, 2, 2);
+          ctx.fillRect(wx + ww * 0.35, wy + wh * 0.72, 2, 2);
+        }
+        if (decorOn("clock")) {
+          const cx2 = viewW - 26, cy2 = top + 62, cr = 18;
+          ctx.save();
+          ctx.fillStyle = "#fbf4e6"; ctx.strokeStyle = "#2b1d17"; ctx.lineWidth = 2.5;
+          ctx.beginPath(); ctx.arc(cx2, cy2, cr, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          const d = new Date();
+          const ha = ((d.getHours() % 12) + d.getMinutes() / 60) / 12 * Math.PI * 2 - Math.PI / 2;
+          const ma = d.getMinutes() / 60 * Math.PI * 2 - Math.PI / 2;
+          ctx.lineCap = "round";
+          ctx.beginPath(); ctx.moveTo(cx2, cy2); ctx.lineTo(cx2 + Math.cos(ha) * cr * 0.5, cy2 + Math.sin(ha) * cr * 0.5); ctx.lineWidth = 2.6; ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(cx2, cy2); ctx.lineTo(cx2 + Math.cos(ma) * cr * 0.78, cy2 + Math.sin(ma) * cr * 0.78); ctx.lineWidth = 1.6; ctx.stroke();
+          ctx.restore();
+        }
+        if (decorOn("menu")) {
+          const mw = 66, mh = 40, mx = viewW - mw - 8, my = top + 90;
+          ctx.save();
+          ctx.fillStyle = "#5e3f2b"; ctx.strokeStyle = "#2b1d17"; ctx.lineWidth = 2.5;
+          ctx.beginPath(); ctx.roundRect(mx, my, mw, mh, 6); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = "#fbf4e6"; ctx.font = "900 9px sans-serif"; ctx.textAlign = "center";
+          ctx.fillText("오늘의 메뉴", mx + mw / 2, my + 12);
+          ctx.restore();
+          const top3 = topCookedEmojis(3);
+          emo(top3.length ? top3.join("") : "🍳", mx + mw / 2, my + 28, 15);
+        }
+        if (decorOn("chime")) emo("🎐", viewW * 0.72, top + 22, 22, Math.sin(t * 2.2) * 0.15);
+        if (decorOn("stocking")) { emo("🧦", viewW * 0.3, top + 30, 20, Math.sin(t * 1.8) * 0.12); emo("🧦", viewW * 0.62, top + 30, 20, Math.sin(t * 1.8 + 1) * 0.12); }
+        if (decorOn("plant")) emo("🪴", 22, counterY, 30);
+        if (decorOn("radio")) {
+          emo("📻", 56, counterY + 2, 24);
+          const ny = ((t * 0.6) % 1);
+          ctx.save(); ctx.globalAlpha = 1 - ny; ctx.fillStyle = "#ffe08a"; ctx.font = "13px sans-serif";
+          ctx.fillText("♪", 66 + ny * 10, counterY - 12 - ny * 26); ctx.restore();
+        }
+        if (decorOn("tree")) emo("🎄", viewW - 72, counterY - 8, 40);
+
         if (decorOn("cat")) {
           const cx = viewW - 30 - (window.innerWidth > window.innerHeight ? 0 : 0);
           const cy = zone.bottom - 22;
@@ -7880,15 +9598,66 @@
         ctx.save();
         ctx.translate(0, dropY);
         ctx.scale(boardScaleX * dropScale, boardScaleY * dropScale);
-        const noRaw = chopStep === 0 && (state.raw[ing.id] || 0) <= 0;
-        if (noRaw) ctx.globalAlpha = 0.3;
         drawSliceableIngredient(ing, r, chopStep, sliceSplitAnim);
         ctx.globalAlpha = 1;
+        ctx.restore();
+
+        const pStyle = prepStyle(ing.id);
+        const pNow = performance.now();
+        // Gesture guides for non-tap prep styles
+        ctx.save();
+        ctx.font = `900 ${Math.max(16, Math.round(r * 0.3))}px sans-serif`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        if (pStyle === "slice") {
+          const sx = Math.sin(t * 3) * r * 0.5;
+          ctx.strokeStyle = "rgba(255, 250, 232, 0.7)";
+          ctx.lineWidth = 3;
+          ctx.setLineDash([7, 6]);
+          ctx.beginPath(); ctx.moveTo(-r * 0.85, -r * 0.5); ctx.lineTo(r * 0.85, -r * 0.5); ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.fillText("👉", sx, -r * 0.5);
+        } else if (pStyle === "peel") {
+          const py = -r * 0.5 + ((t * 0.9) % 1) * r * 0.9;
+          ctx.strokeStyle = "rgba(255, 250, 232, 0.7)";
+          ctx.lineWidth = 3;
+          ctx.setLineDash([7, 6]);
+          ctx.beginPath(); ctx.moveTo(r * 0.95, -r * 0.5); ctx.lineTo(r * 0.95, r * 0.42); ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.fillText("👇", r * 0.95, py);
+        } else if (pStyle === "crack") {
+          const bw = r * 1.5, bh = r * 0.16, by = r * 0.38;
+          ctx.fillStyle = "rgba(43, 29, 23, 0.55)";
+          ctx.beginPath(); ctx.roundRect(-bw / 2, by, bw, bh, bh / 2); ctx.fill();
+          ctx.fillStyle = "#7fd36a";
+          ctx.fillRect(-bw / 2 + bw * CRACK_ZONE[0], by, bw * (CRACK_ZONE[1] - CRACK_ZONE[0]), bh);
+          const mx = -bw / 2 + crackMarker(pNow) * bw;
+          ctx.fillStyle = pNow - prep.missAt < 300 ? "#ff6a4a" : "#fff6dc";
+          ctx.beginPath(); ctx.roundRect(mx - 3, by - 5, 6, bh + 10, 3); ctx.fill();
+          ctx.strokeStyle = "#2b1d17"; ctx.lineWidth = 1.5; ctx.stroke();
+        } else if (pStyle === "hold") {
+          const hp = prep.active ? Math.min(1, (pNow - prep.holdStart) / HOLD_MS) : 0;
+          ctx.strokeStyle = "rgba(255, 250, 232, 0.25)";
+          ctx.lineWidth = 7;
+          ctx.beginPath(); ctx.arc(0, 0, r * 0.55, 0, Math.PI * 2); ctx.stroke();
+          ctx.strokeStyle = "#ffd66b";
+          ctx.beginPath(); ctx.arc(0, 0, r * 0.55, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * hp); ctx.stroke();
+          ctx.fillText("👇", 0, -r * 0.55 + (prep.active ? 6 : Math.sin(t * 4) * 4));
+        } else if (pStyle === "grind") {
+          const ga = t * 2.4;
+          ctx.strokeStyle = "rgba(255, 250, 232, 0.6)";
+          ctx.lineWidth = 3;
+          ctx.setLineDash([6, 6]);
+          ctx.beginPath(); ctx.arc(0, 0, r * 0.5, 0, Math.PI * 2); ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.fillText("👆", Math.cos(ga) * r * 0.5, Math.sin(ga) * r * 0.5);
+        }
         ctx.restore();
 
         // Dotted cut-guide line showing exact next cut position!
         const nextCutX = (chopStep - 1) * r * 0.30;
         ctx.save();
+        if (pStyle !== "chop") ctx.globalAlpha = 0.25;
         ctx.strokeStyle = "rgba(255, 250, 232, 0.82)";
         ctx.lineWidth = 2.2;
         ctx.setLineDash([5, 4]);
@@ -7928,6 +9697,7 @@
 
         // Visible Chinese cleaver knife moving along the 3 cut positions!
         ctx.save();
+        if (pStyle !== "chop" && pStyle !== "slice") ctx.globalAlpha = 0;
         const activeCutSlot = knifeAnim > 0 ? lastCutIndex : chopStep;
         const knifeBaseX = (activeCutSlot - 1) * r * 0.30 + r * 0.34;
         const chopSwing = knifeAnim > 0 ? Math.sin(knifeAnim * Math.PI) : 0;
@@ -7960,8 +9730,8 @@
         ctx.stroke();
         ctx.restore();
 
-        // Combo indicator above board
-        if (combo >= 2 && performance.now() - lastChopAt < 1300) {
+        // Combo indicator above board (리듬 꺼짐일 때만)
+        if (state.rhythmOn === false && combo >= 2 && performance.now() - lastChopAt < 1300) {
           ctx.save();
           ctx.font = `900 ${Math.max(12, Math.round(r * 0.22))}px sans-serif`;
           ctx.textAlign = "center";
@@ -7975,7 +9745,7 @@
         }
 
         // Rhythm guide: a ring closes in on the next cut line, landing on every beat
-        if (state.rhythmOn !== false) {
+        if (false) {
           const nowMs = performance.now();
           const ph = beatPhase(nowMs);
           const gx = (chopStep - 1) * r * 0.30;
@@ -8009,8 +9779,8 @@
           ctx.restore();
         }
 
-        // 3-step slicing progress pips (● ● ○)
-        for (let i = 0; i < CHOPS_PER_ITEM; i++) {
+        // (리듬 주방: 3칸 손질 표시는 숨겨요)
+        for (let i = 0; i < 0; i++) {
           const pipX = (i - 1) * r * 0.24;
           const pipY = r * 0.50;
           const filled = i < chopStep;
@@ -8028,14 +9798,149 @@
         ctx.font = `800 ${Math.max(11, Math.round(r * 0.18))}px sans-serif`;
         ctx.textAlign = "center";
         const rawLeft = state.raw[ing.id] || 0;
-        if (chopStep === 0 && rawLeft <= 0) {
-          ctx.fillStyle = "#ffd66b";
-          ctx.fillText(`🧺 0 · 탭해서 구하기`, 0, r * 0.90);
-        } else {
-          const capNow = boardAutoCap();
-          ctx.fillText(`${ing.emoji} ${chopStep}/${CHOPS_PER_ITEM} · 🧺${rawLeft}${capNow ? (rawLeft >= capNow ? " 가득" : `/${capNow}`) : ""}`, 0, r * 0.90);
+        {
+          const left = hasLockedLeft();
+          const need = unlockNeed(), pts = Math.min(need, state.unlockPts || 0);
+          if (song.active) {
+            // 연주 중엔 위쪽 띠에 등급이 떠요
+          } else {
+            ctx.fillText(left ? `🔓 다음 재료 ${pts}/${need}` : "🗺️ 새 재료는 다음 동네에", 0, r * 0.90);
+          }
+          if (left && !song.active) {
+            const bw = r * 1.7, bh = Math.max(5, r * 0.06), by0 = r * 0.99;
+            ctx.fillStyle = "rgba(20, 12, 10, 0.55)";
+            ctx.beginPath(); ctx.roundRect(-bw / 2, by0, bw, bh, bh / 2); ctx.fill();
+            ctx.fillStyle = "#ffd66b";
+            ctx.beginPath(); ctx.roundRect(-bw / 2, by0, Math.max(bh, bw * pts / need), bh, bh / 2); ctx.fill();
+          }
         }
 
+        ctx.restore();
+      }
+
+      function drawRhythmLane() {
+        const now = songNow();
+        const r = zone.boardR;
+        const h = Math.max(24, r * 0.32);
+        const laneY = zone.boardY - r * 0.72 - h * 0.85;
+        const hitX = zone.boardX - r * 1.02;
+        const endX = zone.boardX + r * 1.22;
+        const LANE_LEAD_MS = laneLeadMs();
+        const pxPerMs = (endX - hitX) / LANE_LEAD_MS;
+        ctx.save();
+        // track
+        ctx.fillStyle = "rgba(24, 15, 12, 0.62)";
+        ctx.strokeStyle = "rgba(255, 230, 180, 0.35)";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.roundRect(hitX - h * 0.72, laneY - h / 2, endX - hitX + h * 1.0, h, h / 2); ctx.fill(); ctx.stroke();
+        // beat grid
+        const kA = slotAt(now) , kB = slotAt(now + LANE_LEAD_MS) + 1;
+        for (let k = kA; k <= kB; k++) {
+          if (k % 2) continue;
+          const x = hitX + (slotTime(k) - now) * pxPerMs;
+          if (x < hitX || x > endX + h * 0.2) continue;
+          ctx.strokeStyle = k % 8 === 0 ? "rgba(255, 230, 180, 0.35)" : "rgba(255, 230, 180, 0.13)";
+          ctx.beginPath(); ctx.moveTo(x, laneY - h * 0.38); ctx.lineTo(x, laneY + h * 0.38); ctx.stroke();
+        }
+        // hit ring (pulses on every beat)
+        const ph = (((now - beatOrigin) % BEAT_MS) + BEAT_MS) % BEAT_MS / BEAT_MS;
+        const pulse = Math.max(0, 1 - ph * 3);
+        ctx.strokeStyle = `rgba(255, 214, 107, ${0.65 + pulse * 0.35})`;
+        ctx.lineWidth = 3 + pulse * 2;
+        ctx.beginPath(); ctx.arc(hitX, laneY, h * 0.46 + pulse * 3, 0, Math.PI * 2); ctx.stroke();
+        if (laneFlash > 0.02) {
+          ctx.fillStyle = `rgba(255, 236, 160, ${laneFlash * 0.7})`;
+          ctx.beginPath(); ctx.arc(hitX, laneY, h * (0.5 + (1 - laneFlash) * 0.6), 0, Math.PI * 2); ctx.fill();
+          laneFlash *= 0.86;
+        }
+        // notes
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.font = `${Math.round(h * 0.5)}px sans-serif`;
+        if (!song.active) {
+          ctx.font = `800 ${Math.round(h * 0.44)}px sans-serif`;
+          ctx.fillStyle = "rgba(255, 246, 220, 0.85)";
+          ctx.fillText(state.pot.length >= 2 ? "🎵 연주 버튼을 누르면 곡이 시작돼요" : "👇 재료를 골라 냄비에 담아요", (hitX + endX) / 2 + h * 0.2, laneY + 1);
+        }
+        // follow the next note's ingredient on the board
+        if (song.active) {
+          for (let k = slotAt(now - GOOD_MS); k <= kB; k++) {
+            const nn = song.notes.get(k);
+            if (nn && !nn.hit) { if (nn.ing !== state.boardIng) { state.boardIng = nn.ing; chopStep = 0; boardDropAnim = 1; } break; }
+          }
+        }
+        for (let k = slotAt(now - GOOD_MS); k <= kB; k++) {
+          const nn = song.active && song.notes.get(k);
+          if (!nn || nn.hit) continue;
+          const ing = ING_MAP[nn.ing];
+          const x = hitX + (slotTime(k) - now) * pxPerMs;
+          if (x > endX + h * 0.1) continue;
+          const fade = x < hitX ? Math.max(0, 1 + (x - hitX) / (h * 0.8)) : 1;
+          const off = k % 2 !== 0;
+          ctx.globalAlpha = fade;
+          ctx.fillStyle = off ? "#ffe9b8" : "#fff8e8";
+          ctx.strokeStyle = ing.accent || "#c96818";
+          ctx.lineWidth = 2.5;
+          ctx.beginPath(); ctx.arc(x, laneY, h * (off ? 0.32 : 0.38), 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.fillText(ing.emoji, x, laneY + 1);
+        }
+        ctx.globalAlpha = 1;
+        if (song.active) {
+          // song progress
+          const p0 = slotTime(song.startSlot), p1 = slotTime(song.endSlot);
+          const prog = Math.max(0, Math.min(1, (now - p0) / (p1 - p0)));
+          ctx.fillStyle = "rgba(255, 214, 107, 0.85)";
+          ctx.fillRect(hitX - h * 0.5, laneY + h / 2 + 3, (endX - hitX + h * 0.7) * prog, 3);
+          if (song.paused || now < (song.resumeUntil || 0)) {
+            ctx.font = `900 ${Math.round(r * 0.24)}px sans-serif`;
+            ctx.lineWidth = 6; ctx.strokeStyle = "#2b1d17";
+            const pt = song.paused ? "⏸ 일시정지" : "준비~";
+            ctx.strokeText(pt, zone.boardX, zone.boardY - r * 0.1);
+            ctx.fillStyle = "#ffd66b";
+            ctx.fillText(pt, zone.boardX, zone.boardY - r * 0.1);
+            if (song.paused) {
+              ctx.font = `800 ${Math.round(r * 0.15)}px sans-serif`;
+              ctx.lineWidth = 4;
+              ctx.strokeText("▶️ 버튼을 누르면 2박 전부터 다시", zone.boardX, zone.boardY + r * 0.18);
+              ctx.fillStyle = "#fff6dc";
+              ctx.fillText("▶️ 버튼을 누르면 2박 전부터 다시", zone.boardX, zone.boardY + r * 0.18);
+            }
+          }
+          // count-in 3·2·1
+          const ks = slotAt(now);
+          if (ks >= song.countSlot && ks < song.startSlot) {
+            const left = Math.ceil((song.startSlot - ks) / 2);
+            const txt = left > 3 ? "준비~" : left >= 1 ? String(left) : "";
+            ctx.font = `900 ${Math.round(r * 0.55)}px sans-serif`;
+            ctx.lineWidth = 6; ctx.strokeStyle = "#2b1d17";
+            ctx.strokeText(txt, zone.boardX, zone.boardY);
+            ctx.fillStyle = "#ffd66b";
+            ctx.fillText(txt, zone.boardX, zone.boardY);
+          }
+        }
+        // judgement + combo
+        if (lastJudge && now - lastJudge.at < 600) {
+          const a = 1 - (now - lastJudge.at) / 600;
+          ctx.globalAlpha = a;
+          ctx.font = `900 ${Math.round(h * 0.62)}px sans-serif`;
+          ctx.lineWidth = 4;
+          ctx.strokeStyle = "#2b1d17";
+          const jy = laneY - h * 0.95 - (1 - a) * 8;
+          ctx.strokeText(lastJudge.text, hitX + h * 0.3, jy);
+          ctx.fillStyle = lastJudge.color;
+          ctx.fillText(lastJudge.text, hitX + h * 0.3, jy);
+          ctx.globalAlpha = 1;
+        }
+        if (song.active && rhythmCombo >= 2) {
+          ctx.font = `900 ${Math.round(h * 0.55)}px sans-serif`;
+          ctx.textAlign = "right";
+          ctx.lineWidth = 4;
+          ctx.strokeStyle = "#2b1d17";
+          const ct = `🎵 ${rhythmCombo} 콤보${rhythmCombo >= 30 ? " ×3" : rhythmCombo >= 10 ? " ×2" : ""}`;
+          ctx.strokeText(ct, endX + h * 0.25, laneY - h * 0.95);
+          ctx.fillStyle = rhythmCombo >= 10 ? "#ffd66b" : "#fff6dc";
+          ctx.fillText(ct, endX + h * 0.25, laneY - h * 0.95);
+        }
         ctx.restore();
       }
 
@@ -8270,7 +10175,7 @@
         const maxS = getPotMaxSlots();
         const potMsg = stir.active
           ? `🥄 ${Math.min(stir.progress, stir.need).toFixed(1)} / ${stir.need}바퀴`
-          : (state.pot.length >= 2 ? `🔥 ${state.pot.length}/${maxS}` : `🍲 ${state.pot.length}/${maxS}`) + `  💧${state.water || 0}`;
+          : (state.pot.length >= 2 ? `🔥 ${state.pot.length}/${maxS}` : `🍲 ${state.pot.length}/${maxS}`);
         ctx.fillText(potMsg, px, py + r * 1.12);
       }
 
@@ -8289,34 +10194,20 @@
         lastFrame = now;
 
         // Hitstop freeze frame for juicy criticals
+        drawStage();
         if (now < hitstopUntil) return;
 
         const dt = rawDt;
         const t = now / 1000;
 
-        // Farm / fisher helpers: auto-gather raw stock for the board ingredient, up to a storage cap
-        {
-          const bid = state.boardIng;
-          const isVeg = FIELD_IDS.has(bid);
-          const isSea = SEA_IDS.has(bid);
-          const lv = isVeg ? (state.upgrades.farm || 0) : isSea ? (state.upgrades.fisher || 0) : 0;
-          if (lv > 0) {
-            const cap = autoCap(lv);
-            if ((state.raw[bid] || 0) < cap) {
-              farmAcc += dt * lv * (isVeg ? 0.5 : 0.4);
-              while (farmAcc >= 1) {
-                farmAcc -= 1;
-                const gain = isSea && (state.town || 0) === 1 ? SEA_TOWN_BONUS : 1;
-                state.raw[bid] = Math.min(cap, (state.raw[bid] || 0) + gain);
-              }
-            } else {
-              farmAcc = 0;
-            }
-          }
+        // Hold-to-press prep
+        if (prep.active && prepStyle(state.boardIng) === "hold" && performance.now() - prep.holdStart >= HOLD_MS) {
+          prep.holdStart = performance.now();
+          performChop(zone.boardX, zone.boardY, false);
         }
 
         // Auto chopper
-        if (state.upgrades.auto > 0) {
+        if (false) {
           autoAcc += dt * state.upgrades.auto;
           while (autoAcc >= 1) {
             autoAcc -= 1;
@@ -8431,6 +10322,21 @@
         drawWatercolorBackground(t);
         drawKitchenDecor(t);
         drawCuttingBoard(t);
+        if (prep.trail.length > 1) {
+          const nowT = performance.now();
+          ctx.save();
+          ctx.lineCap = "round";
+          for (let k = 1; k < prep.trail.length; k++) {
+            const a = prep.trail[k - 1], b2 = prep.trail[k];
+            const age = (nowT - b2.t) / 260;
+            if (age > 1) continue;
+            ctx.strokeStyle = `rgba(255, 250, 232, ${0.75 * (1 - age)})`;
+            ctx.lineWidth = 6 * (1 - age) + 1;
+            ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b2.x, b2.y); ctx.stroke();
+          }
+          ctx.restore();
+          if (!prep.active && nowT - prep.trail[prep.trail.length - 1].t > 300) prep.trail = [];
+        }
         drawCastIronPot(t);
 
         // Steam puffs
@@ -8537,9 +10443,30 @@
         pickNextOrder();
       }
 
+      // 리듬게임 개편: 예전 손질 업그레이드(칼·숫돌·자동조수)는 골드로 환급
+      if ((state.upgV || 0) < 2) {
+        const OLD = { knife: [50, 1.65], edge: [85, 1.72], auto: [160, 1.8] };
+        let refund = 0;
+        Object.entries(OLD).forEach(([id, [b, m]]) => {
+          for (let i = 0; i < (state.upgrades[id] || 0); i++) refund += Math.round(b * Math.pow(m, i));
+          state.upgrades[id] = 0;
+        });
+        state.upgV = 2;
+        if (refund > 0) {
+          state.gold += refund;
+          setTimeout(() => showToast(`🎵 리듬 주방으로 바뀌었어요! 예전 손질 업그레이드 🪙${refund.toLocaleString()} 환급`), 1200);
+        }
+      }
+      // 손님/밤 영업은 없어졌어요 → 실루엣 요리 줄
+      if (state.night) { state.night.active = false; state.night.tickets = []; }
       syncLayout();
       updateHud();
       renderIngredientStrip();
+      renderOrderRail();
+      if (state.night.active) {
+        state.night.tickets = (state.night.tickets || []).filter(c => RECIPES.some(r => r.id === c.recipeId));
+        scheduleTickets();
+      }
       if (state.bgmOn) { btnBgm.classList.add("active"); btnBgm.textContent = "🎵 배경음악 켜짐"; }
       setInterval(saveState, 10000);
       requestAnimationFrame(loop);
