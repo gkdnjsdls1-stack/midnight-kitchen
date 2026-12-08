@@ -4727,18 +4727,23 @@
             const late = left < 0 ? Math.max(0, 1 + left / GOOD_MS) : 1;
             c.save();
             c.globalAlpha = late;
-            // 차오르는 빛
-            const g = c.createRadialGradient(x, y, 0, x, y, R * fill + 1);
-            g.addColorStop(0, "rgba(255, 246, 200, 0.85)");
-            g.addColorStop(0.7, "rgba(255, 214, 107, 0.55)");
-            g.addColorStop(1, "rgba(255, 214, 107, 0.12)");
-            c.fillStyle = g;
-            c.beginPath(); c.arc(x, y, R * fill, 0, Math.PI * 2); c.fill();
-            // 테두리는 처음부터 밝게: 어디를 칠지 바로 보이게
-            c.strokeStyle = T.col; c.lineWidth = 5 + fill * 4;
-            c.shadowColor = "#ffd66b"; c.shadowBlur = 10 + fill * 22;
-            c.beginPath(); c.arc(x, y, R + 3, 0, Math.PI * 2); c.stroke();
-            c.shadowBlur = 0;
+            // 선명하게 차오르는 원 (흐린 빛 대신 또렷한 색)
+            c.fillStyle = T.col;
+            c.globalAlpha = late * 0.92;
+            c.beginPath(); c.arc(x, y, Math.max(0.1, R * fill), 0, Math.PI * 2); c.fill();
+            c.globalAlpha = late;
+            c.strokeStyle = "#fffdf5"; c.lineWidth = 3;
+            c.beginPath(); c.arc(x, y, Math.max(0.1, R * fill), 0, Math.PI * 2); c.stroke();
+            // 목표 테두리: 이 선까지 차면 탭
+            c.strokeStyle = fill > 0.9 ? "#fffdf5" : T.line; c.lineWidth = 5;
+            c.beginPath(); c.arc(x, y, R, 0, Math.PI * 2); c.stroke();
+            c.strokeStyle = "#2b1d17"; c.lineWidth = 2;
+            c.beginPath(); c.arc(x, y, R + 3.5, 0, Math.PI * 2); c.stroke();
+            // 도구 그림은 위에 또렷하게
+            if (n.tool !== "board" && n.tool !== "pot") {
+              c.font = `${Math.round(R * 1.05)}px sans-serif`;
+              c.fillText(T.emoji, x, y + 2);
+            }
             if (fill > 0.82) {
               c.font = "900 20px sans-serif"; c.lineWidth = 5; c.strokeStyle = "#2b1d17";
               c.strokeText("지금!", x, y - R - 16); c.fillStyle = "#ffd66b"; c.fillText("지금!", x, y - R - 16);
