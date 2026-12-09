@@ -439,6 +439,11 @@
     body.playing #orderRail, body.playing #orderMini { visibility: hidden; }   /* 연주 중엔 위쪽 바가 깔끔하게 보이게 */
     #songCanvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
     #songPause { position: absolute; top: calc(10px + var(--sat)); right: calc(10px + var(--sar)); width: 44px; height: 44px; border-radius: 50%; border: 2.5px solid var(--ink); background: #fff6dc; font-size: 18px; box-shadow: var(--shadow-ink); cursor: pointer; z-index: 2; }
+    #songHome { position: absolute; top: calc(10px + var(--sat)); right: calc(62px + var(--sar)); height: 44px; padding: 0 12px; border-radius: 999px; border: 2.5px solid var(--ink); background: #fff6dc; color: var(--ink); font-size: 12.5px; font-weight: 900; box-shadow: var(--shadow-ink); cursor: pointer; z-index: 2; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+    #songHome:active { transform: translateY(2px); }
+    .q-set-btn { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 4px 8px; border-radius: 12px; background: #372830; border: 2px solid #f2c26a; color: #ffe694; font-size: 10px; font-weight: 900; line-height: 1.15; cursor: pointer; font-family: inherit; white-space: nowrap; max-width: 84px; }
+    .q-set-btn.filtered { background: #ffe7a8; color: var(--ink); border-color: #c96818; }
+    .q-set-btn span.q-set-name { max-width: 72px; overflow: hidden; text-overflow: ellipsis; }
     #songEnd { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(340px, 88vw); display: none; z-index: 3; background: #fffaf0; border: 3px solid var(--ink); border-radius: 20px; box-shadow: var(--shadow-ink); padding: 14px 14px 12px; text-align: center; color: var(--ink); }
     #songEnd.show { display: block; animation: ticketIn 0.3s ease-out; }
     #songEnd .se-grade { font-size: 64px; font-weight: 900; line-height: 1; margin: 6px 0 2px; -webkit-text-stroke: 2px #2b1d17; }
@@ -2471,10 +2476,6 @@
     <header id="topHud">
       <div class="hud-group">
         <div class="stat-pill gold" id="goldDisplay" aria-label="보유 골드">🪙 0</div>
-        <div class="stat-pill fever-pill" id="feverBtn" title="피버 게이지" aria-label="피버 게이지" style="display:none">
-          <div class="fever-fill" id="feverFill"></div>
-          <span class="fever-text" id="feverText">🔥 0%</span>
-        </div>
       </div>
 
       <div id="orderMini" title="오늘의 미션 · 주간 대회 · 내 기록" aria-label="오늘의 미션과 내 기록">
@@ -2485,7 +2486,6 @@
       <div id="orderRail" aria-label="오늘 밤 주문"></div>
 
       <div class="hud-group">
-        <button class="hud-btn" id="btnShop" hidden aria-hidden="true" style="display:none">🏪</button>
         <button class="hud-btn" id="btnRecipes" title="요리 도감" aria-label="요리 도감">📖 <span id="recipeCount">0/559</span></button>
         <button class="hud-btn" id="btnUpgrades" title="주방 업그레이드" aria-label="주방 업그레이드">⚒️</button>
         <button class="hud-btn" id="btnSettings" title="설정" aria-label="설정">⚙️</button>
@@ -2512,6 +2512,7 @@
     <!-- 🥁 연주 무대 (곡 연주 중에만) -->
     <div id="songStage" aria-label="연주 무대">
       <canvas id="songCanvas"></canvas>
+      <button type="button" id="songHome" aria-label="처음화면으로">🏠 처음화면</button>
       <button type="button" id="songPause" aria-label="일시정지">⏸️</button>
       <div id="songEnd"></div>
     </div>
@@ -2549,11 +2550,6 @@
     <!-- BOTTOM DOCK -->
     <footer id="bottomDock" style="display:none">
       <div id="stripTabs" role="tablist" aria-label="재료 분류"></div>
-      <button class="dock-action-btn board-btn" id="btnBoardSwitch" title="도마 재료 바꾸기" aria-label="도마 재료 바꾸기" style="display:none">
-        <span id="boardSwitchIcon">🥩</span>
-        <span class="board-switch-badge" aria-hidden="true">🔄</span>
-      </button>
-
       <div id="ingredientStrip" aria-label="재료 목록"></div>
 
       <button class="dock-action-btn clear-btn" id="btnClearPot" title="냄비 비우기" aria-label="냄비 비우기">
@@ -2799,15 +2795,6 @@
       </div>
     </div>
 
-    <!-- MODAL: INGREDIENT SOURCE (도마 / 밭 / 마트 / 도매) -->
-    <div class="modal-backdrop" id="modalSource">
-      <div class="modal-card" style="width:min(560px, 100%);">
-        <div class="modal-header">
-          <h2 class="modal-title" id="sourceTitle">🧺</h2>
-          <div style="display:flex;gap:8px;align-items:center;">
-            <button class="modal-close" id="btnSourceBack" aria-label="창고로">🧺</button>
-            <button class="modal-close" data-close="modalSource" aria-label="닫기">✕</button>
-          </div>
         </div>
         <div class="modal-body">
           <div id="sourceInfo"></div>
@@ -2816,13 +2803,6 @@
       </div>
     </div>
 
-    <!-- MODAL: FIELD (tap-to-pull) -->
-    <div class="modal-backdrop" id="modalField">
-      <div class="modal-card" style="width:min(560px, 100%);">
-        <div class="modal-header">
-          <h2 class="modal-title" id="fieldTitle">🌱</h2>
-          <button class="modal-close" data-close="modalField" aria-label="닫기">✕ 주방으로</button>
-        </div>
         <div class="modal-body">
           <div id="fieldHint">🌱 탭해서 당기기! 3번 당기면 쏙 뽑혀요</div>
           <div class="field-grid" id="fieldGrid"></div>
@@ -2830,13 +2810,6 @@
       </div>
     </div>
 
-    <!-- MODAL: FEVER CHOICE -->
-    <div class="modal-backdrop" id="modalFever">
-      <div class="modal-card" style="width:min(460px, 100%);">
-        <div class="modal-header">
-          <h2 class="modal-title">🔥 100%</h2>
-          <button class="modal-close" data-close="modalFever" aria-label="닫기">✕</button>
-        </div>
         <div class="modal-body">
           <div class="fever-choices">
             <button class="fever-card safe" id="choiceSafeFever">
@@ -3819,7 +3792,7 @@
           emoji: "🎯",
           statIcon: "±",
           statText: lv => `${150 + lv * 10}ms`,
-          desc: lv => `'좋아' 판정 범위 +10ms, '완벽' +5ms (현재 ±${150 + lv * 10}ms)`,
+          desc: lv => `판정 ±${150 + lv * 10}ms`,
           baseCost: 120,
           costMult: 2.1,
           maxLv: 5
@@ -3830,7 +3803,7 @@
           emoji: "👏",
           statIcon: "🪙",
           statText: lv => `+${lv * 12}%`,
-          desc: lv => `연주 성공 골드 +12% (현재 +${lv * 12}%)`,
+          desc: lv => `골드 +${lv * 12}%`,
           baseCost: 90,
           costMult: 1.7,
           maxLv: 15
@@ -3841,7 +3814,7 @@
           emoji: "⏱️",
           statIcon: "👀",
           statText: lv => `${(2.5 + lv * 0.3).toFixed(1)}s`,
-          desc: lv => `노트가 더 천천히 흘러와요 — 읽기 쉬워져요 (현재 ${(2.5 + lv * 0.3).toFixed(1)}초 전부터 보여요)`,
+          desc: lv => `노트 속도 여유 ${(2.5 + lv * 0.3).toFixed(1)}s`,
           baseCost: 100,
           costMult: 2.0,
           maxLv: 4
@@ -3852,7 +3825,7 @@
           emoji: "🍲",
           statIcon: "📦",
           statText: lv => `${2 + lv}칸`,
-          desc: lv => `냄비 재료 칸 +1 확장! 3~5재료 요리·세계 코스 해금 (현재 ${2 + lv}칸, 최대 5칸)`,
+          desc: lv => `냄비 ${2 + lv}칸 (최대 5칸)`,
           baseCost: 180,
           costMult: 3.2,
           maxLv: 3
@@ -5390,6 +5363,29 @@
         song.pauseAt = performance.now();
         updateHud();
       }
+      function quitSongToHome() {
+        if (!song.active && !stageEl.classList.contains("show")) return;
+        song.active = false;
+        song.paused = false;
+        ptrs.forEach(p => { if (p.sprinkle) clearInterval(p.sprinkle); });
+        ptrs.clear();
+        if (Array.isArray(state.pot) && state.pot.length) {
+          state.pot.forEach(id => {
+            if (!SAUCE_RECIPE[id]) state.inv[id] = (state.inv[id] || 0) + 1;
+          });
+          state.pot = [];
+        }
+        heldToast = null;
+        hideStage();
+        closeAllModals();
+        if (typeof shopOpen !== "undefined" && shopOpen) {
+          shopOpen = false;
+          shopScreen.classList.remove("open");
+        }
+        updateIngredientCounts();
+        saveState();
+        showToast("🏠 처음화면으로 돌아왔어요");
+      }
       function retime() { if (song.list) song.list.forEach(n => { n.t = slotTime(n.k); n.endT = slotTime(n.k + n.dur); }); }
       function resumeSong() {
         if (!song.active || !song.paused) return;
@@ -5642,6 +5638,7 @@
       sCanvas.addEventListener("pointerup", e => toolUp(e.pointerId));
       sCanvas.addEventListener("pointercancel", e => toolUp(e.pointerId));
       document.getElementById("songPause").addEventListener("click", () => { song.paused ? resumeSong() : pauseSong(); });
+      document.getElementById("songHome").addEventListener("click", () => { quitSongToHome(); });
       // 키보드: F 도마 · J 냄비(누르고 있기) · E 팬 · I 계란 · G 종 · 스페이스 일시정지
       const KEY_TOOL = { f: "board", j: "pot", e: "pan", i: "egg", g: "bell" };
       window.addEventListener("keydown", e => {
@@ -5960,12 +5957,12 @@
         // count-in / pause
         const ks = slotAt(now);
         let big = "", small = "";
-        if (song.active && song.paused) { big = "⏸"; small = "⏸ 버튼을 다시 누르면 2박 전부터 이어서"; }
+        if (song.active && song.paused) { big = "⏸"; small = "⏸ 탭해 이어하기"; }
         else if (song.active && now < (song.resumeUntil || 0)) big = "준비~";
         else if (song.active && ks >= song.countSlot && ks < song.startSlot) {
           const left = Math.ceil((song.startSlot - ks) / 2);
           big = left >= 1 ? String(left) : "";
-          small = "위 바의 노트가 원에 닿고, 도구 원이 꽉 차면 탭!";
+          small = "원 가득 차면 탭!";
         }
         if (big) {
           const [bx, by] = stationXY("board");
@@ -6036,7 +6033,7 @@
             <div class="se-sub">${statLine}</div>`;
           endEl.classList.add("show");
           const mult = gr.mult * (1 + (state.upgrades.edge || 0) * 0.12);
-          setTimeout(() => { hideStage(); finishCook(mult, `🎵 ${gr.g} ${pct}%`); checkToolUnlocks(); }, 1800);
+          setTimeout(() => { hideStage(); finishCook(mult, `🎵 ${gr.g} ${pct}%`); checkToolUnlocks(); flushPendingIngredientUnlocks(2200); }, 1800);
         } else {
           playPlopSfx();
           endEl.innerHTML = `
@@ -6155,6 +6152,36 @@
       function hasLockedLeft() {
         return INGREDIENTS.some(i => i.unlockCost > 0 && !state.unlockedIngs.includes(i.id) && !townGate(i.id));
       }
+      const pendingIngredientUnlocks = [];
+      let revealQueueTimer = null;
+
+      function presentIngredientUnlock(payload) {
+        if (!payload) return;
+        playCookFanfare(true, true);
+        showDishReveal(payload);
+        renderIngredientStrip();
+        renderQueue(true);
+        updateHud();
+        saveState();
+      }
+
+      function flushPendingIngredientUnlocks(delayMs = 2150) {
+        clearTimeout(revealQueueTimer);
+        if (!pendingIngredientUnlocks.length) return;
+        revealQueueTimer = setTimeout(() => {
+          if (song.active || dishReveal.classList.contains("show")) {
+            flushPendingIngredientUnlocks(350);
+            return;
+          }
+          const nextPayload = pendingIngredientUnlocks.shift();
+          if (!nextPayload) return;
+          presentIngredientUnlock(nextPayload);
+          if (pendingIngredientUnlocks.length > 0) {
+            flushPendingIngredientUnlocks(2450);
+          }
+        }, delayMs);
+      }
+
       function addUnlockPts(pts) {
         if (!hasLockedLeft()) return;
         state.unlockPts = (state.unlockPts || 0) + pts;
@@ -6171,21 +6198,22 @@
         state.inv[g.id] = (state.inv[g.id] || 0) + 3;
         const opened = makeableWith(g.id).filter(r => !state.discovered[r.id]).length;
         missionProgress("unlock");
-        setTimeout(() => {
-          playCookFanfare(true, true);
-          showDishReveal({
-            badge: "🔓 새 재료가 열렸어요!",
-            badgeClass: "is-new",
-            emoji: g.emoji,
-            name: g.name,
-            ings: [],
-            goldText: opened ? `📜 이 재료로 만드는 요리 ${opened}개가 앞으로 당겨졌어요` : "이 재료가 들어간 요리 카드를 찾아봐요"
-          });
-          renderIngredientStrip();
-          renderQueue(true);
-          updateHud();
-          saveState();
-        }, 250);
+        saveState();
+        const payload = {
+          badge: "🔓 새 재료가 열렸어요!",
+          badgeClass: "is-new",
+          emoji: g.emoji,
+          name: g.name,
+          ings: [],
+          goldText: opened ? `📜 이 재료로 만드는 요리 ${opened}개가 앞으로 당겨졌어요` : "이 재료가 들어간 요리 카드를 찾아봐요"
+        };
+        if (song.active) {
+          pendingIngredientUnlocks.push(payload);
+        } else {
+          setTimeout(() => {
+            presentIngredientUnlock(payload);
+          }, 250);
+        }
       }
       let rhythmStreak = 0;
       let itemOnBeats = 0;
@@ -6510,64 +6538,9 @@
         stir.lastAngle = null;
       }
 
-      function startStir() {
-        stir.active = true;
-        stir.need = state.pot.length;
-        stir.progress = 0;
-        stir.lastAngle = null;
-        stir.dragging = false;
-        stir.startAt = 0;
-        stir.nextTick = 0.25;
-        potBounce = 0.6;
-        playPlopSfx();
-        showToast(`🥄 냄비를 빙글빙글 ${stir.need}바퀴 저어요! 빠를수록 보너스!`);
-        updateHud();
-      }
-
-      function addStir(laps) {
-        if (!stir.active || laps <= 0) return;
-        const now = performance.now();
-        if (!stir.startAt) stir.startAt = now;
-        stir.progress += laps;
-        stir.angle += laps * Math.PI * 2;
-
-        // Quarter-turn feedback
-        while (stir.progress >= stir.nextTick && stir.nextTick <= stir.need) {
-          const p01 = Math.min(1, stir.nextTick / stir.need);
-          playStirSfx(p01);
-          if (navigator.vibrate) { try { navigator.vibrate(5); } catch {} }
-          const a = stir.angle;
-          spawnChopParticles(
-            zone.potX + Math.cos(a) * zone.potR * 0.55,
-            zone.potY + Math.sin(a) * zone.potR * 0.55,
-            "#f2c27a", "#fff3cf", 3, false
-          );
-          potGlow = Math.max(potGlow, 0.35 + p01 * 0.5);
-          stir.nextTick += 0.25;
-        }
-
-        if (stir.progress >= stir.need) {
-          const secPerLap = (now - stir.startAt) / 1000 / stir.need;
-          const speedMult = secPerLap <= 0.45 ? 1.25 : secPerLap <= 0.7 ? 1.15 : secPerLap <= 1.1 ? 1.05 : 1;
-          const label = speedMult >= 1.25 ? "⚡ 번개 젓기!" : speedMult >= 1.15 ? "🌀 쌩쌩 젓기!" : speedMult > 1 ? "🥄 잘 저었어요!" : "";
-          if (speedMult >= 1.15) missionProgress("stir");
-          cancelStir();
-          finishCook(speedMult, label);
-          return;
-        }
-        updateHud();
-      }
-
-      function potAngleAt(x, y) {
-        return Math.atan2(y - zone.potY, x - zone.potX);
-      }
-
       function cookPot() {
         // While stirring, the cook button nudges a quarter turn (keyboard/mouse fallback)
-        if (stir.active) {
-          addStir(0.25);
-          return;
-        }
+        
         if (song.active) { song.paused ? resumeSong() : pauseSong(); return; }
         if (state.pot.length < 2) {
           showToast(`재료를 ${getPotRangeText()} 담아야 연주할 수 있어요!`);
@@ -6722,330 +6695,6 @@
         saveState();
       }
 
-      function triggerSafeFever() {
-        state.fever = 0;
-        state.safeFeverUntil = Date.now() + 12000;
-        closeAllModals();
-        playCookFanfare(true, false);
-        showToast("🎵 피버 타임! 12초간 점수 ×1.5");
-        updateHud();
-      }
-
-      function triggerGambleFever() {
-        state.fever = 0;
-        closeAllModals();
-        addTrauma(0.65);
-
-        if (Math.random() < 0.65) {
-          // Jackpot
-          // Scales with collection progress & town, not with lifetime gold (no runaway snowball)
-          const bonusGold = Math.round((140 + Object.keys(state.discovered).length * 12 + state.upgrades.stove * 65) * currentTown().pay);
-          state.gold += bonusGold;
-          state.totalGold += bonusGold;
-          state.unlockedIngs.forEach(id => {
-            state.inv[id] = (state.inv[id] || 0) + 4;
-          });
-          playCookFanfare(true, true);
-          spawnChopParticles(zone.potX, zone.potY, "#ffd45c", "#ff8747", 24, true);
-          showToast(`🔥 강불 대박! +${bonusGold.toLocaleString()}원 & 해금 재료 전부 +4개!`);
-        } else {
-          // Scorched -> Hidden ingredient 탄내 덩어리!
-          const charGain = 2 + Math.floor(Math.random() * 2);
-          state.inv.char = (state.inv.char || 0) + charGain;
-          playCookFanfare(false, false);
-          spawnChopParticles(zone.potX, zone.potY, "#5e535b", "#a38d98", 22, true);
-          showToast(`💨 앗, 강불에 그을렸다! 비밀 재료 🪨 탄내덩어리 +${charGain}개 획득!`);
-        }
-
-        updateHud();
-        renderIngredientStrip();
-        saveState();
-      }
-
-      /* =========================================================
-       * 7. UI RENDERING & MODALS
-       * ========================================================= */
-      const goldDisplay = document.getElementById("goldDisplay");
-      const feverFill = document.getElementById("feverFill");
-      const feverText = document.getElementById("feverText");
-      const feverBtn = document.getElementById("feverBtn");
-      const orderText = document.getElementById("orderText");
-      const recipeCount = document.getElementById("recipeCount");
-      const btnCook = document.getElementById("btnCook");
-      const potSlotText = document.getElementById("potSlotText");
-      const boardSwitchIcon = document.getElementById("boardSwitchIcon");
-      const ingredientStrip = document.getElementById("ingredientStrip");
-      const toastBox = document.getElementById("toastBox");
-
-      let toastTimer = null;
-      let heldToast = null;
-      function showToast(msg) {
-        // 연주 중엔 노트 줄을 가리지 않게 미뤘다가 곡이 끝나면 보여줘요
-        if (typeof song !== "undefined" && song.active && !String(msg).startsWith("🎵")) { heldToast = msg; return; }
-        toastBox.textContent = msg;
-        toastBox.classList.add("show");
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toastBox.classList.remove("show"), 2500);
-      }
-
-      const dishReveal = document.getElementById("dishReveal");
-      const revealBadge = document.getElementById("revealBadge");
-      const revealEmoji = document.getElementById("revealEmoji");
-      const revealName = document.getElementById("revealName");
-      const revealIngs = document.getElementById("revealIngs");
-      const revealGold = document.getElementById("revealGold");
-      const revealStamp = document.getElementById("revealStamp");
-      const revealComment = document.getElementById("revealComment");
-      const revealSet = document.getElementById("revealSet");
-      const revealSetName = document.getElementById("revealSetName");
-      const revealSetCount = document.getElementById("revealSetCount");
-      const revealSetFill = document.getElementById("revealSetFill");
-      const fxLayer = document.getElementById("fxLayer");
-      let revealTimer = null;
-      let revealSubTimers = [];
-
-      const TASTING_NOTES = {
-        "히든 강불": ["🔥 불향이 코끝을 찌른다!", "💨 직화의 마법이 접시 위에!", "🖤 심야 주방의 전설이 깨어났다!"],
-        "디저트 카페": ["🍓 달콤함이 입안에서 사르르~", "🍰 오늘 밤 완벽한 달콤 마무리!", "✨ 보기만 해도 기분 좋아지는 비주얼!"],
-        "4재료 디저트": ["🎂 파티를 열어도 될 퀄리티!", "🍨 한 입에 행복이 꽉 찬다!"],
-        "해물 포차": ["🌊 바다 내음이 그대로 살아있다!", "🦐 탱글탱글한 식감이 일품!"],
-        "분식 야식": ["🍡 추억의 야식, 이 맛에 밤샌다!", "🍢 길거리 포장마차 부럽지 않다!"],
-        "장인 특선": ["👑 장인의 손끝에서 탄생한 걸작!", "✨ 미슐랭 심사위원도 반할 맛!"],
-        "5재료 가마솥": ["🏆 가마솥의 정수를 담아낸 풀코스!", "👑 심야 골목 주방 최고의 만찬!"],
-        "수제 소스": ["🧪 이제 요리의 격이 달라진다!", "✨ 깊은 감칠맛이 병 안에 꽉!"],
-        "크리스마스 한정": ["🎄 따뜻한 겨울밤의 특별한 선물!", "❄️ 눈 내리는 밤에 딱 어울리는 맛!"]
-      };
-      const DEFAULT_NOTES = [
-        "✨ 오늘 밤 최고의 한 접시!",
-        "😋 한 입 먹으면 젓가락을 못 놓는다!",
-        "🔥 골목 끝까지 퍼지는 맛있는 냄새!",
-        "💛 정성껏 완성한 심야 별미!"
-      ];
-      function dishComment(recipe, isNew, isHighGrade) {
-        if (!recipe) return "";
-        const pool = TASTING_NOTES[recipe.tier] || DEFAULT_NOTES;
-        if (isHighGrade && !isNew) return "🌟 완벽한 박자로 끌어올린 최상의 맛!";
-        let h = 0;
-        for (const ch of recipe.id) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
-        return pool[h % pool.length];
-      }
-
-      function spawnConfettiBurst(cx, cy, count = 22) {
-        if (!fxLayer) return;
-        const cols = ["#ffd66b", "#ff7a5c", "#7ee081", "#7fd4ff", "#ff9fd0", "#fff3c4"];
-        for (let i = 0; i < count; i++) {
-          const el = document.createElement("span");
-          el.className = "fx-confetti";
-          el.style.background = cols[i % cols.length];
-          el.style.left = cx + "px";
-          el.style.top = cy + "px";
-          fxLayer.appendChild(el);
-          const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
-          const dist = 70 + Math.random() * 115;
-          const dx = Math.cos(ang) * dist;
-          const dy = Math.sin(ang) * dist - 35;
-          const rot = (Math.random() - 0.5) * 540;
-          const dur = 620 + Math.random() * 280;
-          el.animate([
-            { transform: "translate(-50%, -50%) scale(0.4) rotate(0deg)", opacity: 1 },
-            { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(1.05) rotate(${rot * 0.6}deg)`, opacity: 1, offset: 0.65 },
-            { transform: `translate(calc(-50% + ${dx * 1.1}px), calc(-50% + ${dy + 55}px)) scale(0.7) rotate(${rot}deg)`, opacity: 0 }
-          ], { duration: dur, easing: "cubic-bezier(0.2, 0.85, 0.3, 1)" }).onfinish = () => el.remove();
-        }
-      }
-
-      function spawnRewardCoins(fromX, fromY, earned) {
-        if (!fxLayer || !earned || earned <= 0) return;
-        const gRect = goldDisplay.getBoundingClientRect();
-        const tx = gRect.left + gRect.width / 2;
-        const ty = gRect.top + gRect.height / 2;
-        const count = Math.min(10, Math.max(4, Math.floor(Math.log10(earned + 10) * 3)));
-        const startGold = Math.max(0, state.gold - earned);
-        let landed = 0;
-        for (let i = 0; i < count; i++) {
-          const delay = i * 55;
-          const tId = setTimeout(() => {
-            const c = document.createElement("span");
-            c.className = "fx-coin";
-            c.textContent = "🪙";
-            c.style.left = fromX + "px";
-            c.style.top = fromY + "px";
-            fxLayer.appendChild(c);
-            const midX = (fromX + tx) / 2 + (Math.random() - 0.5) * 90;
-            const midY = Math.min(fromY, ty) - 45 - Math.random() * 40;
-            const anim = c.animate([
-              { left: fromX + "px", top: fromY + "px", transform: "translate(-50%,-50%) scale(0.7)", opacity: 1 },
-              { left: midX + "px", top: midY + "px", transform: "translate(-50%,-50%) scale(1.15)", opacity: 1, offset: 0.45 },
-              { left: tx + "px", top: ty + "px", transform: "translate(-50%,-50%) scale(0.85)", opacity: 0.9 }
-            ], { duration: 480, easing: "cubic-bezier(0.3, 0.7, 0.4, 1)" });
-            anim.onfinish = () => {
-              c.remove();
-              landed++;
-              playCoinClink(landed);
-              goldDisplay.classList.remove("hud-pop");
-              void goldDisplay.offsetWidth;
-              goldDisplay.classList.add("hud-pop");
-              const cur = landed >= count ? state.gold : Math.round(startGold + (earned * landed) / count);
-              goldDisplay.textContent = `🪙 ${cur.toLocaleString()}`;
-            };
-          }, delay);
-          revealSubTimers.push(tId);
-        }
-      }
-
-      function spawnBookFly(fromX, fromY, emoji) {
-        if (!fxLayer) return;
-        const bBtn = document.getElementById("btnRecipes");
-        if (!bBtn) return;
-        const bRect = bBtn.getBoundingClientRect();
-        const tx = bRect.left + bRect.width / 2;
-        const ty = bRect.top + bRect.height / 2;
-        const el = document.createElement("span");
-        el.className = "fx-book-dish";
-        el.textContent = emoji;
-        el.style.left = fromX + "px";
-        el.style.top = fromY + "px";
-        fxLayer.appendChild(el);
-        const anim = el.animate([
-          { left: fromX + "px", top: fromY + "px", transform: "translate(-50%,-50%) scale(1.2)", opacity: 1 },
-          { left: ((fromX + tx) / 2) + "px", top: (Math.min(fromY, ty) - 55) + "px", transform: "translate(-50%,-50%) scale(1.35)", opacity: 1, offset: 0.48 },
-          { left: tx + "px", top: ty + "px", transform: "translate(-50%,-50%) scale(0.55)", opacity: 0.8 }
-        ], { duration: 540, easing: "cubic-bezier(0.25, 0.8, 0.35, 1)" });
-        anim.onfinish = () => {
-          el.remove();
-          bBtn.classList.remove("hud-pop");
-          void bBtn.offsetWidth;
-          bBtn.classList.add("hud-pop");
-        };
-      }
-
-      function clearRevealSubTimers() {
-        revealSubTimers.forEach(clearTimeout);
-        revealSubTimers = [];
-      }
-
-      function showDishReveal({ badge, badgeClass, emoji, name, ings, goldText, grand, stamp, comment, setInfo, earned, flyToBook }) {
-        clearTimeout(revealTimer);
-        clearRevealSubTimers();
-
-        revealBadge.textContent = badge;
-        revealBadge.className = "reveal-badge" + (badgeClass ? " " + badgeClass : "");
-        revealEmoji.innerHTML = emoji;
-        revealName.textContent = name;
-        revealIngs.innerHTML = (ings || []).map(id => `${ingIconHtml(id)} ${ING_MAP[id].name}`).join(" + ");
-        revealGold.textContent = goldText;
-
-        // Tasting note
-        if (comment) {
-          revealComment.textContent = `“${comment}”`;
-          revealComment.classList.add("show");
-        } else {
-          revealComment.textContent = "";
-          revealComment.classList.remove("show");
-        }
-
-        // Stamp reset
-        revealStamp.classList.remove("show");
-        if (stamp) revealStamp.textContent = stamp;
-
-        // Set progress bar
-        if (setInfo && setInfo.total > 0) {
-          revealSet.classList.add("show");
-          revealSetName.textContent = `🏅 ${setInfo.tier}`;
-          const beforePct = Math.round((setInfo.before / setInfo.total) * 100);
-          const afterPct = Math.round((setInfo.after / setInfo.total) * 100);
-          revealSetCount.textContent = setInfo.after > setInfo.before
-            ? `${setInfo.before} → ${setInfo.after}/${setInfo.total}`
-            : `${setInfo.after}/${setInfo.total}`;
-          revealSetFill.style.transition = "none";
-          revealSetFill.style.width = beforePct + "%";
-          void revealSetFill.offsetWidth;
-          revealSetFill.style.transition = "";
-          revealSubTimers.push(setTimeout(() => {
-            revealSetFill.style.width = afterPct + "%";
-          }, grand ? 480 : 120));
-        } else {
-          revealSet.classList.remove("show");
-        }
-
-        dishReveal.classList.remove("is-grand", "cloche-shake", "cloche-open");
-        dishReveal.classList.add("show");
-
-        const cx = window.innerWidth / 2;
-        const cy = window.innerHeight / 2;
-
-        if (grand) {
-          dishReveal.classList.add("is-grand", "cloche-shake");
-          playClocheOpenSfx();
-          // 0.36초 뜸 들이고 뚜껑 팡! 열기 + 컨페티 + 도장 쾅!
-          revealSubTimers.push(setTimeout(() => {
-            dishReveal.classList.remove("cloche-shake");
-            dishReveal.classList.add("cloche-open");
-            spawnConfettiBurst(cx, cy - 18, 24);
-            addTrauma(0.28);
-            if (navigator.vibrate) { try { navigator.vibrate([16, 24, 20]); } catch {} }
-          }, 360));
-          if (stamp) {
-            revealSubTimers.push(setTimeout(() => {
-              revealStamp.classList.add("show");
-              playStampSfx();
-            }, 560));
-          }
-          if (earned > 0) {
-            revealSubTimers.push(setTimeout(() => spawnRewardCoins(cx, cy + 40, earned), 620));
-          }
-          if (flyToBook) {
-            revealSubTimers.push(setTimeout(() => spawnBookFly(cx, cy - 20, emoji), 860));
-          }
-          revealTimer = setTimeout(() => dishReveal.classList.remove("show", "is-grand", "cloche-shake", "cloche-open"), 3300);
-        } else {
-          if (earned > 0) {
-            revealSubTimers.push(setTimeout(() => spawnRewardCoins(cx, cy + 36, earned), 160));
-          }
-          revealTimer = setTimeout(() => dishReveal.classList.remove("show"), 2100);
-        }
-      }
-
-      dishReveal.addEventListener("pointerdown", () => {
-        dishReveal.classList.remove("show", "is-grand", "cloche-shake", "cloche-open");
-        clearTimeout(revealTimer);
-        clearRevealSubTimers();
-        updateHud();
-      });
-
-      function buyWater() {
-        if (state.gold < WATER_PACK.price) {
-          showToast(`💧 물 ${WATER_PACK.qty}개는 🪙${WATER_PACK.price}원이에요. 골드가 부족해요!`);
-          return false;
-        }
-        state.gold -= WATER_PACK.price;
-        state.water = (state.water || 0) + WATER_PACK.qty;
-        playPlopSfx();
-        showToast(`🛒 💧 물 +${WATER_PACK.qty} (-${WATER_PACK.price}원)`);
-        updateHud();
-        updateIngredientCounts();
-        saveState();
-        return true;
-      }
-
-      function buyProcessed(id) {
-        const pack = MART_PACKS[id];
-        const ing = ING_MAP[id];
-        if (!pack) return false;
-        if (state.gold < pack.price) {
-          showToast(`🛒 ${ing.name} ${pack.qty}개: 🪙${(pack.price - state.gold).toLocaleString()}원 더 필요해요!`);
-          return false;
-        }
-        state.gold -= pack.price;
-        state.inv[id] = (state.inv[id] || 0) + pack.qty;
-        playPlopSfx();
-        showToast(`🛒 ${ing.emoji} ${ing.name} +${pack.qty} (-${pack.price}원)`);
-        updateHud();
-        updateIngredientCounts();
-        saveState();
-        return true;
-      }
-
       // 가공품(식용유·간장·밥…)은 해금하면 무한. 물은 더 이상 쓰지 않아요.
       const INFINITE_STOCK = 99;
       function refillUnlimited() {
@@ -7058,14 +6707,10 @@
         goldDisplay.textContent = `🪙 ${state.gold.toLocaleString()}`;
         const safeLeft = Math.max(0, (state.safeFeverUntil - Date.now()) / 1000);
         if (safeLeft > 0) {
-          feverFill.style.width = `${(safeLeft / 12) * 100}%`;
-          feverText.textContent = `🌿 ${safeLeft.toFixed(1)}s`;
-          feverBtn.classList.remove("ready");
+          
         } else {
-          const pct = Math.floor(state.fever);
-          feverFill.style.width = `${pct}%`;
-          feverText.textContent = pct >= 100 ? "🔥 GO!" : `🔥 ${pct}%`;
-          feverBtn.classList.toggle("ready", pct >= 100);
+          
+          
         }
 
         orderText.textContent = missionLabel();
@@ -7090,10 +6735,9 @@
         btnCook.disabled = !song.active && state.pot.length < 2;
         computeSmell();
         btnCook.firstElementChild.textContent = song.active ? (song.paused ? "▶️" : "⏸️") : "🎵";
-        if (stir.active) potSlotText.textContent = `${Math.min(stir.progress, stir.need).toFixed(1)}/${stir.need}`;
+        
 
-        const curBoard = ING_MAP[state.boardIng];
-        boardSwitchIcon.textContent = curBoard.emoji;
+        
         {
           const st = prepStyle(state.boardIng);
           state.seenPrep = state.seenPrep || {};
@@ -7343,14 +6987,24 @@
               const row = document.createElement("div");
               row.className = "set-row" + (done ? " done" : "");
               const pct = Math.round((p.found / p.total) * 100);
+              const isSelectedSet = state.queueSet === p.tier;
+              row.style.cursor = "pointer";
               row.innerHTML = `
                 <span class="set-medal">${done ? "🏅" : p.list[0].emoji}</span>
                 <span class="set-mid">
                   <span class="set-name">${p.tier} <span style="opacity:.7;">${p.found}/${p.total}</span></span>
                   <span class="lv-bar"><span class="lv-bar-fill" style="display:block;width:${pct}%"></span></span>
                 </span>
-                <span class="set-reward">${done ? "완성!" : `🪙+${p.reward.toLocaleString()}<br>판매 +${Math.round(SET_SELL_BONUS * 100)}%`}</span>
+                <span class="set-reward">${isSelectedSet ? "📌 스크롤 고정중<br>" : ""}${done ? "완성!" : `🪙+${p.reward.toLocaleString()}<br>판매 +${Math.round(SET_SELL_BONUS * 100)}%`}</span>
               `;
+              row.addEventListener("click", () => {
+                state.queueSet = (state.queueSet === p.tier) ? null : p.tier;
+                playPlopSfx();
+                saveState();
+                renderQueue(true);
+                renderRecipeModal();
+                showToast(state.queueSet ? `📌 상단 요리 스크롤: 「${state.queueSet}」 세트만 표시` : "📜 상단 요리 스크롤: 전체 세트 표시");
+              });
               grid.appendChild(row);
             });
           return;
@@ -7618,130 +7272,6 @@
         });
       }
 
-      /* ---------- 재료 구하기 (도마 / 밭 / 마트 / 도매) ---------- */
-      let sourceIngId = "pork";
-
-      function openSourceModal(id) {
-        sourceIngId = id;
-        openModal("modalSource");
-      }
-
-      function buyRaw(id, where) {
-        const ing = ING_MAP[id];
-        const isWhole = where === "whole";
-        const qty = isWhole ? WHOLE_RAW_QTY : MART_RAW_QTY;
-        const price = isWhole ? wholeRawPrice(id) : martRawPrice(id);
-        if (state.gold < price) {
-          showToast(`🪙 ${(price - state.gold).toLocaleString()}원 더 필요해요!`);
-          return false;
-        }
-        state.gold -= price;
-        state.raw[id] = (state.raw[id] || 0) + qty;
-        playPrepCompleteSfx(false);
-        if (navigator.vibrate) { try { navigator.vibrate(10); } catch {} }
-        showToast(`${isWhole ? "📦 도매" : "🛒 마트"} ${ing.emoji} ${ing.name} 🧺 +${qty} (-${price.toLocaleString()}원)`);
-        updateHud();
-        saveState();
-        return true;
-      }
-
-      function renderSourceModal() {
-        const id = sourceIngId;
-        const ing = ING_MAP[id];
-        const raw = state.raw[id] || 0;
-        const prepped = state.inv[id] || 0;
-        const onBoard = state.boardIng === id;
-
-        document.getElementById("sourceTitle").innerHTML =
-          `${ing.emoji} ${ing.name} <span style="font-size:13px;color:#7c4707;">🪙 ${state.gold.toLocaleString()}</span>`;
-        document.getElementById("sourceInfo").innerHTML =
-          `<div class="flow-box raw${raw <= 0 ? " zero" : ""}">
-             <span class="flow-emoji">${ing.emoji}</span>
-             <span class="flow-num">${raw}</span>
-           </div>
-           <div class="flow-box cut">
-             <span class="sliced" aria-hidden="true"><span>${ing.emoji}</span><span>${ing.emoji}</span><span>${ing.emoji}</span></span>
-             <span class="flow-num">${prepped}</span>
-           </div>`;
-
-        const grid = document.getElementById("sourceGrid");
-        grid.innerHTML = "";
-
-        const addCard = (cls, icon, title, sub, onClick) => {
-          const b = document.createElement("button");
-          b.type = "button";
-          b.className = "src-card " + cls;
-          b.innerHTML = `<span class="src-icon">${icon}</span><span class="src-title">${title}</span><span class="src-sub">${sub}</span>`;
-          b.addEventListener("click", onClick);
-          grid.appendChild(b);
-        };
-
-        // 1) Put on board
-        addCard("board", "🔪", onBoard ? "지금 도마 위" : "도마에 올리기",
-          raw > 0 ? `🧺${raw} 썰러 가기` : "🧺 0",
-          () => {
-            if (state.boardIng !== id) {
-              state.boardIng = id;
-              chopStep = 0;
-              boardDropAnim = 1;
-            }
-            playPlopSfx();
-            closeAllModals();
-            updateHud();
-            updateIngredientCounts();
-            saveState();
-          });
-
-        // 2) Field / Sea (free, tap-to-pull)
-        if (FIELD_IDS.has(id)) {
-          addCard("field", "🌱", "밭에서 뽑기", "무료", () => {
-            fieldMode = "field";
-            playPlopSfx();
-            openModal("modalField");
-          });
-        } else if (SEA_IDS.has(id)) {
-          const bonus = (state.town || 0) === 1 ? ` · 🐟 ×${SEA_TOWN_BONUS}` : "";
-          addCard("sea", "🌊", "바다에서 잡기", `무료${bonus}`, () => {
-            fieldMode = "sea";
-            playStirSfx(0.2);
-            openModal("modalField");
-          });
-        } else {
-          addCard("field off", "🌱", "밭·바다에서 안 나요", "", () => {
-            showToast(`${ing.emoji} ${ing.name}은(는) 마트나 도매로 구해 보세요.`);
-          });
-        }
-
-        // 3) Mart (instant, small pack, pricey)
-        const mp = martRawPrice(id);
-        addCard("mart" + (state.gold < mp ? " off" : ""), "🛒", "마트",
-          `+${MART_RAW_QTY}개 · 🪙${mp.toLocaleString()}`,
-          () => { if (buyRaw(id, "mart")) renderSourceModal(); });
-
-        // 4) Wholesale (bulk, cheap per unit, needs a one-time pass)
-        if (state.wholesale) {
-          const wp = wholeRawPrice(id);
-          addCard("whole" + (state.gold < wp ? " off" : ""), "📦", "도매",
-            `+${WHOLE_RAW_QTY}개 · 🪙${wp.toLocaleString()}`,
-            () => { if (buyRaw(id, "whole")) renderSourceModal(); });
-        } else {
-          addCard("whole" + (state.gold < WHOLESALE_PASS_COST ? " off" : ""), "🎫", "도매 회원권",
-            `🪙${WHOLESALE_PASS_COST.toLocaleString()} · 10개씩 싸게`,
-            () => {
-              if (state.gold < WHOLESALE_PASS_COST) {
-                showToast(`🎫 도매 회원권: 🪙 ${(WHOLESALE_PASS_COST - state.gold).toLocaleString()}원 더 필요해요!`);
-                return;
-              }
-              state.gold -= WHOLESALE_PASS_COST;
-              state.wholesale = true;
-              playCookFanfare(true, false);
-              showToast("🎫 도매 회원권 발급! 이제 10개 묶음을 싸게 떼올 수 있어요.");
-              updateHud();
-              saveState();
-              renderSourceModal();
-            });
-        }
-      }
 
       /* ---------- 밭 (탭해서 뽑기) ---------- */
       const FIELD_PLOTS = 6;
@@ -8631,7 +8161,7 @@
           boardDropAnim = 1;
           updateHud();
           updateIngredientCounts();
-          if ((state.raw[id] || 0) <= 0) openSourceModal(id);
+          
           showToast(`🔪 ${ing.emoji} ${ing.name} 손질해 와요! 다 되면 🏪 가게로`);
         }
         saveState();
@@ -9122,7 +8652,8 @@
       }
       function recipeQueue() {
         const idx = new Map(RECIPES.map((r, i) => [r.id, i]));
-        return RECIPES.filter(r => recipeOpen(r) && !state.discovered[r.id])
+        const activeSet = state.queueSet || null;
+        return RECIPES.filter(r => recipeOpen(r) && !state.discovered[r.id] && (!activeSet || setOf(r.tier) === activeSet))
           .map(r => {
             const ok = canMakeNow(r);
             const lockedN = r.ings.filter(id => !state.unlockedIngs.includes(id) && !(ING_MAP[id].sauce && isIngVisible(id))).length;
@@ -9143,7 +8674,7 @@
       }
       function renderQueue(force) {
         if (!orderRail) return;
-        const sig = `${Object.keys(state.discovered).length}|${state.unlockedIngs.length}|${getPotMaxSlots()}|${state.townsOpen.length}`;
+        const sig = `${Object.keys(state.discovered).length}|${state.unlockedIngs.length}|${getPotMaxSlots()}|${state.townsOpen.length}|${state.queueSet || ""}`;
         if (!force && sig === queueSig) return;
         // Cards solved since the last render pop out first, then the line pulls forward
         const solved = queueShown.filter(id => state.discovered[id]);
@@ -9169,8 +8700,23 @@
         orderRail.innerHTML = "";
         const chip = document.createElement("div");
         chip.className = "q-count";
-        chip.innerHTML = `<span>📜</span><b>${q.length}</b><span>남음</span>`;
+        chip.innerHTML = `<span>📜</span><b>${q.length}</b><span>${state.queueSet ? "세트남음" : "남음"}</span>`;
         orderRail.appendChild(chip);
+        if (state.queueSet) {
+          const setBtn = document.createElement("button");
+          setBtn.type = "button";
+          setBtn.className = "q-set-btn filtered";
+          setBtn.title = `「${state.queueSet}」 필터 해제`;
+          setBtn.innerHTML = `<span>🏅</span><span class="q-set-name">${state.queueSet}</span><span>✕전체</span>`;
+          setBtn.addEventListener("click", () => {
+            state.queueSet = null;
+            playPlopSfx();
+            saveState();
+            renderQueue(true);
+            showToast("📜 상단 요리 스크롤: 전체 세트로 돌아왔어요");
+          });
+          orderRail.appendChild(setBtn);
+        }
         queueShown = [];
         q.slice(0, SHOW).forEach(({ r, ok }, i) => {
           const b = document.createElement("button");
