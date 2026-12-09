@@ -1209,6 +1209,12 @@
       flex-shrink: 0;
       filter: drop-shadow(0 2px 2px rgba(53, 39, 32, 0.28));
     }
+    .dish-spr.s2 {
+      background-image: url("dishes_sheet_2.png");
+    }
+    .dish-spr.s3 {
+      background-image: url("dishes_sheet_3.png");
+    }
     .q-plate .dish-spr { width: 32px; height: 32px; }
     .q-card.front .q-plate .dish-spr { width: 38px; height: 38px; }
     .q-plate .q-sil.dish-spr { filter: brightness(0); opacity: 0.72; }
@@ -2795,44 +2801,6 @@
       </div>
     </div>
 
-        </div>
-        <div class="modal-body">
-          <div id="sourceInfo"></div>
-          <div class="src-grid" id="sourceGrid"></div>
-        </div>
-      </div>
-    </div>
-
-        <div class="modal-body">
-          <div id="fieldHint">🌱 탭해서 당기기! 3번 당기면 쏙 뽑혀요</div>
-          <div class="field-grid" id="fieldGrid"></div>
-        </div>
-      </div>
-    </div>
-
-        <div class="modal-body">
-          <div class="fever-choices">
-            <button class="fever-card safe" id="choiceSafeFever">
-              <div class="fever-big-icon">🌿</div>
-              <h3>안정 손질</h3>
-              <div class="fever-pills">
-                <span class="fever-stat-pill">⏱️ 12s</span>
-                <span class="fever-stat-pill">✋ ×2</span>
-                <span class="fever-stat-pill">⚡ 100%</span>
-              </div>
-            </button>
-            <button class="fever-card gamble" id="choiceGambleFever">
-              <div class="fever-big-icon">🔥</div>
-              <h3>강불 도박</h3>
-              <div class="fever-pills">
-                <span class="fever-stat-pill">65% 🪙+🎁</span>
-                <span class="fever-stat-pill">35% 🪨×2~3</span>
-              </div>
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
   </div>
 
   <script>
@@ -2950,35 +2918,87 @@
         return ING_SVG[id] || (ING_MAP[id] ? ING_MAP[id].emoji : "❔");
       }
 
-      // 4x4 대표 요리 일러스트 시트 (dishes_sheet.png) 인덱스 매핑
+      // 4x4 대표 요리 일러스트 시트 1~3 (dishes_sheet.png, dishes_sheet_2.png, dishes_sheet_3.png)
       const DISH_SLOT_LABELS = [
         "철판고기볶음", "뚝배기찌개전골", "국수라면전골", "전·부침개",
         "떡볶이분식",   "꼬치·구이",     "만두·튀김",   "스테이크·철판",
         "해물팬·감바스","연어·덮밥",     "카레·볶음밥", "파스타·면볶음",
         "피자·퀘사디아","콘치즈·그라탕", "샐러드·두부볼","디저트·케이크"
       ];
+      const DISH2_SLOT_LABELS = [
+        "곱창볶음",     "매운 닭발",     "콘치즈",       "불닭·주먹밥",
+        "골뱅이소면",   "홍합탕",        "두부김치",     "참치·마른안주",
+        "치즈철판",     "마늘고기볶음",  "닭꼬치·꼬치",  "뚝배기 탕·찌개",
+        "김치전",       "어묵탕",        "오징어 숙회",  "계란말이"
+      ];
+      const DISH3_SLOT_LABELS = [
+        "까르보나라·파스타", "마르게리타 피자", "라자냐·그라탕",   "감바스 알 아히요",
+        "돈코츠 라멘",       "연어 사케동",     "일본식 카레라이스","야키교자",
+        "비프 타코",         "치즈 퀘사디아",   "팟타이",          "똠얌꿍",
+        "베트남 쌀국수",     "사천 마파두부",   "해물 파에야",     "버터 스테이크"
+      ];
 
-      function dishArtIndex(recipe) {
-        if (!recipe) return 0;
-        if (recipe.craftItem) return 14;
+      function dishArtSpec(recipe) {
+        if (!recipe) return { sheet: 1, idx: 0 };
+        if (recipe.craftItem) return { sheet: 1, idx: 14 };
         const t = recipe.tier || "";
         const n = recipe.name || "";
         const ings = recipe.ings || [];
-        if (t.includes("디저트") || /케이크|아이스크림|빙수|푸딩|라떼|몽블랑|팬케이크|크레페|모찌|파르페|츄러스|퐁듀|선데|과일컵|초코/.test(n)) return 15;
-        if (/콘치즈|그라탕|리조또/.test(n)) return 13;
-        if (/피자|퀘사디아|타코|나초|파히타|브루스케타|토스트|샌드위치|바게트/.test(n)) return 12;
-        if (/파스타|야끼소바|까르보나라|라자냐|팟타이|볶음면|비빔면|소면|칼국수|우동|라면|짬뽕|쌀국수|국수/.test(n) || t === "이탈리아") return 11;
-        if (/카레|볶음밥|덮밥|비빔밥|규동|사케동|하이라이스|약밥|김밥|주먹밥|죽|오므라이스/.test(n) || ings.includes("rice")) return 10;
-        if (/사시미|연어|꽃게|랍스터|복어|해물탕|부야베스|파에야|감바스|조개|홍합|새우|오징어|낙지|골뱅이/.test(n) || t === "해물 포차") return 9;
-        if (/스테이크|로스트|수육|족발|보쌈/.test(n)) return 7;
-        if (/만두|튀김|교자|강정|맛탕|너겟/.test(n)) return 6;
-        if (/꼬치|구이|닭갈비|양꼬치|불닭|제육|불고기|두루치기|볶음/.test(n)) return 5;
-        if (/떡볶이|순대|어묵|라볶이|떡꼬치/.test(n) || t === "분식 야식") return 4;
-        if (/전|부침|오코노미야끼|전병/.test(n)) return 3;
-        if (/찌개|전골|국|탕|스튜|수프|마라/.test(n)) return 1;
-        if (/샐러드|두부|나물|무침/.test(n)) return 14;
-        return 0;
+
+        // === 시트 3: 세계 요리 16종 전용 매핑 ===
+        if (/까르보나라|파스타|봉골레|볼로네제|알리오|크림우동/.test(n)) return { sheet: 3, idx: 0 };
+        if (/피자|마르게리타|딥디쉬/.test(n)) return { sheet: 3, idx: 1 };
+        if (/라자냐|그라탕/.test(n) && !/콘그라탕|콘치즈/.test(n)) return { sheet: 3, idx: 2 };
+        if (/감바스/.test(n)) return { sheet: 3, idx: 3 };
+        if (/라멘|돈코츠/.test(n)) return { sheet: 3, idx: 4 };
+        if (/사케동|연어덮밥|연어 사시미|사시미/.test(n)) return { sheet: 3, idx: 5 };
+        if (/카레|커리|하이라이스/.test(n)) return { sheet: 3, idx: 6 };
+        if (/교자|야키교자/.test(n)) return { sheet: 3, idx: 7 };
+        if (/타코|파히타|기로스/.test(n)) return { sheet: 3, idx: 8 };
+        if (/퀘사디아|나초|과카몰리/.test(n)) return { sheet: 3, idx: 9 };
+        if (/팟타이|야끼소바/.test(n)) return { sheet: 3, idx: 10 };
+        if (/똠얌꿍|똠카|부야베스/.test(n)) return { sheet: 3, idx: 11 };
+        if (/쌀국수/.test(n) && !/짬뽕/.test(n)) return { sheet: 3, idx: 12 };
+        if (/마파두부|어향가지|팔보채|고추잡채|꿔바로우|쿵파오/.test(n)) return { sheet: 3, idx: 13 };
+        if (/파에야|칠리크랩|테르미도르/.test(n)) return { sheet: 3, idx: 14 };
+        if (/스테이크|로스트|양갈비/.test(n) && !/두부스테이크/.test(n)) return { sheet: 3, idx: 15 };
+
+        // === 시트 2: 포차·야식 16종 전용 매핑 ===
+        if (/곱창|곱도리/.test(n) || ings.includes("gopchang")) return { sheet: 2, idx: 0 };
+        if (/닭발/.test(n) || ings.includes("dakbal")) return { sheet: 2, idx: 1 };
+        if (/콘치즈|옥수수|콘버터|마요콘|콘그라탕/.test(n)) return { sheet: 2, idx: 2 };
+        if (/주먹밥|오돌뼈/.test(n)) return { sheet: 2, idx: 3 };
+        if (/골뱅이/.test(n) || ings.includes("golbaengi")) return { sheet: 2, idx: 4 };
+        if (/홍합|바지락/.test(n) || (ings.includes("clam") && /탕|찜|국|찌개/.test(n))) return { sheet: 2, idx: 5 };
+        if (/두부김치/.test(n) || (ings.includes("tofu") && ings.includes("kimchi"))) return { sheet: 2, idx: 6 };
+        if (/참치|먹태|노가리|생선/.test(n) && !/덮밥|파스타|김치찌개|김치전/.test(n)) return { sheet: 2, idx: 7 };
+        if (/치즈/.test(n) && /철판|폭탄|폭포|눈꽃|불닭|제육|순대|소시지|어묵|스팸|닭/.test(n) && !/김치전|피자/.test(n)) return { sheet: 2, idx: 8 };
+        if (/마늘/.test(n) && /닭|고기|돼지|차돌|앞다리|수육|구이|볶음|똥집/.test(n) && !/감바스|파스타|면|새우|홍합|오징어/.test(n)) return { sheet: 2, idx: 9 };
+        if (/꼬치|사테|소떡소떡/.test(n)) return { sheet: 2, idx: 10 };
+        if (/김치전/.test(n) || (ings.includes("kimchi") && /전/.test(n))) return { sheet: 2, idx: 12 };
+        if (/어묵탕|어묵꼬치/.test(n) || (ings.includes("fishcake") && /탕|국/.test(n))) return { sheet: 2, idx: 13 };
+        if (/오징어|낙지|문어/.test(n) && !/전골|짬뽕|파스타|면|파에야|오코노미|튀김|전|강정/.test(n)) return { sheet: 2, idx: 14 };
+        if (/계란말이|계란부침|계란전|달걀전|달걀볶음|계란후라이|계란찜/.test(n)) return { sheet: 2, idx: 15 };
+        if (/된장찌개|김치찌개|순두부|짜글이|부대찌개|감자탕|연포탕|복어탕|번데기/.test(n)) return { sheet: 2, idx: 11 };
+
+        // === 시트 1: 기본·분식·디저트 16종 ===
+        if (t.includes("디저트") || /케이크|아이스크림|빙수|푸딩|라떼|몽블랑|팬케이크|크레페|모찌|파르페|츄러스|퐁듀|선데|과일컵|초코|찹쌀떡|크럼블/.test(n)) return { sheet: 1, idx: 15 };
+        if (/리조또/.test(n)) return { sheet: 1, idx: 13 };
+        if (/브루스케타|토스트|샌드위치|바게트|랩/.test(n)) return { sheet: 1, idx: 12 };
+        if (/볶음면|비빔면|소면|칼국수|우동|라면|짬뽕|국수|냉메밀|마라탕|마라샹궈/.test(n) || t === "이탈리아") return { sheet: 1, idx: 11 };
+        if (/볶음밥|덮밥|비빔밥|규동|약밥|김밥|죽|오므라이스|라씨/.test(n) || ings.includes("rice")) return { sheet: 1, idx: 10 };
+        if (/연어|꽃게|랍스터|복어|해물탕|조개|새우|게장/.test(n) || t === "해물 포차") return { sheet: 1, idx: 9 };
+        if (/수육|족발|보쌈|플래터|코스|가마솥/.test(n)) return { sheet: 1, idx: 7 };
+        if (/만두|튀김|강정|맛탕|너겟|양파링|새우볼/.test(n)) return { sheet: 1, idx: 6 };
+        if (/불닭|제육|불고기|두루치기|닭갈비|구이|볶음|주물럭|조림|샥슈카|오야코동|찜닭|오리/.test(n)) return { sheet: 1, idx: 5 };
+        if (/떡볶이|순대|어묵|라볶이/.test(n) || t === "분식 야식") return { sheet: 1, idx: 4 };
+        if (/전|부침|오코노미야끼|전병|지짐이/.test(n)) return { sheet: 1, idx: 3 };
+        if (/찌개|전골|국|탕|스튜|수프|나베/.test(n)) return { sheet: 1, idx: 1 };
+        if (/샐러드|두부|나물|무침|기름장|쌈/.test(n)) return { sheet: 1, idx: 14 };
+        return { sheet: 1, idx: 0 };
       }
+
+      function dishArtIndex(recipe) { return dishArtSpec(recipe).idx; }
 
       const dishSheetImg = new Image();
       let dishSheetReady = false;
@@ -3035,22 +3055,40 @@
       };
       dishSheetImg.src = "dishes_sheet.png";
 
+      const dishSheet2Img = new Image();
+      let dishSheet2Ready = false;
+      dishSheet2Img.onload = () => { dishSheet2Ready = true; };
+      dishSheet2Img.src = "dishes_sheet_2.png";
+
+      const dishSheet3Img = new Image();
+      let dishSheet3Ready = false;
+      dishSheet3Img.onload = () => { dishSheet3Ready = true; };
+      dishSheet3Img.src = "dishes_sheet_3.png";
+
       function dishIconHtml(recipe, extraClass = "") {
-        const idx = dishArtIndex(recipe);
+        const spec = dishArtSpec(recipe);
+        const idx = spec.idx;
         const col = idx % 4;
         const row = (idx / 4) | 0;
         const px = col === 0 ? "0%" : col === 1 ? "33.3333%" : col === 2 ? "66.6667%" : "100%";
         const py = row === 0 ? "0%" : row === 1 ? "33.3333%" : row === 2 ? "66.6667%" : "100%";
-        const label = DISH_SLOT_LABELS[idx] || (recipe ? recipe.name : "요리");
-        return `<span class="dish-spr${extraClass ? " " + extraClass : ""}" style="background-position:${px} ${py};" role="img" aria-label="${label}"></span>`;
+        const labels = spec.sheet === 3 ? DISH3_SLOT_LABELS : (spec.sheet === 2 ? DISH2_SLOT_LABELS : DISH_SLOT_LABELS);
+        const label = labels[idx] || (recipe ? recipe.name : "요리");
+        const sClass = spec.sheet === 3 ? " s3" : (spec.sheet === 2 ? " s2" : "");
+        return `<span class="dish-spr${sClass}${extraClass ? " " + extraClass : ""}" style="background-position:${px} ${py};" role="img" aria-label="${label}"></span>`;
       }
 
       function drawDishSprite(c, recipe, cx, cy, size, silhouette = false) {
-        const src = dishSheetCleanReady ? dishSheetClean : (dishSheetReady ? dishSheetImg : null);
+        const spec = dishArtSpec(recipe);
+        const src = spec.sheet === 3
+          ? (dishSheet3Ready ? dishSheet3Img : null)
+          : (spec.sheet === 2
+            ? (dishSheet2Ready ? dishSheet2Img : null)
+            : (dishSheetCleanReady ? dishSheetClean : (dishSheetReady ? dishSheetImg : null)));
         if (!src) return false;
         const sw = src.width / 4;
         const sh = src.height / 4;
-        const idx = dishArtIndex(recipe);
+        const idx = spec.idx;
         const col = idx % 4;
         const row = (idx / 4) | 0;
         c.save();
@@ -6452,8 +6490,8 @@
           });
           if (bestT) {
             potSmell = bestT.left === 0
-              ? { text: `🎫 주문 요리 완성 냄새! ${bestT.r.emoji}`, color: "#b8f5a8" }
-              : { text: `🎫 ${bestT.r.emoji} 주문까지 재료 ${bestT.left}개 더`, color: "#ffe694" };
+              ? { text: `🎫 주문 요리 완성 냄새! ${dishIconHtml(bestT.r)}`, color: "#b8f5a8" }
+              : { text: `🎫 ${dishIconHtml(bestT.r)} 주문까지 재료 ${bestT.left}개 더`, color: "#ffe694" };
             return;
           }
         }
@@ -6926,7 +6964,7 @@
               updateHud();
               updateIngredientCounts();
               saveState();
-              showToast(`${r.emoji} → 🍲`);
+              showToast(`${dishIconHtml(r)} → 🍲`);
             });
           }
         } else {
@@ -8024,7 +8062,7 @@
           const avail = INGREDIENTS.filter(i => isIngVisible(i.id) &&
             (pickTab === "have" ? (state.inv[i.id] || 0) > 0 : ingCat(i.id) === pickTab));
           shopPanel.innerHTML = `
-            <div class="panel-title">🍳 ${r.emoji} ${r.name} — 재료 ${r.ings.length}개를 골라 담아요</div>
+            <div class="panel-title">🍳 ${dishIconHtml(r)} ${r.name} — 재료 ${r.ings.length}개를 골라 담아요</div>
             ${known ? `<div class="panel-ings">${recipePillsHtml(r, true)}</div>` : ""}
             <div class="pick-tray" id="pickTray"></div>
             <div class="store-tabs" id="pickTabs"></div>
@@ -8090,7 +8128,7 @@
 
         const missing = known ? missingPrepped(r) : [];
         shopPanel.innerHTML = `
-          <div class="panel-title">🗨️ ${c.name}: “${r.emoji} ${r.name} 주세요!” ${known ? `<span class="rd-meta-pill">★ 만들어 본 요리</span>` : state.hints[r.id] ? `<span class="rd-meta-pill">💡 단골 힌트</span>` : `<span class="rd-meta-pill">❓ 처음 보는 요리</span>`} ${regBadge(c.name)}</div>
+          <div class="panel-title">🗨️ ${c.name}: “${dishIconHtml(r)} ${r.name} 주세요!” ${known ? `<span class="rd-meta-pill">★ 만들어 본 요리</span>` : state.hints[r.id] ? `<span class="rd-meta-pill">💡 단골 힌트</span>` : `<span class="rd-meta-pill">❓ 처음 보는 요리</span>`} ${regBadge(c.name)}</div>
           <div class="panel-ings">${recipePillsHtml(r, known || !!state.hints[r.id])}</div>
           <div class="panel-actions" id="panelActions"></div>
         `;
@@ -8264,8 +8302,8 @@
             coins: 0
           });
           showToast(bonusFind
-            ? `😡 화내고 갔어요… 그래도 ${bonusFind.emoji} ${bonusFind.name} 발견! (📝 기록)`
-            : `😡 ${r.emoji} ${r.name}… 📝 놓친 주문 노트에 적어 뒀어요`);
+            ? `😡 화내고 갔어요… 그래도 ${dishIconHtml(bonusFind)} ${bonusFind.name} 발견! (📝 기록)`
+            : `😡 ${dishIconHtml(r)} ${r.name}… 📝 놓친 주문 노트에 적어 뒀어요`);
         }
         if (made) checkSets();
         updateHud();
@@ -8385,9 +8423,9 @@
           row.className = "missed-row" + (found ? " found" : "");
           const tried = (m.last || []).map(id => ING_MAP[id] ? ING_MAP[id].emoji : "").join("");
           row.innerHTML = `
-            <span class="m-emoji">${found ? r.emoji : "😡"}</span>
+            <span class="m-emoji">${found ? dishIconHtml(r) : "😡"}</span>
             <span class="m-mid">
-              <span class="m-name">${r.emoji} ${r.name}</span><br>
+              <span class="m-name">${dishIconHtml(r)} ${r.name}</span><br>
               <span class="m-sub">${r.tier} · 재료 ${r.ings.length}개 · 최고 ${m.best}/${r.ings.length} 맞음 · 마지막 시도 ${tried}</span>
             </span>
             <span class="m-cnt">${found ? "✅ 찾음" : `×${m.count}`}</span>
@@ -8547,7 +8585,7 @@
             emoji: g.emoji,
             name: g.name,
             ings: [],
-            goldText: `${who.name}: “써 보세요! ${r.emoji} ${r.name} 부탁해요”`
+            goldText: `${who.name}: “써 보세요! ${dishIconHtml(r)} ${r.name} 부탁해요”`
           });
           renderIngredientStrip();
           updateHud();
@@ -8800,7 +8838,7 @@
           tk.innerHTML = `
             <span class="t-face">${personSvg(c.name, "normal")}</span>
             <span class="t-body">
-              <span class="t-dish">${r.emoji} ${known ? r.name : r.name}</span>
+              <span class="t-dish">${dishIconHtml(r)} ${r.name}</span>
               <span class="t-st">${st.text}</span>
             </span>`;
           tk.addEventListener("click", () => { playPlopSfx(); openTicket(i); });
@@ -8832,7 +8870,7 @@
         body.innerHTML = `
           <div class="reg-card-person">${personSvg(c.name, "normal")}</div>
           <div class="reveal-name">${c.name}</div>
-          <div class="reg-card-story">“${c.line.replace("{d}", `${r.emoji} ${r.name}`)}”</div>
+          <div class="reg-card-story">“${c.line.replace("{d}", `${dishIconHtml(r)} ${r.name}`)}”</div>
           <div style="margin-bottom:6px;">${regBadge(c.name)} ${known ? `<span class="rd-meta-pill">★ 만들어 본 요리</span>` : hinted ? `<span class="rd-meta-pill">💡 단골 힌트</span>` : `<span class="rd-meta-pill">❓ 처음 보는 요리 — 냄새 힌트로 찾아요</span>`}</div>
           ${!known && !hinted && c.clue ? `<div class="reg-card-story" style="margin:0 0 6px;">🗨️ “${ING_MAP[c.clue].name} 들어간 거예요!”</div>` : ""}
           <div class="panel-ings" style="justify-content:center;">${recipePillsHtml(r, known || hinted, c.clue)}</div>
@@ -8876,7 +8914,7 @@
         n.tickets.splice(i, 1);
         n.sent++;
         closeAllModals();
-        showToast(`🙇 ${c.name}님을 보냈어요 — 📝 수첩에 ${r.emoji} ${r.name} 기록`);
+        showToast(`🙇 ${c.name}님을 보냈어요 — 📝 수첩에 ${dishIconHtml(r)} ${r.name} 기록`);
         afterTicketChange();
       }
 
@@ -8944,7 +8982,7 @@
             if (!sug.length) return "";
             return `<div class="night-rows" style="text-align:left;"><b>☀️ 낮에 해 볼 요리</b><br>${sug.map(r => {
               const cl = r.ings[0];
-              return `${r.emoji} ${r.name} <span style="opacity:.75">— ${ING_MAP[cl].emoji}${"+❔".repeat(r.ings.length - 1)}</span>`;
+              return `${dishIconHtml(r)} ${r.name} <span style="opacity:.75">— ${ING_MAP[cl].emoji}${"+❔".repeat(r.ings.length - 1)}</span>`;
             }).join("<br>")}</div>`;
           })()}
           ${(() => {
@@ -9054,7 +9092,7 @@
             showToast(`🏆 이번 주 ${ing.emoji} ${ing.name} 요리 대회 우승! +${reward.toLocaleString()}원 · 트로피 ${state.trophies}개`);
           }, 1500);
         } else {
-          setTimeout(() => showToast(`🏆 ${ing.emoji} 대회 요리 ${c.progress}/${CONTEST_TARGET} — ${r.emoji} ${r.name}`), 1200);
+          setTimeout(() => showToast(`🏆 ${ing.emoji} 대회 요리 ${c.progress}/${CONTEST_TARGET} — ${dishIconHtml(r)} ${r.name}`), 1200);
         }
         saveState();
       }
@@ -9096,7 +9134,7 @@
           </div>
           <div class="rec-card">
             <div class="t">🍳 가장 많이 만든 요리</div>
-            <div class="d">${top.length ? top.map((x, i) => `${["🥇", "🥈", "🥉"][i]} ${x.r.emoji} ${x.r.name} ×${x.n}`).join("<br>") : "아직 없어요"}</div>
+            <div class="d">${top.length ? top.map((x, i) => `${["🥇", "🥈", "🥉"][i]} ${dishIconHtml(x.r)} ${x.r.name} ×${x.n}`).join("<br>") : "아직 없어요"}</div>
           </div>
           <div class="rec-card">
             <div class="t">💰 지금까지 번 돈</div>
@@ -9278,19 +9316,8 @@
       document.getElementById("btnMapFromUpg").addEventListener("click", () => { playPlopSfx(); openModal("modalMap"); });
       document.getElementById("btnDecorFromUpg").addEventListener("click", () => { playPlopSfx(); openModal("modalDecor"); });
       document.getElementById("btnUpgrades").addEventListener("click", () => openModal("modalUpgrades"));
-      document.getElementById("btnBoardSwitch").addEventListener("click", () => openModal("modalBoard"));
       document.getElementById("btnClearPot").addEventListener("click", clearPot);
       document.getElementById("btnCook").addEventListener("click", cookPot);
-      document.getElementById("choiceSafeFever").addEventListener("click", triggerSafeFever);
-      document.getElementById("choiceGambleFever").addEventListener("click", triggerGambleFever);
-
-      feverBtn.addEventListener("click", () => {
-        if (state.fever >= 100 && !isSafeFeverActive()) {
-          triggerSafeFever();
-        } else {
-          showToast("🎵 연주하며 노트를 맞히면 피버가 차요! 100%면 눌러서 12초간 점수 ×1.5");
-        }
-      });
 
       document.getElementById("orderMini").addEventListener("click", () => { playPlopSfx(); openModal("modalRecord"); });
 
@@ -9333,10 +9360,6 @@
         });
       });
 
-      document.getElementById("btnSourceBack").addEventListener("click", () => {
-        playPlopSfx();
-        openModal("modalBoard");
-      });
 
       document.querySelectorAll("[data-close]").forEach(btn => {
         btn.addEventListener("click", closeAllModals);
@@ -11214,10 +11237,12 @@
           const x = f.sx + (f.tx - f.sx) * p;
           const arcH = Math.min(130, viewH * 0.34);
           const y = f.sy + (f.ty - f.sy) * p - Math.sin(p * Math.PI) * arcH;
-          ctx.font = "26px sans-serif";
+          ctx.save();
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
+          ctx.font = "26px sans-serif";
           ctx.fillText(ING_MAP[f.ingId].emoji, x, y);
+          ctx.restore();
         });
 
         // Flying chopped ingredients into bottom dock
