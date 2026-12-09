@@ -1,6 +1,6 @@
 // 심야 골목 주방 — offline service worker
 // 게임 파일을 고칠 때마다 아래 버전 숫자를 올리면 폰에서도 새 버전으로 바뀌어요.
-const CACHE = "midnight-kitchen-v22";
+const CACHE = "midnight-kitchen-v23";
 const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png", "./apple-touch-icon.png"];
 
 self.addEventListener("install", event => {
