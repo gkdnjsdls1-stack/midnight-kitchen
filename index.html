@@ -436,6 +436,7 @@
     #songStage { position: absolute; inset: 0; z-index: 44; display: none; touch-action: none; user-select: none; -webkit-user-select: none; }
     #songStage.show { display: block; }
     body.playing #topHud, body.playing #bottomDock { opacity: 0.3; transition: opacity 0.25s; }
+    body.playing #orderRail, body.playing #orderMini { visibility: hidden; }   /* 연주 중엔 위쪽 바가 깔끔하게 보이게 */
     #songCanvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
     #songPause { position: absolute; top: calc(10px + var(--sat)); right: calc(10px + var(--sar)); width: 44px; height: 44px; border-radius: 50%; border: 2.5px solid var(--ink); background: #fff6dc; font-size: 18px; box-shadow: var(--shadow-ink); cursor: pointer; z-index: 2; }
     #songEnd { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(340px, 88vw); display: none; z-index: 3; background: #fffaf0; border: 3px solid var(--ink); border-radius: 20px; box-shadow: var(--shadow-ink); padding: 14px 14px 12px; text-align: center; color: var(--ink); }
@@ -4675,10 +4676,18 @@
         c.fillStyle = "rgba(255,255,255,0.15)"; c.fillRect(W / 2 - 130, 32, 260, 4);
         c.fillStyle = "#ffd66b"; c.fillRect(W / 2 - 130, 32, 260 * prog, 4);
         if (song.active) {
-          const acc = songLiveAcc();
-          const gr = gradeOf(acc);
-          c.font = "900 12.5px sans-serif"; c.fillStyle = gr.col;
-          c.fillText(`${gr.g} · ${Math.floor(acc * 100)}%${rhythmCombo >= 2 ? ` · 🔥 ${rhythmCombo} 콤보` : ""}${isSafeFeverActive() ? " · ×1.5" : ""}`, W / 2, 46);
+          const judged = song.list.filter(n => n.hit).length;
+          const tail = `${rhythmCombo >= 2 ? ` · 🔥 ${rhythmCombo} 콤보` : ""}${isSafeFeverActive() ? " · ×1.5" : ""}`;
+          c.font = "900 12.5px sans-serif";
+          if (judged < 8) {                       // 처음 몇 개는 등급 대신 응원만 (바로 F 뜨면 김새요)
+            c.fillStyle = "#fff6dc";
+            c.fillText(`🎵 손 푸는 중 ${judged}/8${tail}`, W / 2, 46);
+          } else {
+            const acc = songLiveAcc();
+            const gr = gradeOf(acc);
+            c.fillStyle = gr.col;
+            c.fillText(`${gr.g} · ${Math.floor(acc * 100)}%${tail}`, W / 2, 46);
+          }
         }
         const ph = (((now - beatOrigin) % BEAT_MS) + BEAT_MS) % BEAT_MS / BEAT_MS;
         const pulse = Math.max(0, 1 - ph * 3);
@@ -4716,6 +4725,7 @@
         // ===== 두더지 잡기: 칠 도구가 차오르듯 빛나요 =====
         if (song.active) {
           const glowLead = Math.max(BEAT_MS, 650);
+          const firstOf = new Set();              // 도구마다 가장 가까운 노트만 색으로 채워요
           for (const n of song.list) {
             const left = n.t - now;
             if (left > glowLead) break;
@@ -4725,6 +4735,15 @@
             const T = TOOLS[n.tool];
             const fill = Math.max(0, Math.min(1, 1 - left / glowLead));
             const late = left < 0 ? Math.max(0, 1 + left / GOOD_MS) : 1;
+            if (firstOf.has(n.tool)) {            // 그다음 노트: 얇은 점선 테두리로 "곧 또 와요"만 표시
+              c.save();
+              c.globalAlpha = 0.55; c.strokeStyle = "#fffdf5"; c.lineWidth = 2;
+              c.setLineDash([4, 5]);
+              c.beginPath(); c.arc(x, y, Math.max(0.1, R * fill), 0, Math.PI * 2); c.stroke();
+              c.restore();
+              continue;
+            }
+            firstOf.add(n.tool);
             c.save();
             c.globalAlpha = late;
             // 선명하게 차오르는 원 (흐린 빛 대신 또렷한 색)
@@ -4752,7 +4771,8 @@
           }
         }
         const L = laneGeom();
-        if (false) {
+        // ===== 위쪽 바: 노트가 흘러와 왼쪽 원에 닿는 순간 = 아래 원이 꽉 차는 순간 =====
+        {
         const flowLead = lead * 1.25;
         const pxPerMs = (L.x1 - L.x0) / flowLead;
         c.fillStyle = "rgba(30, 19, 15, 0.94)";
@@ -4804,29 +4824,6 @@
           }
         }
         }
-        // (빛나는 도구 표시는 위에서 해요)
-        if (false) {
-          const soon = new Set();
-          for (const n of song.list) {
-            if (n.t - now > BEAT_MS * 0.9) break;
-            if (!n.hit && n.t - now > -GOOD_MS) soon.add(n.tool);
-          }
-          soon.forEach(id => {
-            const [x, y] = stationXY(id);
-            const R = stationR(id);
-            c.strokeStyle = TOOLS[id].col; c.globalAlpha = 0.5 + pulse * 0.5; c.lineWidth = 6;
-            c.beginPath(); c.arc(x, y, R + 4, 0, Math.PI * 2); c.stroke();
-            c.globalAlpha = 1;
-          });
-          // hold progress on the pot
-          song.list.forEach(n => {
-            if (!n.holding) return;
-            const [x, y] = stationXY(n.tool), R = stationR(n.tool);
-            const pr = Math.max(0, Math.min(1, (nowAdj - n.t) / (n.endT - n.t)));
-            c.strokeStyle = "#ffd66b"; c.lineWidth = 7;
-            c.beginPath(); c.arc(x, y, R + 6, -Math.PI / 2, -Math.PI / 2 + pr * Math.PI * 2); c.stroke();
-          });
-        }
         // judgements
         (song.used || []).forEach(id => {
           const j = fx(id).judge;
@@ -4847,11 +4844,11 @@
         else if (song.active && ks >= song.countSlot && ks < song.startSlot) {
           const left = Math.ceil((song.startSlot - ks) / 2);
           big = left >= 1 ? String(left) : "";
-          small = "빛이 꽉 차는 도구를 탭! (두더지 잡기처럼)";
+          small = "위 바의 노트가 원에 닿고, 도구 원이 꽉 차면 탭!";
         }
         if (big) {
           const [bx, by] = stationXY("board");
-          const cx = sW > sH ? W / 2 : bx, cy = sW > sH ? H * 0.42 : by - zone.boardR * 1.15;
+          const cx = W / 2, cy = sW > sH ? H * 0.42 : Math.min(L.y + L.h / 2 + 46, by - zone.boardR * 1.15);   // 세로: 바 바로 아래, 도마 원과 안 겹치게
           c.font = "900 54px sans-serif"; c.lineWidth = 7; c.strokeStyle = "#2b1d17";
           c.strokeText(big, cx, cy); c.fillStyle = "#ffd66b"; c.fillText(big, cx, cy);
           if (small) { c.font = "800 12.5px sans-serif"; c.lineWidth = 4; c.strokeText(small, W / 2, cy + 40); c.fillStyle = "#fff6dc"; c.fillText(small, W / 2, cy + 40); }
@@ -5764,10 +5761,6 @@
         {
           const st = prepStyle(state.boardIng);
           state.seenPrep = state.seenPrep || {};
-          if (false) {
-            state.seenPrep[st] = 1;
-            setTimeout(() => showToast(PREP_STYLES[st].intro), 400);
-          }
         }
       }
 
@@ -6243,12 +6236,6 @@
         martGrid.innerHTML = "";
         emptyEl.textContent = "";
 
-        if (false) {
-          grid.style.display = "none";
-          martGrid.style.display = "";
-          renderMartGrid();
-          return;
-        }
         grid.style.display = "";
         martGrid.style.display = "none";
 
@@ -6286,16 +6273,6 @@
               saveState();
             } else if (gate) {
               showToast(`🔒 ${ing.emoji} ${ing.name}은(는) ${gate.emoji} ${gate.name}으로 이사하면 열려요!`);
-            } else if (false) {
-              state.boardIng = ing.id;
-              chopStep = 0;
-              boardDropAnim = 1;
-              playCookFanfare(true, false);
-              showToast(`🔓 ${ing.emoji} ${ing.name} 해금! (손질 +3 · 원재료 +3)`);
-              closeAllModals();
-              updateHud();
-              renderIngredientStrip();
-              saveState();
             } else {
               const need = ing.unlockCost - state.gold;
               showToast(`🔒 ${ing.name}: 🪙 ${need.toLocaleString()}원 더 필요해요!`);
@@ -9784,40 +9761,6 @@
           ctx.restore();
         }
 
-        // Rhythm guide: a ring closes in on the next cut line, landing on every beat
-        if (false) {
-          const nowMs = performance.now();
-          const ph = beatPhase(nowMs);
-          const gx = (chopStep - 1) * r * 0.30;
-          const near = Math.min(ph, 1 - ph);           // 0 = exactly on beat
-          ctx.save();
-          ctx.strokeStyle = `rgba(159, 224, 255, ${0.25 + (1 - near * 2) * 0.35})`;
-          ctx.lineWidth = 2;
-          ctx.beginPath();
-          ctx.arc(gx, 0, r * 0.16, 0, Math.PI * 2);
-          ctx.stroke();
-          ctx.strokeStyle = `rgba(159, 224, 255, ${0.15 + ph * 0.6})`;
-          ctx.lineWidth = 3;
-          ctx.beginPath();
-          ctx.arc(gx, 0, r * 0.16 + (1 - ph) * r * 0.5, 0, Math.PI * 2);
-          ctx.stroke();
-          if (near * BEAT_MS <= BEAT_WINDOW) {
-            ctx.fillStyle = "rgba(159, 224, 255, 0.22)";
-            ctx.beginPath();
-            ctx.arc(gx, 0, r * 0.16, 0, Math.PI * 2);
-            ctx.fill();
-          }
-          if (rhythmStreak >= 2 && nowMs - lastChopAt < 1300) {
-            ctx.font = `900 ${Math.max(11, Math.round(r * 0.17))}px sans-serif`;
-            ctx.textAlign = "right";
-            ctx.strokeStyle = "#2b1d17";
-            ctx.lineWidth = 3;
-            ctx.strokeText(`🎵 정박 ×${rhythmStreak}`, r * 1.15, -r * 0.5);
-            ctx.fillStyle = "#9fe0ff";
-            ctx.fillText(`🎵 정박 ×${rhythmStreak}`, r * 1.15, -r * 0.5);
-          }
-          ctx.restore();
-        }
 
         // (리듬 주방: 3칸 손질 표시는 숨겨요)
         for (let i = 0; i < 0; i++) {
@@ -10207,16 +10150,7 @@
           ctx.fillText(potSmell.text, px, sy);
           ctx.restore();
         }
-
-        // Minimal pot status icon caption
-        ctx.fillStyle = state.pot.length >= 2 ? "#ffe08a" : "rgba(251, 244, 230, 0.85)";
-        ctx.font = `800 ${Math.max(12, Math.round(r * 0.20))}px sans-serif`;
         ctx.textAlign = "center";
-        const maxS = getPotMaxSlots();
-        const potMsg = stir.active
-          ? `🥄 ${Math.min(stir.progress, stir.need).toFixed(1)} / ${stir.need}바퀴`
-          : (state.pot.length >= 2 ? `🔥 ${state.pot.length}/${maxS}` : `🍲 ${state.pot.length}/${maxS}`);
-        if (false) ctx.fillText(potMsg, px, py + r * 1.12);   // 냄비 칸 표시는 이제 필요 없어요
       }
 
       /* =========================================================
@@ -10246,14 +10180,6 @@
           performChop(zone.boardX, zone.boardY, false);
         }
 
-        // Auto chopper
-        if (false) {
-          autoAcc += dt * state.upgrades.auto;
-          while (autoAcc >= 1) {
-            autoAcc -= 1;
-            performChop(zone.boardX, zone.boardY, true);
-          }
-        }
 
         // Refresh fever countdown smoothly
         hudTickAcc += dt;
